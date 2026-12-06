@@ -285,7 +285,7 @@
                     <span class="status-pill pill-cyan">Confirmed</span>
                 </div>
             </div>
-            <div id="knockoutBracket" class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center"></div>
+            <div id="knockoutBracket" class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch"></div>
         </section>
 
         <!-- Two-Column Graphical Analytics: Attack vs Defense Quadrant + Season Momentum -->
@@ -811,6 +811,34 @@
                 </div>`;
 
             const t1 = standingsData[0], t2 = standingsData[1], t3 = standingsData[2], t4 = standingsData[3], t5 = standingsData[4], t6 = standingsData[5];
+            const now = new Date();
+            const showSemis = now >= new Date('2027-04-26T00:00:00Z');
+            const showFinal = now >= new Date('2027-05-04T00:00:00Z');
+
+            if (!showSemis) {
+                container.className = "grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch";
+                container.innerHTML = `
+                    <div class="p-5 rounded-2xl bg-white/[0.02] border border-white/10 space-y-3">
+                        <div class="flex items-center justify-between text-[10px] font-mono-num text-slate-500">
+                            <span>KO Match 1 · 4th vs 5th (Single Leg)</span>
+                            <span class="text-emerald-400 font-bold">Apr 24, 2027</span>
+                        </div>
+                        ${teamSlot(t4, 4, seedStatus(t4, 3))}
+                        ${teamSlot(t5, 5, seedStatus(t5, 4))}
+                    </div>
+                    <div class="p-5 rounded-2xl bg-white/[0.02] border border-white/10 space-y-3">
+                        <div class="flex items-center justify-between text-[10px] font-mono-num text-slate-500">
+                            <span>KO Match 2 · 3rd vs 6th (Single Leg)</span>
+                            <span class="text-emerald-400 font-bold">Apr 25, 2027</span>
+                        </div>
+                        ${teamSlot(t3, 3, seedStatus(t3, 2))}
+                        ${teamSlot(t6, 6, seedStatus(t6, 5))}
+                    </div>
+                `;
+                return;
+            }
+
+            container.className = showFinal ? "grid grid-cols-1 lg:grid-cols-3 gap-6 items-center" : "grid grid-cols-1 lg:grid-cols-2 gap-6 items-start";
 
             container.innerHTML = `
                 <!-- Stage 1: Knockout Round -->
@@ -867,7 +895,7 @@
                     </div>
                 </div>
 
-                <!-- Stage 3: ISL Cup Final -->
+                ${showFinal ? `<!-- Stage 3: ISL Cup Final -->
                 <div class="space-y-4">
                     <div class="text-[10px] font-mono-num font-bold uppercase tracking-widest text-amber-400 flex items-center justify-between">
                         <span>3 · ISL Cup Final</span>
@@ -892,7 +920,7 @@
                             1st place at the end of the 24-match regular season lifts the <span class="text-amber-300 font-semibold">ISL Shield</span>; the May 8 winner lifts the <span class="text-emerald-300 font-semibold">ISL Cup</span>.
                         </p>
                     </div>
-                </div>
+                </div>` : ''}
             `;
         }
 
