@@ -367,6 +367,7 @@
         const ESPN_STANDINGS_URL = "https://site.api.espn.com/apis/v2/sports/soccer/ind.1/standings";
         const ESPN_SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/soccer/ind.1/scoreboard";
         const HIST_CSV_URL = "./isl_points_tables_2019_20_to_2025_26.csv";
+        const HIST_TRAJ_URL = "./isl_historical_trajectories.json";
         const MAX_GAMES = 24;
         const TOTAL_MAX_PTS = 72;
         const SYNC_INTERVAL = 60000;
@@ -378,6 +379,7 @@
         let historicalRows = [];
         let historicalByClub = {};
         let historicalBySeason = {};
+        let historicalTrajectories = {};
         let fixtureTab = 'upcoming';
 
         let momentumChart = null;
@@ -538,6 +540,14 @@
             } catch (err) {
                 console.warn("Schedule fetch error:", err);
             }
+        }
+
+        async function fetchHistoricalTrajectories() {
+            try {
+                const res = await fetch(HIST_TRAJ_URL + `?_=${Date.now()}`);
+                if (!res.ok) return;
+                historicalTrajectories = await res.json();
+            } catch (e) { console.warn("Historical trajectories skipped:", e); }
         }
 
         async function fetchHistoricalCSV() {
@@ -1161,10 +1171,24 @@
                 }).join('');
 
                 const sortedHist = [...hist].sort((a, b) => a.season.localeCompare(b.season));
+                const clubTraj = historicalTrajectories[name] || {};
                 const labels = [...sortedHist.map(r => r.season), '2026-27'];
-                const ptsAtSameStage = [...sortedHist.map(r => Number((r.ppg * team.p).toFixed(1))), team.pts];
-                const barColors = [...sortedHist.map(() => 'rgba(56, 189, 248, 0.35)'), '#10b981'];
-                const borderColors = [...sortedHist.map(() => '#38bdf8'), '#34d399'];
+                const ptsAtSameStage = [
+                    ...sortedHist.map(r => {
+                        const arr = clubTraj[r.season];
+                        if (arr && team.p > 0) {
+                            return arr.length >= team.p ? arr[team.p - 1] : arr[arr.length - 1];
+                        }
+                        return Number((r.ppg * team.p).toFixed(1));
+                    }),
+                    team.pts
+                ];
+                const isExactArr = sortedHist.map(r => {
+                    const arr = clubTraj[r.season];
+                    return !!(arr && team.p > 0 && arr.length >= team.p);
+                });
+                const barColors = [...sortedHist.map((_, i) => isExactArr[i] ? 'rgba(56, 189, 248, 0.45)' : 'rgba(148, 163, 184, 0.25)'), '#10b981'];
+                const borderColors = [...sortedHist.map((_, i) => isExactArr[i] ? '#38bdf8' : '#64748b'), '#34d399'];
 
                 const mCtx = document.getElementById('modalHistChart').getContext('2d');
                 if (modalHistChart) modalHistChart.destroy();
@@ -1173,7 +1197,7 @@
                     data: {
                         labels,
                         datasets: [{
-                            label: `Pts at ${team.p} Games Pace`,
+                            label: `Actual Pts After ${team.p} Games`,
                             data: ptsAtSameStage,
                             backgroundColor: barColors,
                             borderColor: borderColors,
@@ -1186,13 +1210,20 @@
                         maintainAspectRatio: false,
                         plugins: {
                             legend: { display: false },
-                            title: { display: true, text: `Points at ${team.p}-Game Mark (2026–27 vs Past Seasons Pace)`, color: '#94a3b8', font: { size: 10, weight: 'bold' }, padding: { bottom: 8 } },
+                            title: { display: true, text: `Actual Points After ${team.p} Games (2026–27 vs Past Seasons)`, color: '#94a3b8', font: { size: 10, weight: 'bold' }, padding: { bottom: 8 } },
                             tooltip: {
                                 callbacks: {
                                     label: (ctx) => {
                                         const idx = ctx.dataIndex;
                                         if (idx < sortedHist.length) {
                                             const r = sortedHist[idx];
+                                            const arr = clubTraj[r.season];
+                                            if (arr && team.p > 0) {
+                                                if (arr.length >= team.p) {
+                                                    return `${ctx.parsed.y} pts (exact after ${team.p}G · Finished P${r.pos})`;
+                                                }
+                                                return `${ctx.parsed.y} pts (full ${arr.length}G season · Finished P${r.pos})`;
+                                            }
                                             return `${ctx.parsed.y} pts pace (${r.ppg.toFixed(2)} PPG · Finished P${r.pos})`;
                                         }
                                         return `${team.pts} pts actual (${team.ppg.toFixed(2)} PPG · Current #${team.rank})`;
@@ -1239,7 +1270,7 @@
         function closeModal() { document.getElementById('teamModal').classList.add('hidden'); }
 
         async function syncAll() {
-            await Promise.all([fetchLiveStandingsAndScoreboard(), fetchHistoricalCSV()]);
+            await Promise.all([fetchLiveStandingsAndScoreboard(), fetchHistoricalCSV(), fetchHistoricalTrajectories()]);
             await fetchTeamSchedules();
             buildFormAndHistory();
 
