@@ -431,6 +431,50 @@
             return NAME_NORM[n] || n;
         }
 
+        const canvasLogoCache = {};
+        function getCanvasLogo(name, onReady) {
+            const url = TEAM_META[name]?.logo;
+            if (!url) return null;
+            if (!canvasLogoCache[name]) {
+                const img = new Image();
+                img.onload = () => {
+                    canvasLogoCache[name].loaded = true;
+                    if (onReady) onReady();
+                };
+                img.src = url;
+                canvasLogoCache[name] = { img, loaded: false };
+            }
+            return canvasLogoCache[name].loaded ? canvasLogoCache[name].img : null;
+        }
+
+        function drawChartLogo(ctx, name, x, y, size, alpha = 1) {
+            const img = getCanvasLogo(name, () => {
+                if (quadrantChart) quadrantChart.draw();
+                if (momentumChart) momentumChart.draw();
+            });
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            if (img) {
+                ctx.beginPath();
+                ctx.arc(x, y, size / 2 + 2, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(7, 11, 18, 0.85)';
+                ctx.fill();
+                ctx.drawImage(img, x - size / 2, y - size / 2, size, size);
+            } else {
+                const m = TEAM_META[name] || { color: '#38bdf8', code: 'ISL' };
+                ctx.beginPath();
+                ctx.arc(x, y, size / 2, 0, Math.PI * 2);
+                ctx.fillStyle = m.color;
+                ctx.fill();
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '800 8px "JetBrains Mono", monospace';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(m.code.slice(0, 3), x, y);
+            }
+            ctx.restore();
+        }
+
         function fallbackBadgeSvg(code, color) {
             return `<div class="w-full h-full rounded-full flex items-center justify-center text-[9px] font-black text-white border border-white/20" style="background:${color || '#334155'}">${(code || 'ISL').slice(0,3)}</div>`;
         }
@@ -940,13 +984,13 @@
             const avgGa = standingsData.reduce((s, t) => s + t.gaPg, 0) / standingsData.length;
 
             const datasets = standingsData.map(t => ({
-                label: TEAM_META[t.name]?.code || t.name,
+                label: t.name,
+                code: TEAM_META[t.name]?.code || t.name,
                 data: [{ x: Number(t.gfPg.toFixed(2)), y: Number(t.gaPg.toFixed(2)) }],
                 backgroundColor: TEAM_META[t.name]?.color || '#38bdf8',
-                borderColor: '#ffffff',
-                borderWidth: 1.5,
-                pointRadius: 7,
-                pointHoverRadius: 10
+                pointRadius: 0,
+                pointHoverRadius: 12,
+                pointHitRadius: 16
             }));
 
             const labelPlugin = {
@@ -954,7 +998,6 @@
                 afterDatasetsDraw(chart) {
                     const { ctx: c, scales: { x, y } } = chart;
                     c.save();
-                    // Quadrant crosshairs
                     const xAvg = x.getPixelForValue(avgGf);
                     const yAvg = y.getPixelForValue(avgGa);
                     c.strokeStyle = 'rgba(255,255,255,0.12)';
@@ -962,14 +1005,12 @@
                     c.beginPath(); c.moveTo(xAvg, chart.chartArea.top); c.lineTo(xAvg, chart.chartArea.bottom); c.stroke();
                     c.beginPath(); c.moveTo(chart.chartArea.left, yAvg); c.lineTo(chart.chartArea.right, yAvg); c.stroke();
                     c.setLineDash([]);
+                    c.restore();
 
-                    c.font = '700 9px "JetBrains Mono", monospace';
-                    c.fillStyle = 'rgba(255,255,255,0.75)';
                     chart.data.datasets.forEach((ds, i) => {
                         const pt = chart.getDatasetMeta(i).data[0];
-                        if (pt) c.fillText(ds.label, pt.x + 9, pt.y + 3);
+                        if (pt) drawChartLogo(c, ds.label, pt.x, pt.y, 22, 1);
                     });
-                    c.restore();
                 }
             };
 
@@ -1007,23 +1048,41 @@
                 const col = TEAM_META[t.name]?.color || '#38bdf8';
                 const isDim = activeDatasetIndex !== null && activeDatasetIndex !== idx;
                 return {
-                    label: TEAM_META[t.name]?.code || t.name,
+                    label: t.name,
                     data: t.history || [0],
                     borderColor: isDim ? `${col}22` : col,
                     borderWidth: activeDatasetIndex === idx ? 3.5 : 2,
                     tension: 0.35,
-                    pointRadius: (t.history || [0]).map((_, pi) => pi === (t.history || [0]).length - 1 ? 4 : 0),
-                    pointBackgroundColor: '#fff'
+                    pointRadius: 0,
+                    pointHoverRadius: 5,
+                    pointHitRadius: 12
                 };
             });
+
+            const endpointLogoPlugin = {
+                id: 'endpointLogos',
+                afterDatasetsDraw(chart) {
+                    const { ctx: c } = chart;
+                    chart.data.datasets.forEach((ds, idx) => {
+                        const meta = chart.getDatasetMeta(idx);
+                        if (!meta.data.length) return;
+                        const lastPt = meta.data[meta.data.length - 1];
+                        const isDim = activeDatasetIndex !== null && activeDatasetIndex !== idx;
+                        const size = activeDatasetIndex === idx ? 24 : 18;
+                        if (lastPt) drawChartLogo(c, ds.label, lastPt.x, lastPt.y, size, isDim ? 0.2 : 1);
+                    });
+                }
+            };
 
             if (momentumChart) momentumChart.destroy();
             momentumChart = new Chart(ctx, {
                 type: 'line',
                 data: { labels, datasets },
+                plugins: [endpointLogoPlugin],
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
+                    layout: { padding: { right: 18, top: 12 } },
                     onClick: (_, els) => {
                         if (els.length > 0) {
                             const idx = els[0].datasetIndex;
