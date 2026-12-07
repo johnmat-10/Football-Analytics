@@ -104,6 +104,7 @@
                         <span class="text-[9px] font-bold text-slate-500 uppercase tracking-widest block mb-1">Current Pace</span>
                         <div id="modalPace" class="font-mono-num text-2xl font-extrabold text-emerald-400">--</div>
                         <div id="modalProjPts" class="text-[10px] text-slate-400 mt-1">--</div>
+                        <div id="modalHomeAwayPpg" class="font-mono-num text-[10px] text-cyan-300 mt-1.5">--</div>
                     </div>
                     <div class="bg-white/[0.03] p-5 rounded-2xl border border-white/5">
                         <span class="text-[9px] font-bold text-slate-500 uppercase tracking-widest block mb-1">Title Math</span>
@@ -122,23 +123,14 @@
                         <h4 class="text-[10px] font-bold text-cyan-400 uppercase tracking-[0.25em] flex items-center gap-2">
                             <i data-lucide="history" size="14"></i> 7-Year Club History (2019–2026)
                         </h4>
-                        <span id="modalHistSummary" class="font-mono-num text-[10px] text-slate-400"></span>
+                        <div class="flex items-center gap-3">
+                            <span id="modalHistSummary" class="font-mono-num text-[10px] text-slate-400"></span>
+                            <span class="font-mono-num text-[9px] text-slate-600 uppercase tracking-widest">@totalf0otball</span>
+                        </div>
                     </div>
                     <div id="modalHistStrip" class="flex flex-wrap gap-2 mb-4"></div>
                     <div class="h-[190px] w-full relative">
                         <canvas id="modalHistChart"></canvas>
-                    </div>
-                </div>
-
-                <div class="bg-white/[0.02] p-5 rounded-2xl border border-white/5">
-                    <div class="flex items-center justify-between mb-3">
-                        <h4 class="text-[10px] font-bold text-emerald-400 uppercase tracking-[0.25em] flex items-center gap-2">
-                            <i data-lucide="radar" size="14"></i> Club Tactical Profile vs League Avg
-                        </h4>
-                        <span class="font-mono-num text-[10px] text-slate-500">Normalized 0–100</span>
-                    </div>
-                    <div class="h-[220px] w-full relative">
-                        <canvas id="modalStyleRadar"></canvas>
                     </div>
                 </div>
 
@@ -202,7 +194,7 @@
         <section id="heroKpiStrip" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4"></section>
 
         <!-- Standings & Graphical W/D/L Matrix -->
-        <section class="panel rounded-[28px] overflow-hidden">
+        <section id="secStandings" class="panel rounded-[28px] overflow-hidden">
             <div class="p-6 md:p-8 border-b border-white/5 flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                     <h2 class="font-display text-lg md:text-xl font-bold text-white flex items-center gap-2.5">
@@ -216,6 +208,7 @@
                     <span class="status-pill pill-cyan">2nd · ACL2</span>
                     <span class="status-pill pill-violet">3rd–6th · Playoffs</span>
                     <span class="status-pill pill-rose">11th–13th · Bottom</span>
+                    <span class="font-mono-num text-[9px] text-slate-600 ml-1">@totalf0otball</span>
                 </div>
             </div>
             <div class="overflow-x-auto">
@@ -232,6 +225,8 @@
                             <th class="px-2 py-4 text-center">GF:GA</th>
                             <th class="px-2 py-4 text-center">GD</th>
                             <th class="hidden sm:table-cell px-2 py-4 text-center">PPG</th>
+                            <th class="hidden xl:table-cell px-2 py-4 text-center text-emerald-400/80">H-PPG</th>
+                            <th class="hidden xl:table-cell px-2 py-4 text-center text-cyan-400/80">A-PPG</th>
                             <th class="hidden md:table-cell px-4 py-4 text-center">Form</th>
                             <th class="px-4 md:px-6 py-4 text-right text-white">PTS</th>
                         </tr>
@@ -242,17 +237,18 @@
         </section>
 
         <!-- Outcome Projections Matrix (0 - 72 Pts) -->
-        <section class="panel rounded-[28px] p-6 md:p-8">
+        <section id="secProjections" class="panel rounded-[28px] p-6 md:p-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
                 <div>
                     <span class="text-[10px] font-bold uppercase tracking-[0.3em] text-cyan-400 block mb-1">Mathematical Windows (24-Game Season)</span>
                     <h2 class="font-display text-xl md:text-2xl font-bold text-white">Points Ceiling &amp; Historical Pace Matrix</h2>
                 </div>
-                <div class="flex flex-wrap gap-4 text-[10px] font-semibold text-slate-400">
+                <div class="flex flex-wrap items-center gap-4 text-[10px] font-semibold text-slate-400">
                     <span class="flex items-center gap-1.5"><span class="w-3 border-t-2 border-dashed border-amber-400 inline-block"></span> Leader Floor</span>
                     <span class="flex items-center gap-1.5"><span class="w-3 border-t-2 border-dashed border-violet-400 inline-block"></span> 6th Playoff Line</span>
                     <span class="flex items-center gap-1.5"><span class="w-3 border-t-2 border-dashed border-cyan-400 inline-block"></span> Hist. Title Floor (48 pts)</span>
                     <span class="flex items-center gap-1.5"><span class="w-3 border-t-2 border-dashed border-emerald-400 inline-block"></span> Hist. Top-6 Avg (35 pts)</span>
+                    <span class="font-mono-num text-[9px] text-slate-600">@totalf0otball</span>
                 </div>
             </div>
 
@@ -309,17 +305,20 @@
         <!-- Two-Column Graphical Analytics: Attack vs Defense Quadrant + Season Momentum -->
         <section class="grid grid-cols-1 xl:grid-cols-12 gap-6">
             <div class="xl:col-span-5 panel rounded-[28px] p-6 md:p-8 flex flex-col">
-                <div class="mb-4">
-                    <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-emerald-400 block mb-1">Tactical Efficiency</span>
-                    <h2 class="font-display text-lg md:text-xl font-bold text-white">Attack vs Defense Quadrant</h2>
-                    <p class="text-xs text-slate-400 mt-1">Goals Scored/Game vs Goals Conceded/Game (top-right = best)</p>
+                <div class="flex items-start justify-between gap-2 mb-4">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-emerald-400 block mb-1">Tactical Efficiency</span>
+                        <h2 class="font-display text-lg md:text-xl font-bold text-white">Attack vs Defense Quadrant</h2>
+                        <p class="text-xs text-slate-400 mt-1">Goals Scored/Game vs Goals Conceded/Game (top-right = best)</p>
+                    </div>
+                    <span class="font-mono-num text-[9px] text-slate-600 shrink-0">@totalf0otball</span>
                 </div>
                 <div class="flex-1 min-h-[320px] relative">
                     <canvas id="quadrantChart"></canvas>
                 </div>
             </div>
 
-            <div class="xl:col-span-7 panel rounded-[28px] p-6 md:p-8 flex flex-col">
+            <div id="secMomentum" class="xl:col-span-7 panel rounded-[28px] p-6 md:p-8 flex flex-col">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                     <div>
                         <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-amber-400 block mb-1">Season Progression</span>
@@ -330,6 +329,7 @@
                             <button onclick="setMomentumMode('points')" id="btnMomPoints" class="px-3 py-1 rounded-lg text-[11px] font-bold bg-amber-400 text-slate-950 transition">Points</button>
                             <button onclick="setMomentumMode('rank')" id="btnMomRank" class="px-3 py-1 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition">Rank Bump</button>
                         </div>
+                        <span class="font-mono-num text-[9px] text-slate-600 hidden sm:inline">@totalf0otball</span>
                     </div>
                 </div>
                 <div class="flex-1 min-h-[320px] relative">
@@ -491,11 +491,10 @@
         let quadrantChart = null;
         let historyTrendChart = null;
         let modalHistChart = null;
-        let modalStyleRadar = null;
         let activeDatasetIndex = null;
 
         const TEAM_META = {
-            "Mohun Bagan Super Giant": { code: "MBSG", color: "#be123c", logo: "https://a.espncdn.com/i/teamlogos/soccer/500/20774.png", histKey: "Mohun Bagan Super Giant" },
+            "Mohun Bagan SG": { code: "MBSG", color: "#be123c", logo: "https://a.espncdn.com/i/teamlogos/soccer/500/20774.png", histKey: "Mohun Bagan SG" },
             "Bengaluru FC": { code: "BFC", color: "#3b82f6", logo: "https://a.espncdn.com/i/teamlogos/soccer/500/18851.png", histKey: "Bengaluru FC" },
             "NorthEast United FC": { code: "NEUFC", color: "#ef4444", logo: "https://a.espncdn.com/i/teamlogos/soccer/500/18004.png", histKey: "NorthEast United FC" },
             "Kerala Blasters FC": { code: "KBFC", color: "#eab308", logo: "https://a.espncdn.com/i/teamlogos/soccer/500/17997.png", histKey: "Kerala Blasters FC" },
@@ -516,9 +515,10 @@
             "Churchill Brothers FC Goa": "Churchill Brothers",
             "Inter Kashi FC": "Inter Kashi",
             "North East United FC": "NorthEast United FC",
-            "Mohun Bagan SG": "Mohun Bagan Super Giant",
-            "ATK": "Mohun Bagan Super Giant",
-            "ATK Mohun Bagan": "Mohun Bagan Super Giant",
+            "Mohun Bagan Super Giant": "Mohun Bagan SG",
+            "Mohun Bagan SG": "Mohun Bagan SG",
+            "ATK": "Mohun Bagan SG",
+            "ATK Mohun Bagan": "Mohun Bagan SG",
             "Mumbai City": "Mumbai City FC",
             "Goa": "FC Goa",
             "Odisha": "Odisha FC",
@@ -597,7 +597,7 @@
 
         // Static fallback snapshot in case user opens offline
         const FALLBACK_STANDINGS = [
-            { name: "Mohun Bagan Super Giant", id: "20774", p: 8, w: 6, d: 1, l: 1, gf: 13, ga: 8, gd: 5, pts: 19 },
+            { name: "Mohun Bagan SG", id: "20774", p: 8, w: 6, d: 1, l: 1, gf: 13, ga: 8, gd: 5, pts: 19 },
             { name: "Bengaluru FC", id: "18851", p: 6, w: 5, d: 1, l: 0, gf: 12, ga: 5, gd: 7, pts: 16 },
             { name: "NorthEast United FC", id: "18004", p: 8, w: 4, d: 3, l: 1, gf: 12, ga: 4, gd: 8, pts: 15 },
             { name: "Kerala Blasters FC", id: "17997", p: 6, w: 3, d: 2, l: 1, gf: 10, ga: 7, gd: 3, pts: 11 },
@@ -785,7 +785,11 @@
             try {
                 const res = await fetch(HIST_TRAJ_URL + `?_=${Date.now()}`);
                 if (!res.ok) return;
-                historicalTrajectories = await res.json();
+                const raw = await res.json();
+                historicalTrajectories = {};
+                Object.entries(raw).forEach(([club, seasons]) => {
+                    historicalTrajectories[normName(club)] = seasons;
+                });
             } catch (e) { console.warn("Historical trajectories skipped:", e); }
         }
 
@@ -793,7 +797,15 @@
             try {
                 const res = await fetch(HIST_MATCHES_URL + `?_=${Date.now()}`);
                 if (!res.ok) return;
-                historicalMatchesBySeason = await res.json();
+                const raw = await res.json();
+                historicalMatchesBySeason = {};
+                Object.entries(raw).forEach(([season, list]) => {
+                    historicalMatchesBySeason[season] = list.map(m => ({
+                        ...m,
+                        home: normName(m.home),
+                        away: normName(m.away)
+                    }));
+                });
             } catch (e) { console.warn("Historical matches skipped:", e); }
         }
 
@@ -1069,6 +1081,8 @@
                     <td class="px-2 py-4 text-center font-mono-num text-xs text-slate-400">${t.gf}:${t.ga}</td>
                     <td class="px-2 py-4 text-center font-mono-num text-xs font-bold ${gdCol}">${t.gd > 0 ? '+' : ''}${t.gd}</td>
                     <td class="hidden sm:table-cell px-2 py-4 text-center font-mono-num text-xs font-bold text-cyan-300">${t.ppg.toFixed(2)}</td>
+                    <td class="hidden xl:table-cell px-2 py-4 text-center font-mono-num text-xs text-emerald-400">${t.homePpg.toFixed(2)}</td>
+                    <td class="hidden xl:table-cell px-2 py-4 text-center font-mono-num text-xs text-cyan-400">${t.awayPpg.toFixed(2)}</td>
                     <td class="hidden md:table-cell px-4 py-4">
                         <div class="flex gap-1 justify-center">
                             ${(t.form || []).slice(-5).map(f => `<span class="w-2 h-2 rounded-full ${f === 'W' ? 'bg-emerald-400' : (f === 'D' ? 'bg-slate-500' : 'bg-rose-500')}"></span>`).join('')}
@@ -1692,6 +1706,7 @@
             </div>`;
             document.getElementById('modalPace').innerText = `${team.ppg.toFixed(2)} PPG`;
             document.getElementById('modalProjPts').innerText = `24-Game Pace: ~${Math.round(team.ppg * MAX_GAMES)} Pts`;
+            document.getElementById('modalHomeAwayPpg').innerText = `Home: ${team.homePpg.toFixed(2)} (${team.homeP}G) · Away: ${team.awayPpg.toFixed(2)} (${team.awayP}G)`;
             const ptsToLock = Math.max(0, othersMax - team.pts + 1);
             document.getElementById('modalTitleMath').innerText = team.pts > othersMax ? 'LOCKED' : (team.maxPts < standingsData[0].pts ? 'OUT OF RACE' : `${ptsToLock} PTS`);
             document.getElementById('modalRemGames').innerText = `${team.rem} Games Remaining`;
@@ -1782,66 +1797,6 @@
                 });
             } else {
                 histSection.classList.add('hidden');
-            }
-
-            const rCanvas = document.getElementById('modalStyleRadar');
-            if (rCanvas) {
-                const maxGf = Math.max(0.1, ...standingsData.map(x => x.gfPg));
-                const maxGa = Math.max(0.1, ...standingsData.map(x => x.gaPg));
-                const avgGf = standingsData.reduce((s, x) => s + x.gfPg, 0) / standingsData.length;
-                const avgGa = standingsData.reduce((s, x) => s + x.gaPg, 0) / standingsData.length;
-                const avgPpg = standingsData.reduce((s, x) => s + x.ppg, 0) / standingsData.length;
-                const avgHp = standingsData.reduce((s, x) => s + x.homePpg, 0) / standingsData.length;
-                const avgAp = standingsData.reduce((s, x) => s + x.awayPpg, 0) / standingsData.length;
-
-                const normRadar = (obj) => [
-                    Math.round((obj.gfPg / maxGf) * 100),
-                    Math.round((1 - (obj.gaPg / (maxGa * 1.15))) * 100),
-                    Math.round((obj.ppg / 3) * 100),
-                    Math.round((obj.homePpg / 3) * 100),
-                    Math.round((obj.awayPpg / 3) * 100)
-                ];
-
-                if (modalStyleRadar) modalStyleRadar.destroy();
-                modalStyleRadar = new Chart(rCanvas.getContext('2d'), {
-                    type: 'radar',
-                    data: {
-                        labels: ['Attack (GF/G)', 'Defense (Inv GA/G)', 'Points Pace', 'Home PPG', 'Away PPG'],
-                        datasets: [
-                            {
-                                label: team.name,
-                                data: normRadar(team),
-                                borderColor: TEAM_META[team.name]?.color || '#10b981',
-                                backgroundColor: `${TEAM_META[team.name]?.color || '#10b981'}33`,
-                                borderWidth: 2,
-                                pointRadius: 3
-                            },
-                            {
-                                label: '2026–27 League Avg',
-                                data: normRadar({ gfPg: avgGf, gaPg: avgGa, ppg: avgPpg, homePpg: avgHp, awayPpg: avgAp }),
-                                borderColor: '#64748b',
-                                backgroundColor: 'rgba(100,116,139,0.12)',
-                                borderDash: [4, 4],
-                                borderWidth: 1.5,
-                                pointRadius: 2
-                            }
-                        ]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: { legend: { labels: { color: '#94a3b8', font: { size: 10 } } } },
-                        scales: {
-                            r: {
-                                min: 0, max: 100,
-                                grid: { color: 'rgba(255,255,255,0.06)' },
-                                angleLines: { color: 'rgba(255,255,255,0.06)' },
-                                pointLabels: { color: '#cbd5e1', font: { size: 10 } },
-                                ticks: { display: false }
-                            }
-                        }
-                    }
-                });
             }
 
             const teamMatches = Array.from(allEventsMap.values()).map(parseMatch).filter(m => m && (m.home === name || m.away === name)).sort((a, b) => a.dateObj - b.dateObj);
