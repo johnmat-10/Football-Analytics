@@ -914,31 +914,55 @@
             const badge = document.getElementById('liveCountBadge');
             const liveTeamNames = new Set();
 
-            const parsedToday = todayEvents.map(parseMatch).filter(Boolean);
+            const nowDateStr = new Date().toDateString();
+            const parsedAll = Array.from(allEventsMap.values()).map(parseMatch).filter(Boolean);
+            const actualToday = parsedAll.filter(m => m.dateObj.toDateString() === nowDateStr).sort((a, b) => a.dateObj - b.dateObj);
+
             liveEvents.forEach(ev => {
                 const m = parseMatch(ev);
                 if (m) { liveTeamNames.add(m.home); liveTeamNames.add(m.away); }
             });
 
-            let display = parsedToday;
+            let display = actualToday;
+            let headerMode = 'today';
             if (display.length === 0) {
-                display = Array.from(allEventsMap.values()).map(parseMatch).filter(m => m && m.state !== 'pre').sort((a, b) => b.dateObj - a.dateObj).slice(0, 3);
+                const upcoming = parsedAll.filter(m => m.state === 'pre').sort((a, b) => a.dateObj - b.dateObj);
+                if (upcoming.length > 0) {
+                    const nextDayStr = upcoming[0].dateObj.toDateString();
+                    display = upcoming.filter(m => m.dateObj.toDateString() === nextDayStr);
+                    headerMode = 'upcoming';
+                } else {
+                    display = parsedAll.filter(m => m.state !== 'pre').sort((a, b) => b.dateObj - a.dateObj).slice(0, 3);
+                    headerMode = 'recent';
+                }
             }
 
-            badge.innerText = liveEvents.length > 0 ? `${liveEvents.length} MATCH LIVE NOW` : `${parsedToday.length} TODAY · AUTO-POLLING`;
+            if (liveEvents.length > 0) {
+                badge.innerText = `${liveEvents.length} MATCH LIVE NOW`;
+            } else if (headerMode === 'today') {
+                badge.innerText = `${actualToday.length} TODAY · MATCHDAY`;
+            } else if (headerMode === 'upcoming' && display.length > 0) {
+                const dLbl = display[0].dateObj.toLocaleDateString([], { month: 'short', day: 'numeric' });
+                badge.innerText = `NEXT MATCHDAY · ${dLbl.toUpperCase()}`;
+            } else {
+                badge.innerText = `RECENT RESULTS`;
+            }
 
             grid.innerHTML = display.map(m => {
                 const isLive = m.state === 'in';
                 const isDone = m.state === 'post';
+                const preLabel = headerMode === 'today'
+                    ? m.dateObj.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                    : `${m.dateObj.toLocaleDateString([], { month: 'short', day: 'numeric' })} · ${m.dateObj.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
                 const statusBadge = isLive
                     ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-mono-num text-[9px] font-bold"><span class="live-dot"></span> LIVE ${m.detail}</span>`
                     : (isDone ? `<span class="font-mono-num text-[9px] font-bold text-slate-500 uppercase">${m.detail || 'FT'}</span>`
-                    : `<span class="font-mono-num text-[9px] font-bold text-cyan-400 uppercase">${m.dateObj.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>`);
+                    : `<span class="font-mono-num text-[9px] font-bold text-cyan-400 uppercase">${preLabel}</span>`);
 
                 return `<div class="rounded-2xl p-3.5 bg-white/[0.03] border ${isLive ? 'border-emerald-500/40 bg-emerald-500/[0.04]' : 'border-white/5'} flex flex-col gap-2.5">
                     <div class="flex items-center justify-between">
                         ${statusBadge}
-                        <span class="text-[9px] text-slate-500 truncate max-w-[140px]">${m.venue}</span>
+                        <span class="text-[9px] text-slate-500 truncate max-w-[150px]">${m.venue}</span>
                     </div>
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2 min-w-0 flex-1">
