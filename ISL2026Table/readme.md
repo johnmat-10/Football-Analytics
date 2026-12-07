@@ -1,108 +1,33 @@
-# ISL 2026 Points & Projections Matrix (v1.0)
+# ISL 2026–27 Points Matrix
 
-A high-fidelity, real-time strategic dashboard for the **Indian Super League 2026** season.
-
-This tool transcends standard standings tables by providing **mathematical projections, championship thresholds, and safety buffers** derived from live fixture data.
+Interactive analytics dashboard for the **2026–27 Indian Super League** season (13 clubs, 24 matches per club, 72 max points), built by **Total Football (`@totalf0otball`)**.
 
 ---
 
-## 🚀 Core Features
+## Core Features
 
-### 1️⃣ Strategic Outcome Matrix
-
-The centerpiece of the application is a visual plotting space that tracks every club's journey through the season:
-
-* **Current Points Marker**
-  A color-coded circular node displaying the team’s live points.
-
-* **Available Window Bar**
-  A translucent bar extending from current points to the team’s mathematical maximum (the *ceiling*).
-
-* **Dynamic Cutoff Lines**
-
-  * **Title Ceiling** – A dashed line representing the highest points total any rival can still reach.
-  * **Safety Ceiling** – A dashed line representing the points total of the current bottom-placed team.
-
----
-
-### 2️⃣ Live Auto-Sync Engine
-
-Designed as a true **“set and forget”** dashboard:
-
-* **GitHub Integration**
-  Fetches match results directly from a raw CSV hosted on GitHub.
-
-* **Cache-Busting Protocol**
-  Uses timestamped query parameters to bypass GitHub raw file caching for instant updates.
-
-* **Background Polling**
-  Re-syncs and re-calculates automatically every **60 seconds** — no page reload required.
+- **Live Standings & Expected Points (`Actual` | `Expected (xPts)`):**
+  - Live table with `W/D/L` split bar, `GF:GA`, `GD`, `PPG`, `H-PPG`, `A-PPG`, form dots, and provisional live-score `Live Table` toggle during active matches.
+  - Expected Points table sorted by **Hybrid `xPts` (`xPts Hyb`)** alongside `xG`, `xGA`, `xGD`, `xGOT`, `xPts (xG)`, `xPts (xGOT)`, and `Pts − xPts` deltas.
+- **Points Ceiling & Historical Pace Matrix (`0–72`):**
+  - Tracks current points and remaining mathematical ceilings against Leader Floor, 6th-Place Playoff Line, and 7-year historical Shield/Top-6 averages.
+- **Attack vs Defense (`xG → Actual`) Vector Quadrant:**
+  - Plots Expected (`xG/G`, `xGA/G`) → Actual (`GF/G`, `GA/G`) directional arrows across all four quadrants.
+- **Season Progression (`Points` | `Rank Bump`):**
+  - Cumulative points trajectory and `G0` alphabetical-start Rank Bump chart with club logos at endpoints.
+- **Actual vs Expected Points & 4-Pillar Bridge:**
+  - Dumbbell plot across `Hyb`, `xG`, and `xGOT` lenses, plus a diverging **4-Pillar Bridge** (`Shooting Quality For`, `Shooting Quality Against`, `Goalkeeping For`, `Goalkeeping Against`) and a Chart.js **Waterfall Bridge** inside each club's Deep Dive modal.
+- **2,000-Run Fixture Simulation (`xPts Strength` | `Actual PPG`):**
+  - Simulates remaining 2026–27 fixtures for Shield, Top-2 (ACL2), and Top-6 (Playoff) probabilities.
+- **7-Season Historical Archive (`2019–20` to `2025–26`):**
+  - `82/82` club-seasons (`839` regular-season matches) reconciled 100% against official tables, powering same-game start comparisons and the **2019–2027 Head-to-Head Explorer**.
 
 ---
 
-### 3️⃣ Automated Status Tagging
+## Architecture & Cloudflare Pages Setup
 
-The system evaluates every team’s mathematical standing in real time:
-
-* 🏆 **Locked** – Team has mathematically secured the top spot.
-* 🔵 **Active** – Still within the title race window.
-* 📊 **Margin** – Displays the points gap between a team’s ceiling and the current leader’s floor.
-* ⚠️ **At Risk** – Team’s ceiling is lower than the leader’s current points.
-* ❌ **Eliminated** – Mathematically impossible to win the league.
-
----
-
-### 4️⃣ Team Deep Dives
-
-Clicking any team row opens a detailed strategic profile:
-
-* **Mathematical Thresholds**
-
-  * `PTS TO LOCK` – Points required to secure the title.
-  * `PTS TO SAFETY` – Points required to avoid basement risk.
-
-* **Full Season Matrix**
-
-  * All **26 fixtures** listed.
-  * Results clearly marked: **W / D / L**
-  * Upcoming venues highlighted.
-
----
-
-## 🛠 Tech Stack
-
-| Component       | Technology                                 |
-| --------------- | ------------------------------------------ |
-| **Styling**     | Tailwind CSS (Custom *Glassmorphism* UI)   |
-| **Icons**       | Lucide React (via CDN)                     |
-| **Typography**  | Plus Jakarta Sans & Inter                  |
-| **Logic**       | Vanilla JavaScript (ES6+)                  |
-| **Data Engine** | CSV-to-JSON parsing with automated polling |
-
----
-
-## 📂 Data Structure
-
-The app reads from a GitHub-hosted CSV file.
-
-**Required column headers:**
-
-```csv
-Home_Team, Away_Team, Home_Score, Away_Score
-```
-
----
-
-## 📈 Version 1 Specifications
-
-* **Total Teams:** 14
-* **Matches per Team:** 13
-* **Maximum Points Possible:** 39
-* **Sync Interval:** 60,000 ms (1 minute)
-
----
-
-### Developed by John Mathew
-
-**John Mathew**
-Strategic Profile / Matrix Engine v1.0
+- **Build Output Directory:** `ISL2026Table`
+- **Live Edge Proxy (`functions/api/live.js`):** Caches the 2-endpoint live feed (`standings` + `scoreboard`) at Cloudflare's edge for **60 seconds** (`Cache-Control: s-maxage=60`), so all concurrent viewers share 1 upstream poll/min during active match windows (`[kickoff - 30m, kickoff + 150m]`).
+- **Daily Post-Matchday Snapshot (`.github/workflows/sync-isl.yml`):** Runs once daily at `18:30 UTC` (`00:00 IST`) via `scripts/update_snapshot.py` to persist a trimmed `~33 KB` `isl_2026_27_snapshot.json`.
+- **Matchweek `xPts` Sync (`scripts/push_xpts.ps1`):** Copies updated `ISL_2026-27_Season_xPts_Table.csv` and `ISL_2026-27_Match_xPts.csv` after each matchweek.
+- **Local Logos (`logos/`):** See `logos/README.md` for the 13 club PNG filenames (`USE_LOCAL_LOGOS = true` in `index.html`).

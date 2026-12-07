@@ -26,8 +26,9 @@ Living backlog of planned features, visual upgrades, and data-engineering improv
 ## 2. Data Engineering & Request Optimization (Planned)
 - **Lean Live Sync (2 Requests / Poll):**
   - Update `scripts/update_snapshot.py` so live-match-window runs only fetch `standings` + `scoreboard` (2 requests per 5 min = ~0.4 req/min) instead of re-fetching all 26 team schedules every cycle.
-- **Optional Cloudflare Worker Edge Cache:**
-  - If sub-minute live updates are ever desired without per-user API calls, place a free Cloudflare Worker (60s cache) in front of the feed.
+- **Migrate Hosting to Cloudflare Pages + Worker (Planned):**
+  - Host `ISL2026Table` on **Cloudflare Pages** (connected to `johnmat-10/Football-Analytics`) for faster CDN delivery and unlimited free bandwidth.
+  - Add a lightweight **Cloudflare Worker** (60-second edge cache, `100k` free req/day) in front of the live matchday feed during `[kickoff - 30m, kickoff + 150m]` so all concurrent viewers share 1 cached API call/min without cluttering Git history with snapshot commits.
 - **Code Modularization:**
   - Split `index.html` into clean ES modules (`data.js`, `math.js`, `charts.js`, `matchCenter.js`) once the feature set stabilizes.
 - **Automated Reconciliation CI Check:**

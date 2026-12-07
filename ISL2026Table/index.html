@@ -94,6 +94,86 @@
         <p class="font-mono-num text-[10px] uppercase tracking-[0.35em] text-slate-400">Connecting Live ISL 2026–27 Feed...</p>
     </div>
 
+    <!-- Methodology & Metrics Modal -->
+    <div id="methodologyModal" class="fixed inset-0 z-[110] flex items-center justify-center p-3 md:p-6 bg-black/85 backdrop-blur-md hidden" onclick="if(event.target === this) closeMethodology()">
+        <div class="panel w-full max-w-6xl rounded-[28px] overflow-hidden border border-cyan-500/20">
+            <div class="p-6 md:p-8 border-b border-white/10 flex items-center justify-between bg-white/[0.02]">
+                <div>
+                    <span class="font-mono-num text-[10px] font-bold uppercase tracking-[0.25em] text-cyan-400 block mb-1">Model Architecture &amp; Definitions</span>
+                    <h2 class="font-display text-2xl md:text-3xl font-bold text-white">xG, xGOT, xPts &amp; The 4-Pillar Bridge</h2>
+                </div>
+                <button onclick="closeMethodology()" class="p-2 rounded-full bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition"><i data-lucide="x" size="18"></i></button>
+            </div>
+            <div class="p-6 md:p-10 space-y-7 overflow-y-auto max-h-[80vh] custom-scrollbar text-xs md:text-sm leading-relaxed text-slate-300">
+
+                <!-- Why We Built It -->
+                <div class="bg-white/[0.025] p-5 rounded-2xl border border-white/5 space-y-2.5">
+                    <h3 class="font-display text-sm font-bold text-amber-400 uppercase tracking-wider flex items-center gap-2">
+                        <i data-lucide="cpu" size="15"></i> Why We Built Shot-Level Monte Carlo xPts
+                    </h3>
+                    <p>Standard league tables reward outcomes, not repeatability. Rather than comparing raw match xG totals or multiplying season-end ratios by <code class="font-mono-num text-cyan-300">MP × 3</code> (which ignores draws and inflates total league points since only <code class="font-mono-num text-cyan-300">3 − P(Draw) ≈ 2.73</code> points exist per match), this model simulates every match <strong>20,000 times shot-by-shot</strong>.</p>
+                    <p class="text-slate-400">Consecutive rebound shots within <strong>≤ 5 seconds</strong> are grouped into a single possession-chain probability (<code class="font-mono-num text-emerald-300">1 − ∏(1 − xG)</code>) so one scramble cannot unrealistically award multiple goals.</p>
+                </div>
+
+                <!-- Core Metrics & 3 xPts Variations -->
+                <div>
+                    <h3 class="font-display text-sm font-bold text-white uppercase tracking-wider mb-3">Core Metrics &amp; The 3 xPts Variations</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div class="p-4 rounded-2xl bg-white/[0.025] border border-white/5">
+                            <span class="font-mono-num text-[10px] font-bold text-emerald-400 uppercase">Pre-Shot xG / xGA</span>
+                            <p class="mt-1 text-slate-300">Expected Goals created (<code class="font-mono-num">xG</code>) and conceded (<code class="font-mono-num">xGA</code>) based on shot location, angle, body part, and pressure <em>before</em> the ball is struck.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white/[0.025] border border-white/5">
+                            <span class="font-mono-num text-[10px] font-bold text-violet-400 uppercase">Post-Shot xGOT / xGOTA</span>
+                            <p class="mt-1 text-slate-300">Expected Goals on Target: evaluates shot placement and velocity <em>after</em> the strike for on-target shots. Off-target shots carry <code class="font-mono-num">0.00 xGOT</code>.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-cyan-500/[0.06] border border-cyan-500/20">
+                            <span class="font-mono-num text-[10px] font-bold text-cyan-300 uppercase">xPts (xG) — Chance Creation</span>
+                            <p class="mt-1 text-slate-300">Derived from 20,000 Monte Carlo runs using pre-shot <code class="font-mono-num">xG</code>. Measures underlying tactical dominance and is the cleanest predictor of future table regression.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-violet-500/[0.06] border border-violet-500/20">
+                            <span class="font-mono-num text-[10px] font-bold text-violet-300 uppercase">xPts (xGOT) — Execution</span>
+                            <p class="mt-1 text-slate-300">Replaces on-target <code class="font-mono-num">xG</code> with <code class="font-mono-num">xGOT</code>. Captures finishing quality and goalkeeper shot-stopping difficulty on the day.</p>
+                        </div>
+                        <div class="md:col-span-2 p-4 rounded-2xl bg-amber-500/[0.07] border border-amber-400/30">
+                            <span class="font-mono-num text-[10px] font-bold text-amber-300 uppercase">xPts (Hyb) — Primary Dashboard Lens</span>
+                            <p class="mt-1 text-slate-200">A <strong>65% xPts (xG) + 35% xPts (xGOT)</strong> blend. Balances repeatable chance creation with genuine finishing/goalkeeping skill without overreacting to small-sample hot streaks.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4-Pillar Points Bridge -->
+                <div>
+                    <h3 class="font-display text-sm font-bold text-white uppercase tracking-wider mb-2">The 4-Pillar Points Bridge (<span class="font-mono-num text-cyan-300">xPts (xG)</span> → <span class="font-mono-num text-amber-300">Actual Pts</span>)</h3>
+                    <p class="text-slate-400 mb-3">Explains <em>why</em> a club's actual points differ from its pre-shot chance creation: <code class="font-mono-num text-white">xPts (xG) + Shooting Quality For + Shooting Quality Against + Goalkeeping For + Goalkeeping Against = Actual Pts</code>.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="p-3.5 rounded-xl bg-white/[0.025] border border-emerald-500/20">
+                            <span class="font-mono-num text-[10px] font-bold text-emerald-400">1. Shooting Quality For</span>
+                            <p class="mt-1 text-slate-400">Points gained or lost by your attackers' shot placement (<code class="font-mono-num">xGOT</code> vs <code class="font-mono-num">xG</code>).</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-white/[0.025] border border-cyan-500/20">
+                            <span class="font-mono-num text-[10px] font-bold text-cyan-400">2. Shooting Quality Against</span>
+                            <p class="mt-1 text-slate-400">Points gained or lost by how poorly or cleanly opponents placed their shots against you.</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-white/[0.025] border border-amber-500/20">
+                            <span class="font-mono-num text-[10px] font-bold text-amber-400">3. Goalkeeping For</span>
+                            <p class="mt-1 text-slate-400">Points saved or conceded by your goalkeeper's shot-stopping relative to <code class="font-mono-num">xGOT</code> faced.</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-white/[0.025] border border-violet-500/20">
+                            <span class="font-mono-num text-[10px] font-bold text-violet-400">4. Goalkeeping Against</span>
+                            <p class="mt-1 text-slate-400">Points swung by the opposing goalkeeper over- or under-performing against your shots on target.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="p-4 bg-black/40 border-t border-white/5 flex items-center justify-between">
+                <span class="font-mono-num text-[10px] text-slate-500">ISL 2026–27 Points Matrix · @totalf0otball</span>
+                <button onclick="closeMethodology()" class="px-8 py-2 bg-white text-slate-950 rounded-full font-bold uppercase tracking-widest text-[10px] hover:bg-cyan-400 transition">Close</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Deep Dive Modal -->
     <div id="teamModal" class="fixed inset-0 z-[100] flex items-center justify-center p-3 md:p-6 bg-black/85 backdrop-blur-md hidden" onclick="if(event.target === this) closeModal()">
         <div class="panel w-full max-w-4xl rounded-[28px] overflow-hidden border border-white/10">
@@ -115,6 +195,25 @@
                         <span class="text-[9px] font-bold text-slate-500 uppercase tracking-widest block mb-1">Ceiling / Floor</span>
                         <div id="modalMaxPts" class="font-mono-num text-2xl font-extrabold text-white">--</div>
                         <div id="modalSafetyMath" class="text-[10px] text-slate-400 mt-1">--</div>
+                    </div>
+                </div>
+
+                <div id="modalXptsSection" class="bg-white/[0.02] p-5 rounded-2xl border border-white/5 hidden">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                        <h4 class="text-[10px] font-bold text-amber-400 uppercase tracking-[0.25em] flex items-center gap-2">
+                            <i data-lucide="sparkles" size="14"></i> Expected Performance (xG · xGOT · xPts)
+                        </h4>
+                        <span id="modalXptsMeta" class="font-mono-num text-[10px] text-slate-500"></span>
+                    </div>
+                    <div id="modalXptsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3"></div>
+                    <div id="modalPointsBridge" class="pt-3 border-t border-white/5">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[9px] font-bold uppercase tracking-widest text-slate-500">Points Bridge Waterfall (xPts (xG) → Actual Pts)</span>
+                            <span class="font-mono-num text-[9px] text-slate-600">@totalf0otball</span>
+                        </div>
+                        <div class="h-[175px] w-full relative">
+                            <canvas id="modalBridgeChart"></canvas>
+                        </div>
                     </div>
                 </div>
 
@@ -173,6 +272,9 @@
                     <span class="text-[10px] uppercase tracking-widest text-slate-500 font-semibold">Last Sync</span>
                     <span id="syncTimestamp" class="font-mono-num text-xs font-bold text-white">--:--:--</span>
                 </div>
+                <button onclick="openMethodology()" class="px-4 py-2.5 rounded-2xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-xs font-semibold text-cyan-300 flex items-center gap-2 transition">
+                    <i data-lucide="book-open" size="14"></i> Metrics &amp; Model
+                </button>
                 <button onclick="manualRefresh()" id="refreshBtn" class="px-4 py-2.5 rounded-2xl bg-white/[0.06] hover:bg-emerald-500/20 border border-white/10 hover:border-emerald-500/40 text-xs font-semibold text-white flex items-center gap-2 transition">
                     <i data-lucide="refresh-cw" size="14"></i> Sync Now
                 </button>
@@ -198,11 +300,15 @@
             <div class="p-6 md:p-8 border-b border-white/5 flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                     <h2 class="font-display text-lg md:text-xl font-bold text-white flex items-center gap-2.5">
-                        <i data-lucide="table-2" class="text-emerald-400" size="20"></i> Live Standings &amp; Form Matrix
+                        <i data-lucide="table-2" class="text-emerald-400" size="20"></i> <span id="standingsTitle">Live Standings &amp; Form Matrix</span>
                     </h2>
-                    <p class="text-xs text-slate-400 mt-1">Click any club row for schedule, title math, and 7-year historical comparison</p>
+                    <p id="standingsSub" class="text-xs text-slate-400 mt-1">Click any club row for schedule, title math, and 7-year historical comparison</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
+                    <div class="inline-flex p-1 rounded-xl bg-white/[0.04] border border-white/5 mr-1">
+                        <button onclick="setTableMode('actual')" id="btnTblActual" class="px-3 py-1 rounded-lg text-[11px] font-bold bg-emerald-500 text-slate-950 transition">Actual</button>
+                        <button onclick="setTableMode('expected')" id="btnTblExpected" class="px-3 py-1 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition">Expected (xPts)</button>
+                    </div>
                     <button onclick="toggleLiveTable()" id="liveTableToggle" class="status-pill pill-slate cursor-pointer hover:border-emerald-400/50 transition hidden">Live Table: ON</button>
                     <span class="status-pill pill-gold">1st · Shield</span>
                     <span class="status-pill pill-cyan">2nd · ACL2</span>
@@ -213,7 +319,7 @@
             </div>
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse">
-                    <thead class="text-slate-500 text-[10px] uppercase tracking-[0.2em] font-bold border-b border-white/5 bg-white/[0.015]">
+                    <thead id="standingsHead" class="text-slate-500 text-[10px] uppercase tracking-[0.2em] font-bold border-b border-white/5 bg-white/[0.015]">
                         <tr>
                             <th class="px-4 py-4 text-center">#</th>
                             <th class="px-4 py-4">Club</th>
@@ -308,10 +414,17 @@
                 <div class="flex items-start justify-between gap-2 mb-4">
                     <div>
                         <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-emerald-400 block mb-1">Tactical Efficiency</span>
-                        <h2 class="font-display text-lg md:text-xl font-bold text-white">Attack vs Defense Quadrant</h2>
-                        <p class="text-xs text-slate-400 mt-1">Goals Scored/Game vs Goals Conceded/Game (top-right = best)</p>
+                        <h2 id="quadrantTitle" class="font-display text-lg md:text-xl font-bold text-white">Attack vs Defense Quadrant</h2>
+                        <p id="quadrantSub" class="text-xs text-slate-400 mt-1">Goals Scored/Game vs Goals Conceded/Game (top-right = best)</p>
                     </div>
-                    <span class="font-mono-num text-[9px] text-slate-600 shrink-0">@totalf0otball</span>
+                    <div class="flex flex-col items-end gap-1.5 shrink-0">
+                        <div class="inline-flex p-0.5 rounded-lg bg-white/[0.04] border border-white/5">
+                            <button onclick="setQuadMode('vector')" id="btnQuadVector" class="px-2.5 py-1 rounded-md text-[10px] font-bold bg-emerald-500 text-slate-950 transition">xG → Actual</button>
+                            <button onclick="setQuadMode('actual')" id="btnQuadActual" class="px-2.5 py-1 rounded-md text-[10px] font-bold text-slate-400 hover:text-white transition">Actual</button>
+                            <button onclick="setQuadMode('xg')" id="btnQuadXg" class="px-2.5 py-1 rounded-md text-[10px] font-bold text-slate-400 hover:text-white transition">xG</button>
+                        </div>
+                        <span class="font-mono-num text-[9px] text-slate-600">@totalf0otball</span>
+                    </div>
                 </div>
                 <div class="flex-1 min-h-[320px] relative">
                     <canvas id="quadrantChart"></canvas>
@@ -338,6 +451,32 @@
             </div>
         </section>
 
+        <!-- Actual Pts vs Expected Points (xPts Dumbbell Plot) -->
+        <section id="secXptsDelta" class="panel rounded-[28px] p-6 md:p-8 hidden">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-[0.3em] text-amber-400 block mb-1">Performance vs Underlying Chances</span>
+                    <h2 class="font-display text-xl md:text-2xl font-bold text-white">Actual Points vs Expected Points (xPts)</h2>
+                    <p id="xptsDeltaSub" class="text-xs text-slate-400 mt-1">Comparing table points against shot-level Monte Carlo expected points · Updated per matchweek</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                    <div class="inline-flex p-1 rounded-xl bg-white/[0.04] border border-white/5">
+                        <button onclick="setXptsLens('hyb65')" id="btnLensHyb" class="px-3 py-1 rounded-lg text-[11px] font-bold bg-amber-400 text-slate-950 transition">Hyb</button>
+                        <button onclick="setXptsLens('xg')" id="btnLensXg" class="px-3 py-1 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition">xG</button>
+                        <button onclick="setXptsLens('xgot')" id="btnLensXgot" class="px-3 py-1 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition">xGOT</button>
+                        <button onclick="setXptsLens('pillars')" id="btnLensPillars" class="px-3 py-1 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition">4-Pillar Bridge</button>
+                    </div>
+                    <div class="flex items-center gap-3 text-[10px] font-mono-num text-slate-400">
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cyan-400 inline-block"></span> xPts</span>
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> Actual</span>
+                        <button onclick="openMethodology()" class="text-cyan-400 hover:text-cyan-300 underline underline-offset-2">Definitions →</button>
+                        <span class="text-slate-600">@totalf0otball</span>
+                    </div>
+                </div>
+            </div>
+            <div id="xptsDumbbellRows" class="space-y-3"></div>
+        </section>
+
         <!-- Same-Stage League-Wide Comparison & Light Season Simulation -->
         <section class="grid grid-cols-1 xl:grid-cols-12 gap-6">
             <div class="xl:col-span-6 panel rounded-[28px] p-6 md:p-8">
@@ -352,12 +491,16 @@
             </div>
 
             <div class="xl:col-span-6 panel rounded-[28px] p-6 md:p-8">
-                <div class="flex items-center justify-between mb-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
                     <div>
                         <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-emerald-400 block mb-1">2,000-Run Fixture Simulation</span>
                         <h2 class="font-display text-lg md:text-xl font-bold text-white">Projected Finish Probabilities</h2>
+                        <p id="simSubtitle" class="text-[11px] text-slate-400 mt-0.5">Remaining fixtures simulated using xPts (Hyb) team strength</p>
                     </div>
-                    <span class="font-mono-num text-[10px] text-slate-500">Shield · Top-2 · Top-6</span>
+                    <div class="inline-flex p-1 rounded-xl bg-white/[0.04] border border-white/5 self-start sm:self-auto">
+                        <button onclick="setSimMode('xpts')" id="btnSimXpts" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-emerald-500 text-slate-950 transition">xPts Strength</button>
+                        <button onclick="setSimMode('ppg')" id="btnSimPpg" class="px-2.5 py-1 rounded-lg text-[10px] font-bold text-slate-400 hover:text-white transition">Actual PPG</button>
+                    </div>
                 </div>
                 <div id="simProbBoard" class="space-y-2.5 max-h-[380px] overflow-y-auto custom-scrollbar pr-1"></div>
             </div>
@@ -465,15 +608,22 @@
         const ESPN_STANDINGS_URL = "https://site.api.espn.com/apis/v2/sports/soccer/ind.1/standings";
         const ESPN_SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/soccer/ind.1/scoreboard";
         const HIST_CSV_URL = "./isl_points_tables_2019_20_to_2025_26.csv";
-        const HIST_TRAJ_URL = "./isl_historical_trajectories.json";
         const HIST_MATCHES_URL = "./isl_historical_matches_2019_20_to_2025_26.json";
+        const XPTS_TABLE_URL = "./ISL_2026-27_Season_xPts_Table.csv";
+        const XPTS_MATCH_URL = "./ISL_2026-27_Match_xPts.csv";
         const SNAPSHOT_URL = "./isl_2026_27_snapshot.json";
+        const LIVE_PROXY_URL = "./api/live";
+        const USE_LOCAL_LOGOS = true; // Using local ./logos/<code>.png assets
         const MAX_GAMES = 24;
         const TOTAL_MAX_PTS = 72;
         const SYNC_INTERVAL = 60000;
         let snapshotMeta = null;
         let liveTableEnabled = true;
         let momentumMode = 'points';
+        let tableMode = 'actual';
+        let quadMode = 'vector';
+        let xptsLens = 'hyb65';
+        let simMode = 'xpts';
 
         let standingsData = [];
         let allEventsMap = new Map();
@@ -484,6 +634,8 @@
         let historicalBySeason = {};
         let historicalTrajectories = {};
         let historicalMatchesBySeason = {};
+        let xptsByClub = {};
+        let matchXptsList = [];
         let baseStandingsData = [];
         let fixtureTab = 'upcoming';
 
@@ -491,6 +643,7 @@
         let quadrantChart = null;
         let historyTrendChart = null;
         let modalHistChart = null;
+        let modalBridgeChart = null;
         let activeDatasetIndex = null;
 
         const TEAM_META = {
@@ -537,9 +690,16 @@
             return NAME_NORM[n] || n;
         }
 
+        function resolveLogoUrl(name) {
+            const m = TEAM_META[name];
+            if (!m) return "";
+            if (USE_LOCAL_LOGOS && m.code) return `./logos/${m.code}.png`;
+            return m.logo || "";
+        }
+
         const canvasLogoCache = {};
         function getCanvasLogo(name, onReady) {
-            const url = TEAM_META[name]?.logo;
+            const url = resolveLogoUrl(name);
             if (!url) return null;
             if (!canvasLogoCache[name]) {
                 const img = new Image();
@@ -587,11 +747,12 @@
 
         function getTeamLogo(name, sizeClass = "w-7 h-7") {
             const m = TEAM_META[name] || { code: name.slice(0,3).toUpperCase(), color: "#475569", logo: "" };
-            if (!m.logo) {
+            const logoUrl = resolveLogoUrl(name);
+            if (!logoUrl) {
                 return `<div class="${sizeClass} shrink-0">${fallbackBadgeSvg(m.code, m.color)}</div>`;
             }
             return `<div class="${sizeClass} shrink-0 relative flex items-center justify-center">
-                <img src="${m.logo}" alt="${m.code}" class="w-full h-full object-contain" onerror="this.outerHTML=\`${fallbackBadgeSvg(m.code, m.color).replace(/"/g, '&quot;')}\`">
+                <img src="${logoUrl}" alt="${m.code}" class="w-full h-full object-contain" onerror="this.outerHTML=\`${fallbackBadgeSvg(m.code, m.color).replace(/"/g, '&quot;')}\`">
             </div>`;
         }
 
@@ -614,6 +775,10 @@
 
         function parseStandingsEntries(entries) {
             standingsData = entries.map(e => {
+                // Support both trimmed snapshot objects and raw ESPN standings entries
+                if (e.p !== undefined && e.pts !== undefined && e.name) {
+                    return { ...e, name: normName(e.name) };
+                }
                 const stats = {};
                 (e.stats || []).forEach(s => stats[s.name] = parseInt(s.value ?? s.displayValue ?? 0, 10));
                 const name = normName(e.team.displayName);
@@ -700,7 +865,7 @@
                 if (snap.events?.length) {
                     allEventsMap.clear();
                     snap.events.forEach(ev => { if (ev?.id) allEventsMap.set(ev.id, ev); });
-                    liveEvents = snap.events.filter(ev => ev?.status?.type?.state === 'in');
+                    liveEvents = snap.events.filter(ev => (ev.state || ev?.status?.type?.state) === 'in');
                     const todayStr = new Date().toISOString().slice(0, 10);
                     todayEvents = snap.events.filter(ev => (ev?.date || '').startsWith(todayStr));
                 }
@@ -720,7 +885,7 @@
             let nextWindowStart = null;
 
             allEventsMap.forEach(ev => {
-                const state = ev?.competitions?.[0]?.status?.type?.state || ev?.status?.type?.state;
+                const state = ev.state || ev?.competitions?.[0]?.status?.type?.state || ev?.status?.type?.state;
                 if (state === 'in') active = true;
                 const ko = Date.parse(ev?.date || '');
                 if (!isNaN(ko)) {
@@ -736,6 +901,23 @@
         }
 
         async function fetchLiveStandingsAndScoreboard() {
+            // 1. Try centralized Cloudflare Pages Function (/api/live) first (edge-cached 60s)
+            try {
+                const proxyRes = await fetch(LIVE_PROXY_URL);
+                if (proxyRes.ok) {
+                    const proxyData = await proxyRes.json();
+                    if (proxyData.standings?.length) parseStandingsEntries(proxyData.standings);
+                    if (proxyData.events?.length) {
+                        todayEvents = proxyData.events;
+                        liveEvents = todayEvents.filter(ev => (ev.state || ev?.status?.type?.state) === 'in');
+                        todayEvents.forEach(ev => { if (ev?.id) allEventsMap.set(ev.id, ev); });
+                    }
+                    finalizeStandings();
+                    return;
+                }
+            } catch (_) {}
+
+            // 2. Direct 2-endpoint fallback (standings + scoreboard only — no 26-call schedule burst)
             const cb = `?_=${Date.now()}`;
             try {
                 const [stRes, sbRes] = await Promise.all([
@@ -751,6 +933,7 @@
                     const sbJson = await sbRes.json();
                     todayEvents = sbJson?.events || [];
                     liveEvents = todayEvents.filter(ev => ev?.status?.type?.state === 'in');
+                    todayEvents.forEach(ev => { if (ev?.id) allEventsMap.set(ev.id, ev); });
                 }
             } catch (err) {
                 console.warn("Using fallback standings:", err);
@@ -781,32 +964,108 @@
             }
         }
 
-        async function fetchHistoricalTrajectories() {
-            try {
-                const res = await fetch(HIST_TRAJ_URL + `?_=${Date.now()}`);
-                if (!res.ok) return;
-                const raw = await res.json();
-                historicalTrajectories = {};
-                Object.entries(raw).forEach(([club, seasons]) => {
-                    historicalTrajectories[normName(club)] = seasons;
-                });
-            } catch (e) { console.warn("Historical trajectories skipped:", e); }
-        }
-
         async function fetchHistoricalMatches() {
             try {
                 const res = await fetch(HIST_MATCHES_URL + `?_=${Date.now()}`);
                 if (!res.ok) return;
                 const raw = await res.json();
                 historicalMatchesBySeason = {};
+                historicalTrajectories = {};
                 Object.entries(raw).forEach(([season, list]) => {
-                    historicalMatchesBySeason[season] = list.map(m => ({
+                    const normList = list.map(m => ({
                         ...m,
                         home: normName(m.home),
                         away: normName(m.away)
                     }));
+                    historicalMatchesBySeason[season] = normList;
+                    // Derive exact cumulative points trajectories directly from single-source match archive
+                    const clubPts = {};
+                    normList.forEach(m => {
+                        const hp = m.hs > m.as ? 3 : (m.hs === m.as ? 1 : 0);
+                        const ap = m.as > m.hs ? 3 : (m.hs === m.as ? 1 : 0);
+                        if (!clubPts[m.home]) clubPts[m.home] = [];
+                        if (!clubPts[m.away]) clubPts[m.away] = [];
+                        const hPrev = clubPts[m.home].length ? clubPts[m.home][clubPts[m.home].length - 1] : 0;
+                        const aPrev = clubPts[m.away].length ? clubPts[m.away][clubPts[m.away].length - 1] : 0;
+                        clubPts[m.home].push(hPrev + hp);
+                        clubPts[m.away].push(aPrev + ap);
+                    });
+                    Object.entries(clubPts).forEach(([club, arr]) => {
+                        if (!historicalTrajectories[club]) historicalTrajectories[club] = {};
+                        historicalTrajectories[club][season] = arr;
+                    });
                 });
             } catch (e) { console.warn("Historical matches skipped:", e); }
+        }
+
+        async function fetchXptsData() {
+            try {
+                const [tRes, mRes] = await Promise.all([
+                    fetch(XPTS_TABLE_URL + `?_=${Date.now()}`),
+                    fetch(XPTS_MATCH_URL + `?_=${Date.now()}`)
+                ]);
+                if (tRes.ok) {
+                    const txt = await tRes.text();
+                    const lines = txt.replace(/\r/g, '').split('\n').filter(l => l.trim() !== '');
+                    const hdr = lines[0].split(',').map(s => s.trim());
+                    xptsByClub = {};
+                    lines.slice(1).forEach(line => {
+                        const cols = line.split(',').map(s => s.trim());
+                        const row = {};
+                        hdr.forEach((h, idx) => row[h] = cols[idx]);
+                        const club = normName(row.Team || '');
+                        if (!club) return;
+                        xptsByClub[club] = {
+                            club,
+                            rankActual: parseInt(row.Rank_Actual, 10),
+                            rankHyb65: parseInt(row.Rank_Hyb65, 10),
+                            mp: parseInt(row.MP, 10),
+                            pts: parseFloat(row.Pts),
+                            xG: parseFloat(row.xG),
+                            xGA: parseFloat(row.xGA),
+                            xGD: parseFloat(row.xGD),
+                            xGOT: parseFloat(row.xGOT),
+                            xGOTA: parseFloat(row.xGOTA),
+                            xPts_xG: parseFloat(row.xPts_xG),
+                            xPts_xGOT: parseFloat(row.xPts_xGOT),
+                            xPts_Hyb65: parseFloat(row.xPts_Hyb65),
+                            ptsVsXg: parseFloat(row.Pts_vs_xPts_xG),
+                            ptsVsHyb65: parseFloat(row.Pts_vs_xPts_Hyb65),
+                            ptsVsXgot: parseFloat(row.Pts_vs_xPts_xGOT),
+                            attExec: parseFloat(row.Att_Exec_Delta),
+                            defExec: parseFloat(row.Def_Exec_Delta),
+                            ourGk: parseFloat(row.Our_GK_xPts),
+                            oppGk: parseFloat(row.Opp_GK_xPts),
+                            gkPrevented: parseFloat(row.GK_Goals_Prevented)
+                        };
+                    });
+                }
+                if (mRes.ok) {
+                    const txt = await mRes.text();
+                    const lines = txt.replace(/\r/g, '').split('\n').filter(l => l.trim() !== '');
+                    const hdr = lines[0].split(',').map(s => s.trim());
+                    matchXptsList = lines.slice(1).map(line => {
+                        const cols = line.split(',').map(s => s.trim());
+                        const r = {};
+                        hdr.forEach((h, idx) => r[h] = cols[idx]);
+                        return {
+                            date: r.Date,
+                            home: normName(r.Home_Team || ''),
+                            away: normName(r.Away_Team || ''),
+                            hg: parseInt(r.Home_Goals, 10),
+                            ag: parseInt(r.Away_Goals, 10),
+                            hXg: parseFloat(r.Home_xG),
+                            aXg: parseFloat(r.Away_xG),
+                            hXgot: parseFloat(r.Home_xGOT),
+                            aXgot: parseFloat(r.Away_xGOT),
+                            hXptsHyb: parseFloat(r.Home_xPts_Hyb65),
+                            aXptsHyb: parseFloat(r.Away_xPts_Hyb65),
+                            hXptsXg: parseFloat(r.Home_xPts_xG),
+                            aXptsXg: parseFloat(r.Away_xPts_xG)
+                        };
+                    });
+                }
+            } catch (e) { console.warn("xPts CSVs skipped:", e); }
         }
 
         async function fetchHistoricalCSV() {
@@ -838,6 +1097,21 @@
         }
 
         function parseMatch(ev) {
+            // Support both trimmed snapshot events and raw ESPN events
+            if (ev && ev.home && ev.away && ev.state !== undefined) {
+                return {
+                    id: ev.id,
+                    dateIso: ev.date,
+                    dateObj: new Date(ev.date),
+                    venue: ev.venue || 'ISL Venue',
+                    home: normName(ev.home),
+                    away: normName(ev.away),
+                    hScore: ev.hScore ?? null,
+                    aScore: ev.aScore ?? null,
+                    state: ev.state,
+                    detail: ev.detail || ''
+                };
+            }
             const comp = ev.competitions?.[0];
             if (!comp) return null;
             const h = comp.competitors?.find(c => c.homeAway === 'home');
@@ -897,13 +1171,14 @@
 
             const maxG = Math.max(1, ...Object.values(clubMatches).map(arr => arr.length));
             const rankByClub = {};
-            standingsData.forEach(t => rankByClub[t.name] = []);
+            const alphaOrder = [...standingsData].sort((a, b) => a.name.localeCompare(b.name));
+            alphaOrder.forEach((t, idx) => rankByClub[t.name] = [idx + 1]); // G0: alphabetical before any match
             for (let g = 1; g <= maxG; g++) {
                 const snap = standingsData.map(t => {
                     const ms = clubMatches[t.name] || [];
                     const pts = ms.slice(0, g).reduce((s, x) => s + x.pts, 0);
                     return { name: t.name, pts };
-                }).sort((a, b) => b.pts - a.pts);
+                }).sort((a, b) => b.pts - a.pts || a.name.localeCompare(b.name));
                 snap.forEach((item, idx) => rankByClub[item.name].push(idx + 1));
             }
 
@@ -1038,8 +1313,109 @@
             `;
         }
 
+        function deltaBadgeCls(val) {
+            if (Math.abs(val) <= 0.5) return 'text-amber-300 bg-amber-500/10 border-amber-500/25';
+            return val > 0 ? 'text-emerald-400 bg-emerald-500/10 border-emerald-500/25' : 'text-rose-400 bg-rose-500/10 border-rose-500/25';
+        }
+
+        function setTableMode(mode) {
+            tableMode = mode;
+            const bA = document.getElementById('btnTblActual');
+            const bE = document.getElementById('btnTblExpected');
+            const title = document.getElementById('standingsTitle');
+            const sub = document.getElementById('standingsSub');
+            if (bA && bE) {
+                bA.className = mode === 'actual' ? 'px-3 py-1 rounded-lg text-[11px] font-bold bg-emerald-500 text-slate-950 transition' : 'px-3 py-1 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition';
+                bE.className = mode === 'expected' ? 'px-3 py-1 rounded-lg text-[11px] font-bold bg-amber-400 text-slate-950 transition' : 'px-3 py-1 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition';
+            }
+            if (title) title.innerText = mode === 'actual' ? 'Live Standings & Form Matrix' : `Expected Points Table · xPts Hyb (${matchXptsList.length} Matches)`;
+            if (sub) sub.innerText = mode === 'actual'
+                ? 'Click any club row for schedule, title math, and 7-year historical comparison'
+                : 'Sorted by Hybrid xPts · Updated at end of each matchweek';
+            renderTable(new Set(liveEvents.flatMap(ev => { const m = parseMatch(ev); return m ? [m.home, m.away] : []; })));
+        }
+
         function renderTable(liveTeamNames) {
+            const thead = document.getElementById('standingsHead');
             const tbody = document.getElementById('standingsBody');
+
+            if (tableMode === 'expected' && Object.keys(xptsByClub).length > 0) {
+                thead.innerHTML = `<tr>
+                    <th class="px-4 py-4 text-center">xRank</th>
+                    <th class="px-4 py-4">Club</th>
+                    <th class="px-2 py-4 text-center">MP</th>
+                    <th class="px-2 py-4 text-center">xG</th>
+                    <th class="px-2 py-4 text-center">xGA</th>
+                    <th class="px-2 py-4 text-center">xGD</th>
+                    <th class="hidden md:table-cell px-2 py-4 text-center">xGOT</th>
+                    <th class="hidden lg:table-cell px-2 py-4 text-center text-cyan-400/80">xPts (xG)</th>
+                    <th class="hidden lg:table-cell px-2 py-4 text-center text-violet-400/80">xPts (xGOT)</th>
+                    <th class="px-3 py-4 text-right text-amber-300">xPts (Hyb)</th>
+                    <th class="px-4 md:px-6 py-4 text-right">Pts − xPts</th>
+                </tr>`;
+
+                const rows = Object.values(xptsByClub).sort((a, b) => b.xPts_Hyb65 - a.xPts_Hyb65 || b.xGD - a.xGD);
+                tbody.innerHTML = rows.map((x, idx) => {
+                    const xRank = idx + 1;
+                    const liveClub = standingsData.find(t => t.name === x.club);
+                    const actualRank = liveClub ? liveClub.rank : x.rankActual;
+                    const rankDiff = actualRank - xRank; // positive = xRank is higher? Wait: if actual=11 and xRank=9, xRank is 2 spots better; if actual=4 and xRank=11, actual is +7 ahead of xRank
+                    const rankBadge = rankDiff > 0
+                        ? `<span class="font-mono-num text-[9px] text-rose-400 ml-1" title="Actual #${actualRank}">(A#${actualRank})</span>`
+                        : (rankDiff < 0 ? `<span class="font-mono-num text-[9px] text-emerald-400 ml-1" title="Actual #${actualRank}">(A#${actualRank})</span>`
+                        : `<span class="font-mono-num text-[9px] text-slate-500 ml-1">(=)</span>`);
+
+                    let zoneClass = 'zone-mid';
+                    if (idx === 0) zoneClass = 'zone-1';
+                    else if (idx === 1) zoneClass = 'zone-2';
+                    else if (idx <= 5) zoneClass = 'zone-playoff';
+                    else if (idx >= 10) zoneClass = 'zone-risk';
+
+                    const xgdCol = x.xGD > 0 ? 'text-emerald-400' : (x.xGD < 0 ? 'text-rose-400' : 'text-slate-500');
+                    const delta = x.ptsVsHyb65;
+                    const dCol = deltaBadgeCls(delta);
+
+                    return `<tr onclick="openDeepDive('${x.club}')" class="border-b border-white/[0.04] hover:bg-white/[0.04] transition cursor-pointer ${zoneClass}">
+                        <td class="px-4 py-4 text-center font-mono-num text-xs font-bold text-slate-300">${xRank}${rankBadge}</td>
+                        <td class="px-4 py-4">
+                            <div class="flex items-center gap-3">
+                                ${getTeamLogo(x.club, "w-7 h-7")}
+                                <span class="text-xs sm:text-sm font-semibold text-white truncate">${x.club}</span>
+                            </div>
+                        </td>
+                        <td class="px-2 py-4 text-center font-mono-num text-xs text-slate-400">${x.mp}</td>
+                        <td class="px-2 py-4 text-center font-mono-num text-xs text-emerald-300">${x.xG.toFixed(2)}</td>
+                        <td class="px-2 py-4 text-center font-mono-num text-xs text-rose-300">${x.xGA.toFixed(2)}</td>
+                        <td class="px-2 py-4 text-center font-mono-num text-xs font-bold ${xgdCol}">${x.xGD > 0 ? '+' : ''}${x.xGD.toFixed(2)}</td>
+                        <td class="hidden md:table-cell px-2 py-4 text-center font-mono-num text-xs text-slate-300">${x.xGOT.toFixed(2)}</td>
+                        <td class="hidden lg:table-cell px-2 py-4 text-center font-mono-num text-xs text-cyan-300">${x.xPts_xG.toFixed(2)}</td>
+                        <td class="hidden lg:table-cell px-2 py-4 text-center font-mono-num text-xs text-violet-300">${x.xPts_xGOT.toFixed(2)}</td>
+                        <td class="px-3 py-4 text-right font-mono-num text-sm font-extrabold text-amber-300">${x.xPts_Hyb65.toFixed(2)}</td>
+                        <td class="px-4 md:px-6 py-4 text-right">
+                            <span class="px-2.5 py-1 rounded-full font-mono-num text-[10px] font-bold border ${dCol}">${delta >= 0 ? '+' : ''}${delta.toFixed(2)}</span>
+                        </td>
+                    </tr>`;
+                }).join('');
+                return;
+            }
+
+            thead.innerHTML = `<tr>
+                <th class="px-4 py-4 text-center">#</th>
+                <th class="px-4 py-4">Club</th>
+                <th class="px-2 py-4 text-center">P</th>
+                <th class="px-2 py-4 text-center">W</th>
+                <th class="px-2 py-4 text-center">D</th>
+                <th class="px-2 py-4 text-center">L</th>
+                <th class="hidden lg:table-cell px-4 py-4 text-center">W / D / L Split</th>
+                <th class="px-2 py-4 text-center">GF:GA</th>
+                <th class="px-2 py-4 text-center">GD</th>
+                <th class="hidden sm:table-cell px-2 py-4 text-center">PPG</th>
+                <th class="hidden xl:table-cell px-2 py-4 text-center text-emerald-400/80">H-PPG</th>
+                <th class="hidden xl:table-cell px-2 py-4 text-center text-cyan-400/80">A-PPG</th>
+                <th class="hidden md:table-cell px-4 py-4 text-center">Form</th>
+                <th class="px-4 md:px-6 py-4 text-right text-white">PTS</th>
+            </tr>`;
+
             tbody.innerHTML = standingsData.map((t, i) => {
                 let zoneClass = 'zone-mid', pillClass = 'pill-slate', pillLabel = 'Mid';
                 if (i === 0) { zoneClass = 'zone-1'; pillClass = 'pill-gold'; pillLabel = 'Leader'; }
@@ -1259,15 +1635,56 @@
             `;
         }
 
+        function setQuadMode(mode) {
+            quadMode = mode;
+            const bV = document.getElementById('btnQuadVector');
+            const bA = document.getElementById('btnQuadActual');
+            const bX = document.getElementById('btnQuadXg');
+            const title = document.getElementById('quadrantTitle');
+            const sub = document.getElementById('quadrantSub');
+            if (bV && bA && bX) {
+                bV.className = mode === 'vector' ? 'px-2.5 py-1 rounded-md text-[10px] font-bold bg-emerald-500 text-slate-950 transition' : 'px-2.5 py-1 rounded-md text-[10px] font-bold text-slate-400 hover:text-white transition';
+                bA.className = mode === 'actual' ? 'px-2.5 py-1 rounded-md text-[10px] font-bold bg-emerald-500 text-slate-950 transition' : 'px-2.5 py-1 rounded-md text-[10px] font-bold text-slate-400 hover:text-white transition';
+                bX.className = mode === 'xg' ? 'px-2.5 py-1 rounded-md text-[10px] font-bold bg-amber-400 text-slate-950 transition' : 'px-2.5 py-1 rounded-md text-[10px] font-bold text-slate-400 hover:text-white transition';
+            }
+            if (title) title.innerText = mode === 'vector'
+                ? 'Attack vs Defense (xG → Actual)'
+                : (mode === 'actual' ? 'Attack vs Defense Quadrant' : 'Expected Attack vs Defense (xG)');
+            if (sub) sub.innerText = mode === 'vector'
+                ? 'Ring = Expected (xG/G, xGA/G) → Logo = Actual (GF/G, GA/G) · Green arrow = Overperforming · Red = Underperforming'
+                : (mode === 'actual'
+                    ? 'Goals Scored/Game vs Goals Conceded/Game (top-right = best)'
+                    : `xG/Game vs xGA/Game through ${matchXptsList.length} matches (top-right = best)`);
+            renderQuadrantChart();
+        }
+
         function renderQuadrantChart() {
             const ctx = document.getElementById('quadrantChart').getContext('2d');
-            const avgGf = standingsData.reduce((s, t) => s + t.gfPg, 0) / standingsData.length;
-            const avgGa = standingsData.reduce((s, t) => s + t.gaPg, 0) / standingsData.length;
+            const hasXpts = Object.keys(xptsByClub).length > 0;
+            const isVector = quadMode === 'vector' && hasXpts;
+            const useXg = quadMode === 'xg' && hasXpts;
 
-            const datasets = standingsData.map(t => ({
+            const ptsList = standingsData.map(t => {
+                const xp = xptsByClub[t.name];
+                const xGf = xp ? (xp.xG / (xp.mp || 1)) : t.gfPg;
+                const xGa = xp ? (xp.xGA / (xp.mp || 1)) : t.gaPg;
+                const gf = useXg ? xGf : t.gfPg;
+                const ga = useXg ? xGa : t.gaPg;
+                return { name: t.name, gf, ga, xGf, xGa, actGf: t.gfPg, actGa: t.gaPg };
+            });
+            const avgGf = ptsList.reduce((s, t) => s + t.gf, 0) / ptsList.length;
+            const avgGa = ptsList.reduce((s, t) => s + t.ga, 0) / ptsList.length;
+
+            const datasets = ptsList.map(t => ({
                 label: t.name,
                 code: TEAM_META[t.name]?.code || t.name,
-                data: [{ x: Number(t.gfPg.toFixed(2)), y: Number(t.gaPg.toFixed(2)) }],
+                xGf: Number(t.xGf.toFixed(2)),
+                xGa: Number(t.xGa.toFixed(2)),
+                actGf: Number(t.actGf.toFixed(2)),
+                actGa: Number(t.actGa.toFixed(2)),
+                data: isVector
+                    ? [{ x: Number(t.actGf.toFixed(2)), y: Number(t.actGa.toFixed(2)) }, { x: Number(t.xGf.toFixed(2)), y: Number(t.xGa.toFixed(2)) }]
+                    : [{ x: Number(t.gf.toFixed(2)), y: Number(t.ga.toFixed(2)) }],
                 backgroundColor: TEAM_META[t.name]?.color || '#38bdf8',
                 pointRadius: 0,
                 pointHoverRadius: 12,
@@ -1277,15 +1694,81 @@
             const labelPlugin = {
                 id: 'quadLabels',
                 afterDatasetsDraw(chart) {
-                    const { ctx: c, scales: { x, y } } = chart;
+                    const { ctx: c, chartArea: ca, scales: { x, y } } = chart;
                     c.save();
                     const xAvg = x.getPixelForValue(avgGf);
                     const yAvg = y.getPixelForValue(avgGa);
-                    c.strokeStyle = 'rgba(255,255,255,0.12)';
+                    c.strokeStyle = 'rgba(255,255,255,0.14)';
                     c.setLineDash([4, 4]);
-                    c.beginPath(); c.moveTo(xAvg, chart.chartArea.top); c.lineTo(xAvg, chart.chartArea.bottom); c.stroke();
-                    c.beginPath(); c.moveTo(chart.chartArea.left, yAvg); c.lineTo(chart.chartArea.right, yAvg); c.stroke();
+                    c.beginPath(); c.moveTo(xAvg, ca.top); c.lineTo(xAvg, ca.bottom); c.stroke();
+                    c.beginPath(); c.moveTo(ca.left, yAvg); c.lineTo(ca.right, yAvg); c.stroke();
                     c.setLineDash([]);
+
+                    // Corner Quadrant Labels (Y is inverted: top = low GA = good defense, right = high GF = good attack)
+                    c.font = '700 8.5px "JetBrains Mono", monospace';
+                    c.textBaseline = 'top';
+                    c.textAlign = 'left';
+                    c.fillStyle = 'rgba(34, 211, 238, 0.55)';
+                    c.fillText('POOR ATTACK · GOOD DEFENSE', ca.left + 8, ca.top + 6);
+                    c.textAlign = 'right';
+                    c.fillStyle = 'rgba(16, 185, 129, 0.70)';
+                    c.fillText('GOOD ATTACK · GOOD DEFENSE', ca.right - 8, ca.top + 6);
+
+                    c.textBaseline = 'bottom';
+                    c.textAlign = 'left';
+                    c.fillStyle = 'rgba(244, 63, 94, 0.65)';
+                    c.fillText('POOR ATTACK · POOR DEFENSE', ca.left + 8, ca.bottom - 6);
+                    c.textAlign = 'right';
+                    c.fillStyle = 'rgba(245, 158, 11, 0.65)';
+                    c.fillText('GOOD ATTACK · POOR DEFENSE', ca.right - 8, ca.bottom - 6);
+
+                    if (isVector) {
+                        chart.data.datasets.forEach((ds) => {
+                            const x1 = x.getPixelForValue(ds.xGf);
+                            const y1 = y.getPixelForValue(ds.xGa);
+                            const x2 = x.getPixelForValue(ds.actGf);
+                            const y2 = y.getPixelForValue(ds.actGa);
+                            const netOver = ((ds.actGf - ds.xGf) - (ds.actGa - ds.xGa)) >= 0;
+                            const arrowCol = netOver ? '#10b981' : '#f43f5e';
+
+                            // Hollow ring at Expected (xG, xGA)
+                            c.beginPath();
+                            c.arc(x1, y1, 4.5, 0, Math.PI * 2);
+                            c.strokeStyle = arrowCol;
+                            c.lineWidth = 1.8;
+                            c.fillStyle = 'rgba(7,11,18,0.92)';
+                            c.fill();
+                            c.stroke();
+
+                            // Vector shaft + arrowhead stopping just before the 22px logo
+                            const dx = x2 - x1, dy = y2 - y1;
+                            const dist = Math.hypot(dx, dy);
+                            if (dist > 14) {
+                                const angle = Math.atan2(dy, dx);
+                                const tipX = x2 - Math.cos(angle) * 13;
+                                const tipY = y2 - Math.sin(angle) * 13;
+
+                                c.beginPath();
+                                c.moveTo(x1, y1);
+                                c.lineTo(tipX, tipY);
+                                c.strokeStyle = arrowCol;
+                                c.globalAlpha = 0.85;
+                                c.lineWidth = 1.8;
+                                c.stroke();
+
+                                // Arrowhead
+                                const headLen = 7;
+                                c.beginPath();
+                                c.moveTo(tipX, tipY);
+                                c.lineTo(tipX - headLen * Math.cos(angle - Math.PI / 6), tipY - headLen * Math.sin(angle - Math.PI / 6));
+                                c.lineTo(tipX - headLen * Math.cos(angle + Math.PI / 6), tipY - headLen * Math.sin(angle + Math.PI / 6));
+                                c.closePath();
+                                c.fillStyle = arrowCol;
+                                c.fill();
+                                c.globalAlpha = 1;
+                            }
+                        });
+                    }
                     c.restore();
 
                     chart.data.datasets.forEach((ds, i) => {
@@ -1308,16 +1791,124 @@
                         legend: { display: false },
                         tooltip: {
                             callbacks: {
-                                label: ctx => `${ctx.dataset.label}: ${ctx.parsed.x} GF/G, ${ctx.parsed.y} GA/G`
+                                label: ctx => {
+                                    const ds = ctx.dataset;
+                                    if (isVector) {
+                                        return `${ds.label} | Actual: ${ds.actGf} GF/G, ${ds.actGa} GA/G · xG: ${ds.xGf}/G, xGA: ${ds.xGa}/G`;
+                                    }
+                                    return quadMode === 'xg'
+                                        ? `${ds.label}: ${ctx.parsed.x} xG/G, ${ctx.parsed.y} xGA/G`
+                                        : `${ds.label}: ${ctx.parsed.x} GF/G, ${ctx.parsed.y} GA/G`;
+                                }
                             }
                         }
                     },
                     scales: {
-                        x: { grace: '10%', title: { display: true, text: 'Attack (Goals For / Game)', color: '#64748b', font: { size: 10 } }, grid: { color: 'rgba(255,255,255,0.03)' }, ticks: { color: '#64748b', font: { size: 10 } } },
-                        y: { reverse: true, grace: '10%', title: { display: true, text: 'Defense (Goals Against / Game)', color: '#64748b', font: { size: 10 } }, grid: { color: 'rgba(255,255,255,0.03)' }, ticks: { color: '#64748b', font: { size: 10 } } }
+                        x: { grace: '10%', title: { display: true, text: quadMode === 'xg' ? 'Expected Attack (xG / Game)' : 'Attack (Goals For / Game)', color: '#64748b', font: { size: 10 } }, grid: { color: 'rgba(255,255,255,0.03)' }, ticks: { color: '#64748b', font: { size: 10 } } },
+                        y: { reverse: true, grace: '10%', title: { display: true, text: quadMode === 'xg' ? 'Expected Defense (xGA / Game)' : 'Defense (Goals Against / Game)', color: '#64748b', font: { size: 10 } }, grid: { color: 'rgba(255,255,255,0.03)' }, ticks: { color: '#64748b', font: { size: 10 } } }
                     }
                 }
             });
+        }
+
+        function setXptsLens(lens) {
+            xptsLens = lens;
+            const ids = { hyb65: 'btnLensHyb', xg: 'btnLensXg', xgot: 'btnLensXgot', pillars: 'btnLensPillars' };
+            Object.entries(ids).forEach(([k, id]) => {
+                const b = document.getElementById(id);
+                if (!b) return;
+                b.className = k === lens
+                    ? 'px-3 py-1 rounded-lg text-[11px] font-bold bg-amber-400 text-slate-950 transition'
+                    : 'px-3 py-1 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition';
+            });
+            renderXptsDumbbell();
+        }
+
+        function renderXptsDumbbell() {
+            const sec = document.getElementById('secXptsDelta');
+            const rowsEl = document.getElementById('xptsDumbbellRows');
+            const subEl = document.getElementById('xptsDeltaSub');
+            if (!sec || !rowsEl || Object.keys(xptsByClub).length === 0) return;
+            sec.classList.remove('hidden');
+
+            if (xptsLens === 'pillars') {
+                if (subEl) subEl.innerText = `4-Pillar Attribution (Actual Pts − xPts (xG)) = Shooting Quality For + Shooting Quality Against + Goalkeeping For + Goalkeeping Against`;
+                const items = Object.values(xptsByClub).sort((a, b) => b.ptsVsXg - a.ptsVsXg);
+                const maxMag = Math.max(4, ...items.map(x => Math.abs(x.attExec) + Math.abs(x.defExec) + Math.abs(x.ourGk) + Math.abs(x.oppGk)));
+                const segDefs = [
+                    { key: 'attExec', label: 'Shooting Quality For', color: '#10b981' },
+                    { key: 'defExec', label: 'Shooting Quality Against', color: '#22d3ee' },
+                    { key: 'ourGk', label: 'Goalkeeping For', color: '#f59e0b' },
+                    { key: 'oppGk', label: 'Goalkeeping Against', color: '#a78bfa' }
+                ];
+                rowsEl.innerHTML = `<div class="flex flex-wrap items-center gap-4 pb-2 mb-1 border-b border-white/5 text-[10px] font-mono-num text-slate-400">
+                    ${segDefs.map(s => `<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:${s.color}"></span>${s.label}</span>`).join('')}
+                    <span class="text-slate-500 ml-auto">Left = Negative · Right = Positive</span>
+                </div>` + items.map(x => {
+                    const isNegligible = Math.abs(x.ptsVsXg) <= 0.5;
+                    const isOver = x.ptsVsXg >= 0;
+                    const dBadge = deltaBadgeCls(x.ptsVsXg);
+                    const posSegs = segDefs.filter(s => x[s.key] > 0).map(s => ({ ...s, w: (x[s.key] / maxMag) * 50 }));
+                    const negSegs = segDefs.filter(s => x[s.key] < 0).map(s => ({ ...s, w: (Math.abs(x[s.key]) / maxMag) * 50 }));
+                    return `<div onclick="openDeepDive('${x.club}')" class="flex flex-col md:flex-row md:items-center gap-3 p-3 rounded-2xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/5 cursor-pointer transition">
+                        <div class="flex items-center gap-2.5 min-w-0 md:w-48 shrink-0">
+                            ${getTeamLogo(x.club, "w-5 h-5")}
+                            <span class="text-xs font-bold text-white truncate">${x.club}</span>
+                        </div>
+                        <div class="flex-1 h-4 bg-white/[0.03] rounded-full relative overflow-hidden flex items-center">
+                            <div class="w-1/2 h-full flex justify-end items-center pr-px">
+                                ${negSegs.map(s => `<div class="h-2.5 first:rounded-l-sm" style="width:${s.w * 2}%; background:${s.color}; opacity:0.85" title="${s.label}: ${x[s.key].toFixed(2)}"></div>`).join('')}
+                            </div>
+                            <div class="w-px h-full bg-white/30 z-10"></div>
+                            <div class="w-1/2 h-full flex justify-start items-center pl-px">
+                                ${posSegs.map(s => `<div class="h-2.5 last:rounded-r-sm" style="width:${s.w * 2}%; background:${s.color}; opacity:0.9" title="${s.label}: +${x[s.key].toFixed(2)}"></div>`).join('')}
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between md:justify-end gap-2 shrink-0 md:w-40">
+                            <span class="font-mono-num text-[10px] text-slate-400">${x.xPts_xG.toFixed(1)} → ${x.pts}</span>
+                            <span class="px-2 py-0.5 rounded-full font-mono-num text-[10px] font-bold border ${dBadge}">${isOver ? '+' : ''}${x.ptsVsXg.toFixed(2)}</span>
+                        </div>
+                    </div>`;
+                }).join('');
+                return;
+            }
+
+            const lensLabel = xptsLens === 'hyb65' ? 'Hybrid xPts' : (xptsLens === 'xg' ? 'Pre-Shot xG' : 'Post-Shot xGOT');
+            if (subEl) subEl.innerText = `${lensLabel} · Comparing actual points vs expected points across ${matchXptsList.length} enriched matches`;
+
+            const items = Object.values(xptsByClub).map(x => {
+                const exp = xptsLens === 'hyb65' ? x.xPts_Hyb65 : (xptsLens === 'xg' ? x.xPts_xG : x.xPts_xGOT);
+                const delta = x.pts - exp;
+                return { ...x, exp, delta };
+            }).sort((a, b) => b.delta - a.delta);
+
+            const maxVal = Math.max(20, ...items.map(i => Math.max(i.pts, i.exp)));
+            rowsEl.innerHTML = items.map(item => {
+                const pExp = (item.exp / maxVal) * 100;
+                const pAct = (item.pts / maxVal) * 100;
+                const leftP = Math.min(pExp, pAct);
+                const widthP = Math.abs(pAct - pExp);
+                const isNegligible = Math.abs(item.delta) <= 0.5;
+                const isOver = item.delta >= 0;
+                const barCol = isNegligible ? 'bg-amber-400/50' : (isOver ? 'bg-emerald-400/50' : 'bg-rose-500/50');
+                const dBadge = deltaBadgeCls(item.delta);
+
+                return `<div onclick="openDeepDive('${item.club}')" class="flex items-center gap-3 p-2.5 rounded-2xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/5 cursor-pointer transition">
+                    <div class="w-36 sm:w-48 flex items-center gap-2.5 shrink-0 min-w-0">
+                        ${getTeamLogo(item.club, "w-5 h-5")}
+                        <span class="text-xs font-bold text-white truncate">${item.club}</span>
+                    </div>
+                    <div class="flex-1 relative h-3 bg-white/[0.04] rounded-full">
+                        <div class="absolute top-0 bottom-0 rounded-full ${barCol}" style="left:${leftP}%; width:${widthP}%"></div>
+                        <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-cyan-400 border-2 border-[#070b12]" style="left:${pExp}%" title="xPts: ${item.exp.toFixed(2)}"></div>
+                        <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-amber-400 border-2 border-[#070b12]" style="left:${pAct}%" title="Actual: ${item.pts}"></div>
+                    </div>
+                    <div class="w-36 sm:w-44 flex items-center justify-end gap-2 shrink-0">
+                        <span class="font-mono-num text-[10px] text-slate-400 hidden sm:inline">${item.pts} vs ${item.exp.toFixed(1)}</span>
+                        <span class="px-2 py-0.5 rounded-full font-mono-num text-[10px] font-bold border ${dBadge}">${isOver ? '+' : ''}${item.delta.toFixed(2)}</span>
+                    </div>
+                </div>`;
+            }).join('');
         }
 
         function setMomentumMode(mode) {
@@ -1339,7 +1930,7 @@
             const maxLen = isRank
                 ? Math.max(1, ...standingsData.map(t => (t.rankHistory || []).length))
                 : Math.max(2, ...standingsData.map(t => (t.history || [0]).length));
-            const labels = Array.from({ length: maxLen }, (_, i) => isRank ? `G${i + 1}` : `G${i}`);
+            const labels = Array.from({ length: maxLen }, (_, i) => `G${i}`);
 
             const datasets = standingsData.map((t, idx) => {
                 const col = TEAM_META[t.name]?.color || '#38bdf8';
@@ -1439,6 +2030,21 @@
             }).join('');
         }
 
+        function setSimMode(mode) {
+            simMode = mode;
+            const bX = document.getElementById('btnSimXpts');
+            const bP = document.getElementById('btnSimPpg');
+            const sub = document.getElementById('simSubtitle');
+            if (bX && bP) {
+                bX.className = mode === 'xpts' ? 'px-2.5 py-1 rounded-lg text-[10px] font-bold bg-emerald-500 text-slate-950 transition' : 'px-2.5 py-1 rounded-lg text-[10px] font-bold text-slate-400 hover:text-white transition';
+                bP.className = mode === 'ppg' ? 'px-2.5 py-1 rounded-lg text-[10px] font-bold bg-amber-400 text-slate-950 transition' : 'px-2.5 py-1 rounded-lg text-[10px] font-bold text-slate-400 hover:text-white transition';
+            }
+            if (sub) sub.innerText = mode === 'xpts'
+                ? 'Remaining fixtures simulated using xPts (Hyb) team strength'
+                : 'Remaining fixtures simulated using actual PPG team strength';
+            renderSimProbBoard();
+        }
+
         function renderSimProbBoard() {
             const el = document.getElementById('simProbBoard');
             if (!el) return;
@@ -1446,12 +2052,18 @@
             const N = 2000;
             const counts = {};
             const basePts = {}, baseGd = {}, strength = {};
+            const useXpts = simMode === 'xpts' && Object.keys(xptsByClub).length > 0;
             standingsData.forEach(t => {
                 counts[t.name] = { shield: 0, top2: 0, top6: 0, sumPts: 0 };
                 basePts[t.name] = t.pts;
                 baseGd[t.name] = t.gd;
-                // Blend PPG with slight regression to mean 1.35 for stability early season
-                strength[t.name] = (t.ppg * t.p + 1.35 * 4) / (t.p + 4);
+                const xp = xptsByClub[t.name];
+                if (useXpts && xp && xp.mp > 0) {
+                    const xRate = xp.xPts_Hyb65 / xp.mp;
+                    strength[t.name] = (xRate * xp.mp + 1.35 * 3) / (xp.mp + 3);
+                } else {
+                    strength[t.name] = (t.ppg * t.p + 1.35 * 4) / (t.p + 4);
+                }
             });
 
             for (let iter = 0; iter < N; iter++) {
@@ -1696,6 +2308,7 @@
         function openDeepDive(name) {
             const team = standingsData.find(t => t.name === name);
             if (!team) return;
+            document.getElementById('teamModal').classList.remove('hidden');
             const othersMax = Math.max(...standingsData.filter(x => x.name !== name).map(x => x.maxPts));
             document.getElementById('modalHeader').innerHTML = `<div class="flex items-center gap-4">
                 ${getTeamLogo(name, "w-12 h-12")}
@@ -1712,6 +2325,118 @@
             document.getElementById('modalRemGames').innerText = `${team.rem} Games Remaining`;
             document.getElementById('modalMaxPts').innerText = `${team.maxPts} MAX`;
             document.getElementById('modalSafetyMath').innerText = `Current Floor: ${team.pts} Pts`;
+
+            const xpSection = document.getElementById('modalXptsSection');
+            const xp = xptsByClub[name];
+            if (xp && xpSection) {
+                xpSection.classList.remove('hidden');
+                document.getElementById('modalXptsMeta').innerText = `Through ${xp.mp} Enriched Matches · xRank #${xp.rankHyb65}`;
+                const dCol = Math.abs(xp.ptsVsHyb65) <= 0.5 ? 'text-amber-300' : (xp.ptsVsHyb65 > 0 ? 'text-emerald-400' : 'text-rose-400');
+                const attCol = xp.attExec >= 0 ? 'text-emerald-400' : 'text-rose-400';
+                const gkCol = xp.gkPrevented >= 0 ? 'text-emerald-400' : 'text-rose-400';
+                document.getElementById('modalXptsGrid').innerHTML = `
+                    <div class="p-3 rounded-xl bg-white/[0.03] border border-white/5">
+                        <span class="text-[9px] text-slate-500 uppercase font-bold block">xPts (Hyb)</span>
+                        <span class="font-mono-num text-base font-extrabold text-amber-300">${xp.xPts_Hyb65.toFixed(2)}</span>
+                        <span class="font-mono-num text-[10px] ${dCol} block">${xp.ptsVsHyb65 >= 0 ? '+' : ''}${xp.ptsVsHyb65.toFixed(2)} vs Pts</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-white/[0.03] border border-white/5">
+                        <span class="text-[9px] text-slate-500 uppercase font-bold block">xPts (xG / xGOT)</span>
+                        <span class="font-mono-num text-sm font-bold text-cyan-300">${xp.xPts_xG.toFixed(2)} / ${xp.xPts_xGOT.toFixed(2)}</span>
+                        <span class="font-mono-num text-[10px] text-slate-400 block">Chance vs Exec</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-white/[0.03] border border-white/5">
+                        <span class="text-[9px] text-slate-500 uppercase font-bold block">xG : xGA (xGD)</span>
+                        <span class="font-mono-num text-sm font-bold text-white">${xp.xG.toFixed(1)} : ${xp.xGA.toFixed(1)}</span>
+                        <span class="font-mono-num text-[10px] ${xp.xGD >= 0 ? 'text-emerald-400' : 'text-rose-400'} block">${xp.xGD >= 0 ? '+' : ''}${xp.xGD.toFixed(2)} xGD</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-white/[0.03] border border-white/5">
+                        <span class="text-[9px] text-slate-500 uppercase font-bold block">xGOT · GK Prev</span>
+                        <span class="font-mono-num text-sm font-bold text-white">${xp.xGOT.toFixed(1)} <span class="${attCol}">(${xp.attExec >= 0 ? '+' : ''}${xp.attExec.toFixed(1)})</span></span>
+                        <span class="font-mono-num text-[10px] ${gkCol} block">GK: ${xp.gkPrevented >= 0 ? '+' : ''}${xp.gkPrevented.toFixed(2)}</span>
+                    </div>`;
+                const bCanvas = document.getElementById('modalBridgeChart');
+                if (bCanvas) {
+                    let cur = xp.xPts_xG;
+                    const s1 = [0, Number(cur.toFixed(2))];
+                    const step = (delta) => {
+                        const prev = cur;
+                        cur += delta;
+                        return [Number(Math.min(prev, cur).toFixed(2)), Number(Math.max(prev, cur).toFixed(2))];
+                    };
+                    const s2 = step(xp.attExec);
+                    const s3 = step(xp.defExec);
+                    const s4 = step(xp.ourGk);
+                    const s5 = step(xp.oppGk);
+                    const s6 = [0, xp.pts];
+                    const deltas = [xp.xPts_xG, xp.attExec, xp.defExec, xp.ourGk, xp.oppGk, xp.pts];
+                    const colors = [
+                        '#22d3ee',
+                        xp.attExec >= 0 ? '#10b981' : '#f43f5e',
+                        xp.defExec >= 0 ? '#10b981' : '#f43f5e',
+                        xp.ourGk >= 0 ? '#10b981' : '#f43f5e',
+                        xp.oppGk >= 0 ? '#10b981' : '#f43f5e',
+                        '#f59e0b'
+                    ];
+                    const wfLabelsPlugin = {
+                        id: 'wfLabels',
+                        afterDatasetsDraw(chart) {
+                            const { ctx: c } = chart;
+                            const meta = chart.getDatasetMeta(0);
+                            c.save();
+                            c.font = '700 10px "JetBrains Mono", monospace';
+                            c.textAlign = 'center';
+                            meta.data.forEach((bar, i) => {
+                                const v = deltas[i];
+                                const txt = (i === 0 || i === 5) ? v.toFixed(1) : `${v >= 0 ? '+' : ''}${v.toFixed(2)}`;
+                                c.fillStyle = (i === 0) ? '#67e8f9' : (i === 5 ? '#fcd34d' : (v >= 0 ? '#6ee7b7' : '#fda4af'));
+                                c.fillText(txt, bar.x, Math.min(bar.y, bar.base) - 5);
+                            });
+                            c.restore();
+                        }
+                    };
+                    if (modalBridgeChart) modalBridgeChart.destroy();
+                    modalBridgeChart = new Chart(bCanvas.getContext('2d'), {
+                        type: 'bar',
+                        data: {
+                            labels: ['xPts (xG)', 'Shooting For', 'Shooting Agst', 'GK For', 'GK Agst', 'Actual'],
+                            datasets: [{
+                                data: [s1, s2, s3, s4, s5, s6],
+                                backgroundColor: colors,
+                                borderRadius: 6,
+                                borderSkipped: false
+                            }]
+                        },
+                        plugins: [wfLabelsPlugin],
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            layout: { padding: { top: 18 } },
+                            plugins: {
+                                legend: { display: false },
+                                tooltip: {
+                                    callbacks: {
+                                        title: (items) => {
+                                            const full = ['Base xPts (xG)', '1. Shooting Quality For', '2. Shooting Quality Against', '3. Goalkeeping For', '4. Goalkeeping Against', 'Actual Points'];
+                                            return full[items[0]?.dataIndex] || '';
+                                        },
+                                        label: (ctx) => {
+                                            const v = deltas[ctx.dataIndex];
+                                            return (ctx.dataIndex === 0 || ctx.dataIndex === 5) ? `${v.toFixed(2)} pts` : `${v >= 0 ? '+' : ''}${v.toFixed(2)} pts`;
+                                        }
+                                    }
+                                }
+                            },
+                            scales: {
+                                y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#64748b', font: { size: 10 } } },
+                                x: { grid: { display: false }, ticks: { color: '#cbd5e1', font: { size: 10 } } }
+                            }
+                        }
+                    });
+                }
+            } else if (xpSection) {
+                xpSection.classList.add('hidden');
+            }
 
             const histSection = document.getElementById('modalHistorySection');
             const hist = historicalByClub[name] || [];
@@ -1817,15 +2542,26 @@
                         ${getTeamLogo(opp, "w-5 h-5")}
                         <span class="text-xs font-semibold text-white truncate">${isH ? 'vs' : '@'} ${opp}</span>
                     </div>
-                    <span class="font-mono-num text-xs font-bold text-slate-300 shrink-0">${m.hScore !== null ? `${m.hScore}-${m.aScore}` : m.dateObj.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+                    <div class="text-right shrink-0">
+                        <div class="font-mono-num text-xs font-bold text-slate-300">${m.hScore !== null ? `${m.hScore}-${m.aScore}` : m.dateObj.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</div>
+                        ${(() => {
+                            const mx = m.state === 'post' ? matchXptsList.find(x => x.home === m.home && x.away === m.away) : null;
+                            if (!mx) return '';
+                            const myXg = isH ? mx.hXg : mx.aXg;
+                            const oppXg = isH ? mx.aXg : mx.hXg;
+                            const myXp = isH ? mx.hXptsHyb : mx.aXptsHyb;
+                            return `<div class="font-mono-num text-[9px] text-cyan-400/90 mt-0.5">xG ${myXg.toFixed(2)}-${oppXg.toFixed(2)} · ${myXp.toFixed(2)} xP</div>`;
+                        })()}
+                    </div>
                 </div>`;
             }).join('') : `<div class="col-span-full text-xs text-slate-500">Schedule loading or unavailable offline.</div>`;
 
-            document.getElementById('teamModal').classList.remove('hidden');
             lucide.createIcons();
         }
 
         function closeModal() { document.getElementById('teamModal').classList.add('hidden'); }
+        function openMethodology() { document.getElementById('methodologyModal').classList.remove('hidden'); lucide.createIcons(); }
+        function closeMethodology() { document.getElementById('methodologyModal').classList.add('hidden'); }
 
         function renderAllSections(liveSynced = false) {
             buildFormAndHistory();
@@ -1835,7 +2571,8 @@
             renderTable(liveTeamNames);
             renderPlot();
             renderKnockoutBracket();
-            renderQuadrantChart();
+            setQuadMode(quadMode);
+            renderXptsDumbbell();
             renderMomentumChart();
             renderSameStageBoard();
             renderSimProbBoard();
@@ -1874,13 +2611,13 @@
 
         async function syncAll(forceLive = false) {
             const hadSnap = allEventsMap.size > 0 || await loadSnapshot();
-            await Promise.all([fetchHistoricalCSV(), fetchHistoricalTrajectories(), fetchHistoricalMatches()]);
+            await Promise.all([fetchHistoricalCSV(), fetchHistoricalMatches(), fetchXptsData()]);
 
             const win = getMatchWindowState();
             let liveSynced = false;
             if (forceLive || win.active || !hadSnap) {
                 await fetchLiveStandingsAndScoreboard();
-                await fetchTeamSchedules();
+                if (!hadSnap) await fetchTeamSchedules();
                 liveSynced = true;
             }
             renderAllSections(liveSynced);
