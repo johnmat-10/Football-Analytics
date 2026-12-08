@@ -2742,9 +2742,9 @@
                         });
                     };
                     addPillar('1. Shooting Quality For', '1. SQ For', xp.attExec);
-                    addPillar('2. Shooting Quality Against', '2. SQ Agst', xp.defExec);
-                    addPillar('3. Goalkeeping For', '3. GK For', xp.ourGk);
-                    addPillar('4. Goalkeeping Against', '4. GK Agst', xp.oppGk);
+                    addPillar('2. Goalkeeping Against', '2. GK Agst', xp.oppGk);
+                    addPillar('3. Shooting Quality Against', '3. SQ Agst', xp.defExec);
+                    addPillar('4. Goalkeeping For', '4. GK For', xp.ourGk);
                     rows.push({ label: 'Actual Table Points', short: 'Actual Pts', prev: 0, next: xp.pts, val: xp.pts, isTotal: true, fill: '#f59e0b', txt: '#fcd34d' });
 
                     const maxVal = Math.max(8, ...rows.map(r => Math.max(r.prev, r.next)));
