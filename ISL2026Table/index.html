@@ -2566,9 +2566,10 @@
                 const labels = [...seasons, '2026-27*'];
                 const histChamps = p1.filter(v => v !== null);
                 const winnerAvg = histChamps.length ? Number((histChamps.reduce((a, b) => a + b, 0) / histChamps.length).toFixed(2)) : 2.16;
-                p1.push(Number(standingsData[0].ppg.toFixed(2)));
-                p4.push(Number((standingsData[3]?.ppg || 0).toFixed(2)));
-                p6.push(Number((standingsData[5]?.ppg || 0).toFixed(2)));
+                const byPpg = [...standingsData].sort((a, b) => b.ppg - a.ppg);
+                p1.push(Number((byPpg[0]?.ppg || 0).toFixed(2)));
+                p4.push(Number((byPpg[3]?.ppg || 0).toFixed(2)));
+                p6.push(Number((byPpg[5]?.ppg || 0).toFixed(2)));
 
                 const winnerAvgPlugin = {
                     id: 'winnerAvgLine',
@@ -2693,56 +2694,80 @@
                 const bridgeWrap = document.getElementById('modalBridgeVisual');
                 if (bridgeWrap) {
                     let cur = xp.xPts_xG;
-                    const steps = [
-                        { label: 'Base xPts (xG)', prev: 0, next: cur, val: cur, isTotal: true, barCls: 'from-cyan-500 to-cyan-300', txtCls: 'text-cyan-300' }
+                    const rows = [
+                        { label: 'Base xPts (xG)', short: 'Base xPts', prev: 0, next: cur, val: cur, isTotal: true, fill: '#22d3ee', txt: '#67e8f9' }
                     ];
-                    const addPillar = (label, delta) => {
+                    const addPillar = (label, short, delta) => {
                         const prev = cur;
                         cur = prev + delta;
-                        steps.push({
+                        rows.push({
                             label,
+                            short,
                             prev,
                             next: cur,
                             val: delta,
                             isTotal: false,
-                            barCls: delta >= 0 ? 'from-emerald-500 to-emerald-300' : 'from-rose-400 to-rose-600',
-                            txtCls: Math.abs(delta) <= 0.15 ? 'text-amber-300' : (delta >= 0 ? 'text-emerald-400' : 'text-rose-400')
+                            fill: delta >= 0 ? '#10b981' : '#f43f5e',
+                            txt: Math.abs(delta) <= 0.15 ? '#fcd34d' : (delta >= 0 ? '#34d399' : '#fb7185')
                         });
                     };
-                    addPillar('1. Shooting Quality For', xp.attExec);
-                    addPillar('2. Shooting Quality Against', xp.defExec);
-                    addPillar('3. Goalkeeping For', xp.ourGk);
-                    addPillar('4. Goalkeeping Against', xp.oppGk);
-                    steps.push({ label: 'Actual Table Points', prev: 0, next: xp.pts, val: xp.pts, isTotal: true, barCls: 'from-amber-500 to-amber-300', txtCls: 'text-amber-300' });
+                    addPillar('1. Shooting Quality For', '1. SQ For', xp.attExec);
+                    addPillar('2. Shooting Quality Against', '2. SQ Agst', xp.defExec);
+                    addPillar('3. Goalkeeping For', '3. GK For', xp.ourGk);
+                    addPillar('4. Goalkeeping Against', '4. GK Agst', xp.oppGk);
+                    rows.push({ label: 'Actual Table Points', short: 'Actual Pts', prev: 0, next: xp.pts, val: xp.pts, isTotal: true, fill: '#f59e0b', txt: '#fcd34d' });
 
-                    const maxVal = Math.max(8, ...steps.map(s => Math.max(s.prev, s.next)));
-                    const maxScale = maxVal * 1.08;
+                    const maxVal = Math.max(8, ...rows.map(r => Math.max(r.prev, r.next)));
+                    const tickStep = maxVal <= 12 ? 2 : (maxVal <= 25 ? 5 : 10);
+                    const maxScale = Math.ceil((maxVal * 1.06) / tickStep) * tickStep;
 
-                    bridgeWrap.innerHTML = steps.map(s => {
-                        const lo = Math.max(0, Math.min(s.prev, s.next));
-                        const hi = Math.max(0, Math.max(s.prev, s.next));
-                        const leftP = (lo / maxScale) * 100;
-                        const widthP = ((hi - lo) / maxScale) * 100;
-                        const nextP = (Math.max(0, s.next) / maxScale) * 100;
-                        const isPos = s.val >= 0;
-                        const valStr = s.isTotal
-                            ? s.val.toFixed(s.label.includes('Actual') ? 0 : 2)
-                            : `${isPos ? '+' : ''}${s.val.toFixed(2)}`;
-                        const tallyStr = s.isTotal ? '' : `<span class="text-slate-500 font-normal ml-1">→ ${s.next.toFixed(1)}</span>`;
+                    const W = 640, padL = 132, padR = 76, padT = 10, rowH = 30, barH = 16;
+                    const plotW = W - padL - padR;
+                    const H = padT + rows.length * rowH + 26;
+                    const xOf = v => padL + (Math.max(0, v) / maxScale) * plotW;
 
-                        return `<div class="space-y-1 sm:space-y-0 sm:flex sm:items-center sm:gap-3 ${s.isTotal ? 'py-1.5' : 'py-1'}">
-                            <div class="flex items-center justify-between sm:w-44 sm:shrink-0">
-                                <span class="text-[11px] sm:text-[10px] ${s.isTotal ? 'font-bold text-white' : 'text-slate-300'}">${s.label}</span>
-                                <span class="sm:hidden font-mono-num text-[11px] font-bold ${s.txtCls}">${valStr}${tallyStr}</span>
-                            </div>
-                            <div class="w-full sm:flex-1 h-4 rounded-full bg-white/[0.03] relative overflow-hidden">
-                                ${!s.isTotal && lo > 0 ? `<div class="absolute top-1.5 bottom-1.5 left-0 rounded-l-full bg-white/[0.06]" style="width:${leftP}%"></div>` : ''}
-                                <div class="absolute top-0.5 bottom-0.5 rounded-full bg-gradient-to-r ${s.barCls} shadow-sm" style="left:${leftP}%; width:max(${s.isTotal ? '6px' : '5px'}, ${widthP}%)"></div>
-                                ${!s.isTotal ? `<div class="absolute top-0 bottom-0 w-0.5 bg-white/75" style="left:${nextP}%" title="Running tally: ${s.next.toFixed(2)}"></div>` : ''}
-                            </div>
-                            <span class="hidden sm:block w-24 text-right font-mono-num text-[11px] font-bold ${s.txtCls} shrink-0">${valStr}${tallyStr}</span>
-                        </div>`;
+                    const ticks = [];
+                    for (let v = 0; v <= maxScale; v += tickStep) ticks.push(v);
+
+                    const gridSvg = ticks.map(v => {
+                        const x = xOf(v);
+                        return `<line x1="${x.toFixed(1)}" y1="${padT - 2}" x2="${x.toFixed(1)}" y2="${padT + rows.length * rowH}" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+                                <text x="${x.toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="10">${v}</text>`;
                     }).join('');
+
+                    const connectorsSvg = rows.slice(0, -1).map((r, i) => {
+                        const x = xOf(r.next);
+                        const y1 = padT + i * rowH + (rowH - barH) / 2 + barH;
+                        const y2 = padT + (i + 1) * rowH + (rowH - barH) / 2;
+                        return `<line x1="${x.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="rgba(226,232,240,0.45)" stroke-width="1.25" stroke-dasharray="3 2.5"/>`;
+                    }).join('');
+
+                    const barsSvg = rows.map((r, i) => {
+                        const y = padT + i * rowH + (rowH - barH) / 2;
+                        const yMid = padT + i * rowH + rowH / 2 + 3.5;
+                        const xPrev = xOf(r.prev);
+                        const xNext = xOf(r.next);
+                        let bx = Math.min(xPrev, xNext);
+                        let bw = Math.abs(xNext - xPrev);
+                        if (bw < 3) {
+                            bw = 3;
+                            if (r.val < 0) bx = Math.max(padL, xPrev - 3);
+                        }
+                        const valStr = r.isTotal
+                            ? r.val.toFixed(r.label.includes('Actual') ? 0 : 2)
+                            : `${r.val >= 0 ? '+' : ''}${r.val.toFixed(2)}`;
+                        return `<g>
+                            <text x="${padL - 10}" y="${yMid.toFixed(1)}" text-anchor="end" fill="${r.isTotal ? '#f8fafc' : '#cbd5e1'}" font-family="Inter, sans-serif" font-size="11" font-weight="${r.isTotal ? '700' : '500'}">${r.short}</text>
+                            <rect x="${bx.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${barH}" rx="4" fill="${r.fill}" fill-opacity="${r.isTotal ? '0.92' : '0.88'}"><title>${r.label}: ${valStr} (Tally: ${r.next.toFixed(2)})</title></rect>
+                            <text x="${W - 4}" y="${yMid.toFixed(1)}" text-anchor="end" fill="${r.txt}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">${valStr}</text>
+                        </g>`;
+                    }).join('');
+
+                    bridgeWrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block select-none" role="img" aria-label="Points Bridge Waterfall">
+                        ${gridSvg}
+                        ${connectorsSvg}
+                        ${barsSvg}
+                    </svg>`;
                 }
             } else if (xpSection) {
                 xpSection.classList.add('hidden');
