@@ -2751,9 +2751,17 @@
                     const tickStep = maxVal <= 12 ? 2 : (maxVal <= 25 ? 5 : 10);
                     const maxScale = Math.ceil((maxVal * 1.06) / tickStep) * tickStep;
 
-                    const W = 640, padL = 132, padR = 76, padT = 10, rowH = 30, barH = 16;
+                    const isMob = window.innerWidth < 640;
+                    const W = isMob ? 360 : 640;
+                    const padL = isMob ? 80 : 132;
+                    const padR = isMob ? 50 : 76;
+                    const padT = 10;
+                    const rowH = isMob ? 36 : 32;
+                    const barH = isMob ? 20 : 17;
+                    const fontSize = isMob ? 11.5 : 11.5;
+                    const tickFont = isMob ? 10.5 : 10;
                     const plotW = W - padL - padR;
-                    const H = padT + rows.length * rowH + 26;
+                    const H = padT + rows.length * rowH + 28;
                     const xOf = v => padL + (Math.max(0, v) / maxScale) * plotW;
 
                     const ticks = [];
@@ -2762,34 +2770,34 @@
                     const gridSvg = ticks.map(v => {
                         const x = xOf(v);
                         return `<line x1="${x.toFixed(1)}" y1="${padT - 2}" x2="${x.toFixed(1)}" y2="${padT + rows.length * rowH}" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
-                                <text x="${x.toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="10">${v}</text>`;
+                                <text x="${x.toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="${tickFont}">${v}</text>`;
                     }).join('');
 
                     const connectorsSvg = rows.slice(0, -1).map((r, i) => {
                         const x = xOf(r.next);
                         const y1 = padT + i * rowH + (rowH - barH) / 2 + barH;
                         const y2 = padT + (i + 1) * rowH + (rowH - barH) / 2;
-                        return `<line x1="${x.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="rgba(226,232,240,0.45)" stroke-width="1.25" stroke-dasharray="3 2.5"/>`;
+                        return `<line x1="${x.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="rgba(226,232,240,0.5)" stroke-width="1.4" stroke-dasharray="3 2.5"/>`;
                     }).join('');
 
                     const barsSvg = rows.map((r, i) => {
                         const y = padT + i * rowH + (rowH - barH) / 2;
-                        const yMid = padT + i * rowH + rowH / 2 + 3.5;
+                        const yMid = padT + i * rowH + rowH / 2 + 4;
                         const xPrev = xOf(r.prev);
                         const xNext = xOf(r.next);
                         let bx = Math.min(xPrev, xNext);
                         let bw = Math.abs(xNext - xPrev);
-                        if (bw < 3) {
-                            bw = 3;
-                            if (r.val < 0) bx = Math.max(padL, xPrev - 3);
+                        if (bw < 3.5) {
+                            bw = 3.5;
+                            if (r.val < 0) bx = Math.max(padL, xPrev - 3.5);
                         }
                         const valStr = r.isTotal
                             ? r.val.toFixed(r.label.includes('Actual') ? 0 : 2)
                             : `${r.val >= 0 ? '+' : ''}${r.val.toFixed(2)}`;
                         return `<g>
-                            <text x="${padL - 10}" y="${yMid.toFixed(1)}" text-anchor="end" fill="${r.isTotal ? '#f8fafc' : '#cbd5e1'}" font-family="Inter, sans-serif" font-size="11" font-weight="${r.isTotal ? '700' : '500'}">${r.short}</text>
+                            <text x="${padL - 8}" y="${yMid.toFixed(1)}" text-anchor="end" fill="${r.isTotal ? '#f8fafc' : '#cbd5e1'}" font-family="Inter, sans-serif" font-size="${fontSize}" font-weight="${r.isTotal ? '700' : '500'}">${r.short}</text>
                             <rect x="${bx.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${barH}" rx="4" fill="${r.fill}" fill-opacity="${r.isTotal ? '0.92' : '0.88'}"><title>${r.label}: ${valStr} (Tally: ${r.next.toFixed(2)})</title></rect>
-                            <text x="${W - 4}" y="${yMid.toFixed(1)}" text-anchor="end" fill="${r.txt}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">${valStr}</text>
+                            <text x="${W - 2}" y="${yMid.toFixed(1)}" text-anchor="end" fill="${r.txt}" font-family="JetBrains Mono, monospace" font-size="${fontSize}" font-weight="700">${valStr}</text>
                         </g>`;
                     }).join('');
 
