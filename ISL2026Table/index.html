@@ -2898,7 +2898,7 @@
             const attrFoot = document.getElementById('modalMatchAttrFoot');
             if (attrBody && attrFoot) {
                 const clubMx = matchXptsList.filter(m => m.home === name || m.away === name).sort((a, b) => a.date.localeCompare(b.date));
-                const fmtD = v => `<span class="${Math.abs(v) <= 0.15 ? 'text-amber-300' : (v > 0 ? 'text-emerald-400' : 'text-rose-400')}">${v >= 0 ? '+' : ''}${v.toFixed(2)}</span>`;
+                const fmtD = v => `<span class="${Math.abs(v) <= 0.10 ? 'text-amber-300' : (v > 0 ? 'text-emerald-400' : 'text-rose-400')}">${v >= 0 ? '+' : ''}${v.toFixed(2)}</span>`;
                 if (clubMx.length > 0) {
                     let sXg = 0, sXga = 0, sXgot = 0, sXgota = 0, sXp = 0, sAtt = 0, sDef = 0, sOgk = 0, sOppgk = 0, sPts = 0;
                     attrBody.innerHTML = clubMx.map((m, idx) => {
