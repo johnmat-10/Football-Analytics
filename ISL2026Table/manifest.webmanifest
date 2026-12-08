@@ -1,0 +1,22 @@
+{
+  "name": "ISL 2026–27 Points Matrix",
+  "short_name": "ISL Matrix",
+  "description": "Live ISL 2026–27 standings, Hybrid Expected Points (xPts), 4-Pillar Attribution, Tactical Quadrant & 2,000-Run Season Simulator by @totalf0otball.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070b12",
+  "theme_color": "#070b12",
+  "icons": [
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
