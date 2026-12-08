@@ -2692,54 +2692,57 @@
 
                 const bridgeWrap = document.getElementById('modalBridgeVisual');
                 if (bridgeWrap) {
-                    const pillars = [
-                        { label: '1. Shooting Quality For', val: xp.attExec },
-                        { label: '2. Shooting Quality Against', val: xp.defExec },
-                        { label: '3. Goalkeeping For', val: xp.ourGk },
-                        { label: '4. Goalkeeping Against', val: xp.oppGk }
+                    let cur = xp.xPts_xG;
+                    const steps = [
+                        { label: 'Base xPts (xG)', prev: 0, next: cur, val: cur, isTotal: true, barCls: 'from-cyan-500 to-cyan-300', txtCls: 'text-cyan-300' }
                     ];
-                    const totalMax = Math.max(12, xp.xPts_xG, xp.pts) * 1.08;
-                    const pillarMax = Math.max(1.2, ...pillars.map(p => Math.abs(p.val))) * 1.15;
-
-                    const renderTotalRow = (label, val, decimals, barCls, txtCls) => {
-                        const wP = Math.max(4, (val / totalMax) * 100);
-                        return `<div class="space-y-1 sm:space-y-0 sm:flex sm:items-center sm:gap-3 py-1">
-                            <div class="flex items-center justify-between sm:w-44 sm:shrink-0">
-                                <span class="text-[11px] sm:text-[10px] font-bold text-white">${label}</span>
-                                <span class="sm:hidden font-mono-num text-xs font-extrabold ${txtCls}">${val.toFixed(decimals)}</span>
-                            </div>
-                            <div class="w-full sm:flex-1 h-4 rounded-full bg-white/[0.04] relative overflow-hidden">
-                                <div class="absolute top-0.5 bottom-0.5 left-0 rounded-full bg-gradient-to-r ${barCls} shadow-sm" style="width:${wP}%"></div>
-                            </div>
-                            <span class="hidden sm:block w-14 text-right font-mono-num text-[11px] font-extrabold ${txtCls} shrink-0">${val.toFixed(decimals)}</span>
-                        </div>`;
+                    const addPillar = (label, delta) => {
+                        const prev = cur;
+                        cur = prev + delta;
+                        steps.push({
+                            label,
+                            prev,
+                            next: cur,
+                            val: delta,
+                            isTotal: false,
+                            barCls: delta >= 0 ? 'from-emerald-500 to-emerald-300' : 'from-rose-400 to-rose-600',
+                            txtCls: Math.abs(delta) <= 0.15 ? 'text-amber-300' : (delta >= 0 ? 'text-emerald-400' : 'text-rose-400')
+                        });
                     };
+                    addPillar('1. Shooting Quality For', xp.attExec);
+                    addPillar('2. Shooting Quality Against', xp.defExec);
+                    addPillar('3. Goalkeeping For', xp.ourGk);
+                    addPillar('4. Goalkeeping Against', xp.oppGk);
+                    steps.push({ label: 'Actual Table Points', prev: 0, next: xp.pts, val: xp.pts, isTotal: true, barCls: 'from-amber-500 to-amber-300', txtCls: 'text-amber-300' });
 
-                    const renderPillarRow = (p) => {
-                        const pct = Math.min(48, Math.max(3, (Math.abs(p.val) / pillarMax) * 48));
-                        const isPos = p.val >= 0;
-                        const barCls = isPos ? 'from-emerald-500 to-emerald-300' : 'from-rose-400 to-rose-600';
-                        const txtCls = Math.abs(p.val) <= 0.15 ? 'text-amber-300' : (isPos ? 'text-emerald-400' : 'text-rose-400');
-                        const valStr = `${isPos ? '+' : ''}${p.val.toFixed(2)}`;
-                        const posStyle = isPos ? `left:50%; width:${pct}%` : `right:50%; width:${pct}%`;
-                        return `<div class="space-y-1 sm:space-y-0 sm:flex sm:items-center sm:gap-3 py-1">
+                    const maxVal = Math.max(8, ...steps.map(s => Math.max(s.prev, s.next)));
+                    const maxScale = maxVal * 1.08;
+
+                    bridgeWrap.innerHTML = steps.map(s => {
+                        const lo = Math.max(0, Math.min(s.prev, s.next));
+                        const hi = Math.max(0, Math.max(s.prev, s.next));
+                        const leftP = (lo / maxScale) * 100;
+                        const widthP = ((hi - lo) / maxScale) * 100;
+                        const nextP = (Math.max(0, s.next) / maxScale) * 100;
+                        const isPos = s.val >= 0;
+                        const valStr = s.isTotal
+                            ? s.val.toFixed(s.label.includes('Actual') ? 0 : 2)
+                            : `${isPos ? '+' : ''}${s.val.toFixed(2)}`;
+                        const tallyStr = s.isTotal ? '' : `<span class="text-slate-500 font-normal ml-1">→ ${s.next.toFixed(1)}</span>`;
+
+                        return `<div class="space-y-1 sm:space-y-0 sm:flex sm:items-center sm:gap-3 ${s.isTotal ? 'py-1.5' : 'py-1'}">
                             <div class="flex items-center justify-between sm:w-44 sm:shrink-0">
-                                <span class="text-[11px] sm:text-[10px] text-slate-300">${p.label}</span>
-                                <span class="sm:hidden font-mono-num text-[11px] font-bold ${txtCls}">${valStr}</span>
+                                <span class="text-[11px] sm:text-[10px] ${s.isTotal ? 'font-bold text-white' : 'text-slate-300'}">${s.label}</span>
+                                <span class="sm:hidden font-mono-num text-[11px] font-bold ${s.txtCls}">${valStr}${tallyStr}</span>
                             </div>
-                            <div class="w-full sm:flex-1 h-4 rounded-full bg-white/[0.035] relative overflow-hidden">
-                                <div class="absolute top-0 bottom-0 left-1/2 w-px bg-white/15"></div>
-                                <div class="absolute top-0.5 bottom-0.5 rounded-full bg-gradient-to-r ${barCls}" style="${posStyle}"></div>
+                            <div class="w-full sm:flex-1 h-4 rounded-full bg-white/[0.03] relative overflow-hidden">
+                                ${!s.isTotal && lo > 0 ? `<div class="absolute top-1.5 bottom-1.5 left-0 rounded-l-full bg-white/[0.06]" style="width:${leftP}%"></div>` : ''}
+                                <div class="absolute top-0.5 bottom-0.5 rounded-full bg-gradient-to-r ${s.barCls} shadow-sm" style="left:${leftP}%; width:max(${s.isTotal ? '6px' : '5px'}, ${widthP}%)"></div>
+                                ${!s.isTotal ? `<div class="absolute top-0 bottom-0 w-0.5 bg-white/75" style="left:${nextP}%" title="Running tally: ${s.next.toFixed(2)}"></div>` : ''}
                             </div>
-                            <span class="hidden sm:block w-14 text-right font-mono-num text-[11px] font-bold ${txtCls} shrink-0">${valStr}</span>
+                            <span class="hidden sm:block w-24 text-right font-mono-num text-[11px] font-bold ${s.txtCls} shrink-0">${valStr}${tallyStr}</span>
                         </div>`;
-                    };
-
-                    bridgeWrap.innerHTML = [
-                        renderTotalRow('Base xPts (xG)', xp.xPts_xG, 2, 'from-cyan-500 to-cyan-300', 'text-cyan-300'),
-                        `<div class="py-1 my-1 border-y border-white/[0.06] space-y-1">${pillars.map(renderPillarRow).join('')}</div>`,
-                        renderTotalRow('Actual Table Points', xp.pts, 0, 'from-amber-500 to-amber-300', 'text-amber-300')
-                    ].join('');
+                    }).join('');
                 }
             } else if (xpSection) {
                 xpSection.classList.add('hidden');
