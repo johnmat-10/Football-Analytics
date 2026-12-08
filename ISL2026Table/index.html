@@ -528,33 +528,16 @@
             <div id="xptsDumbbellRows" class="space-y-3"></div>
         </section>
 
-        <!-- Same-Stage League-Wide Comparison & Light Season Simulation -->
-        <section class="grid grid-cols-1 xl:grid-cols-12 gap-6">
-            <div class="xl:col-span-6 panel rounded-[28px] p-5 sm:p-6 md:p-8">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
-                    <div>
-                        <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-cyan-400 block mb-1">Exact Same-Game Benchmark</span>
-                        <h2 class="font-display text-lg md:text-xl font-bold text-white">Start Comparison vs 7-Yr History</h2>
-                    </div>
-                    <span class="font-mono-num text-[10px] text-slate-500">Actual Pts at Current P</span>
+        <!-- Same-Stage League-Wide Comparison -->
+        <section class="panel rounded-[28px] p-5 sm:p-6 md:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-cyan-400 block mb-1">Exact Same-Game Benchmark</span>
+                    <h2 class="font-display text-lg md:text-xl font-bold text-white">Start Comparison vs 7-Yr History</h2>
                 </div>
-                <div id="sameStageBoard" class="space-y-2.5 max-h-[380px] overflow-y-auto custom-scrollbar pr-1"></div>
+                <span class="font-mono-num text-[10px] text-slate-500">Actual Pts at Current P · @totalf0otball</span>
             </div>
-
-            <div class="xl:col-span-6 panel rounded-[28px] p-5 sm:p-6 md:p-8">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-                    <div>
-                        <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-emerald-400 block mb-1">2,000-Run Poisson Simulation</span>
-                        <h2 class="font-display text-lg md:text-xl font-bold text-white">Projected Finish Probabilities</h2>
-                        <p id="simSubtitle" class="text-[11px] text-slate-400 mt-0.5">Empirical-Bayes xG/xGA Poisson match simulation · p10–p90 points range</p>
-                    </div>
-                    <div class="inline-flex p-1 rounded-xl bg-white/[0.04] border border-white/5 self-start sm:self-auto">
-                        <button onclick="setSimMode('xpts')" id="btnSimXpts" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-emerald-500 text-slate-950 transition">xG Strength</button>
-                        <button onclick="setSimMode('ppg')" id="btnSimPpg" class="px-2.5 py-1 rounded-lg text-[10px] font-bold text-slate-400 hover:text-white transition">Actual Goals</button>
-                    </div>
-                </div>
-                <div id="simProbBoard" class="space-y-2.5 max-h-[410px] overflow-y-auto custom-scrollbar pr-1"></div>
-            </div>
+            <div id="sameStageBoard" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
         </section>
 
         <!-- Home vs Away Splits & Head-to-Head Explorer -->
@@ -2944,7 +2927,6 @@
             renderXptsDumbbell();
             renderMomentumChart();
             renderSameStageBoard();
-            renderSimProbBoard();
             renderHomeAwayBoard();
             initH2HSelectors();
             renderH2H();
