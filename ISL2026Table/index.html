@@ -2655,9 +2655,28 @@
             document.getElementById('modalPace').innerText = `${team.ppg.toFixed(2)} PPG`;
             document.getElementById('modalProjPts').innerText = `24-Game Pace: ~${Math.round(team.ppg * MAX_GAMES)} Pts`;
             document.getElementById('modalHomeAwayPpg').innerText = `Home: ${team.homePpg.toFixed(2)} (${team.homeP}G) · Away: ${team.awayPpg.toFixed(2)} (${team.awayP}G)`;
+            const availPts = team.rem * 3;
             const ptsToLock = Math.max(0, othersMax - team.pts + 1);
-            document.getElementById('modalTitleMath').innerText = team.pts > othersMax ? 'LOCKED' : (team.maxPts < standingsData[0].pts ? 'OUT OF RACE' : `${ptsToLock} PTS`);
-            document.getElementById('modalRemGames').innerText = `${team.rem} Games Remaining`;
+            const titleEl = document.getElementById('modalTitleMath');
+            const remEl = document.getElementById('modalRemGames');
+            if (team.pts > othersMax) {
+                titleEl.innerText = 'LOCKED';
+                titleEl.className = 'font-mono-num text-2xl font-extrabold text-emerald-400';
+                remEl.innerText = `Shield clinched · ${team.rem}G remaining`;
+            } else if (team.maxPts < standingsData[0].pts) {
+                titleEl.innerText = 'OUT OF RACE';
+                titleEl.className = 'font-mono-num text-2xl font-extrabold text-rose-400';
+                remEl.innerText = `Cannot catch leader (${standingsData[0].pts} pts) · ${team.rem}G left`;
+            } else if (ptsToLock <= availPts) {
+                titleEl.innerText = `+${ptsToLock} PTS`;
+                titleEl.className = 'font-mono-num text-2xl font-extrabold text-emerald-400';
+                remEl.innerText = `Controls destiny (${availPts} avail · ${team.rem}G left)`;
+            } else {
+                const dropNeeded = othersMax - team.maxPts + 1;
+                titleEl.innerText = 'NEEDS HELP';
+                titleEl.className = 'font-mono-num text-2xl font-extrabold text-amber-400';
+                remEl.innerText = `Rivals must drop ${dropNeeded}+ pts (${team.maxPts} vs ${othersMax} max) · ${team.rem}G left`;
+            }
             document.getElementById('modalMaxPts').innerText = `${team.maxPts} MAX`;
             document.getElementById('modalSafetyMath').innerText = `Current Floor: ${team.pts} Pts`;
 
