@@ -379,8 +379,7 @@
                             <th class="px-2 py-4 text-center">GF:GA</th>
                             <th class="px-2 py-4 text-center">GD</th>
                             <th class="hidden sm:table-cell px-2 py-4 text-center">PPG</th>
-                            <th class="hidden xl:table-cell px-2 py-4 text-center text-emerald-400/80">H-PPG</th>
-                            <th class="hidden xl:table-cell px-2 py-4 text-center text-cyan-400/80">A-PPG</th>
+                            <th class="hidden lg:table-cell px-2 py-4 text-center text-amber-400/80">Title</th>
                             <th class="hidden md:table-cell px-4 py-4 text-center">Form</th>
                             <th class="px-4 md:px-6 py-4 text-right text-white">PTS</th>
                         </tr>
@@ -1449,8 +1448,7 @@
                 <th class="px-2 py-4 text-center">GF:GA</th>
                 <th class="px-2 py-4 text-center">GD</th>
                 <th class="hidden sm:table-cell px-2 py-4 text-center">PPG</th>
-                <th class="hidden xl:table-cell px-2 py-4 text-center text-emerald-400/80">H-PPG</th>
-                <th class="hidden xl:table-cell px-2 py-4 text-center text-cyan-400/80">A-PPG</th>
+                <th class="hidden lg:table-cell px-2 py-4 text-center text-amber-400/80">Title</th>
                 <th class="hidden md:table-cell px-4 py-4 text-center">Form</th>
                 <th class="px-4 md:px-6 py-4 text-right text-white">PTS</th>
             </tr>`;
@@ -1467,6 +1465,20 @@
                 const lPct = t.p ? (t.l / t.p) * 100 : 0;
                 const gdCol = t.gd > 0 ? 'text-emerald-400' : (t.gd < 0 ? 'text-rose-400' : 'text-slate-500');
                 const isLive = liveTeamNames.has(t.name);
+                const othersMax = Math.max(...standingsData.filter(x => x.name !== t.name).map(x => x.maxPts));
+                const availPts = t.rem * 3;
+                const ptsToLock = Math.max(0, othersMax - t.pts + 1);
+                let titleBadge = '';
+                if (t.pts > othersMax) {
+                    titleBadge = `<span class="status-pill pill-gold" title="ISL Shield mathematically clinched">LOCKED</span>`;
+                } else if (t.maxPts < standingsData[0].pts) {
+                    titleBadge = `<span class="status-pill pill-rose" title="Cannot catch leader (${standingsData[0].pts} pts)">OUT</span>`;
+                } else if (ptsToLock <= availPts) {
+                    titleBadge = `<span class="px-2 py-0.5 rounded-full font-mono-num text-[9px] font-bold border border-emerald-400/35 bg-emerald-500/15 text-emerald-300 whitespace-nowrap" title="Controls destiny: needs +${ptsToLock} pts (${availPts} avail)">CONTROLS</span>`;
+                } else {
+                    const dropNeed = othersMax - t.maxPts + 1;
+                    titleBadge = `<span class="px-2 py-0.5 rounded-full font-mono-num text-[9px] font-bold border border-amber-400/30 bg-amber-500/10 text-amber-300 whitespace-nowrap" title="Needs rivals to drop ${dropNeed}+ pts (${t.maxPts} vs ${othersMax} max)">NEEDS -${dropNeed}p</span>`;
+                }
 
                 return `<tr onclick="openDeepDive('${t.name}')" class="border-b border-white/[0.04] hover:bg-white/[0.04] transition cursor-pointer ${zoneClass}">
                     <td class="px-2 sm:px-4 py-3.5 sm:py-4 text-center font-mono-num text-xs font-bold text-slate-400">${t.rank}</td>
@@ -1499,8 +1511,7 @@
                     <td class="px-1.5 sm:px-2 py-3.5 sm:py-4 text-center font-mono-num text-xs text-slate-400">${t.gf}:${t.ga}</td>
                     <td class="px-1.5 sm:px-2 py-3.5 sm:py-4 text-center font-mono-num text-xs font-bold ${gdCol}">${t.gd > 0 ? '+' : ''}${t.gd}</td>
                     <td class="hidden sm:table-cell px-2 py-4 text-center font-mono-num text-xs font-bold text-cyan-300">${t.ppg.toFixed(2)}</td>
-                    <td class="hidden xl:table-cell px-2 py-4 text-center font-mono-num text-xs text-emerald-400">${t.homePpg.toFixed(2)}</td>
-                    <td class="hidden xl:table-cell px-2 py-4 text-center font-mono-num text-xs text-cyan-400">${t.awayPpg.toFixed(2)}</td>
+                    <td class="hidden lg:table-cell px-2 py-4 text-center">${titleBadge}</td>
                     <td class="hidden md:table-cell px-4 py-4">
                         <div class="flex gap-1 justify-center">
                             ${(t.form || []).slice(-5).map(f => `<span class="w-2 h-2 rounded-full ${f === 'W' ? 'bg-emerald-400' : (f === 'D' ? 'bg-slate-500' : 'bg-rose-500')}"></span>`).join('')}
