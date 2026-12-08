@@ -18,17 +18,14 @@ An interactive analytics & telemetry dashboard for the **2026–27 Indian Super 
   - **Rank Bump:** First-click matchweek-by-matchweek progression replay (`G0 → Gmax`), highlighting the biggest recent rank climber after playback, with solid lines for matches played and dotted lines for games in hand.
 - **Actual vs Expected Points & 4-Pillar Bridge:** Dumbbell comparison across `Hyb`, `xG`, and `xGOT` lenses paired with a diverging **4-Pillar Attribution** chart (`Shooting Quality For`, `Shooting Quality Against`, `Goalkeeping For`, `Goalkeeping Against`).
 
-### 3. 2,000-Run Season Simulator (`xPts Strength` | `Actual PPG`)
-- Simulates every remaining 2026–27 fixture 2,000 times to project **Shield**, **Top-2 (ACL2)**, and **Top-6 (Playoff)** probabilities alongside projected final points.
-
-### 4. Club Deep Dive Modal
+### 3. Club Deep Dive Modal
 Click any club row or chart badge to open a dedicated club breakdown featuring:
 - Title & Playoff mathematical thresholds
 - **Points Bridge** (`xPts (xG) → Actual Pts`) horizontal step-bridge across the 4 execution & goalkeeping pillars
 - **Match-by-Match Performance & 4-Pillar Attribution** log with season totals
 - Multi-season **Same-Stage Comparison** bar chart
 
-### 5. 7-Season Historical Archive (`2019–20` to `2025–26`)
+### 4. 7-Season Historical Archive (`2019–20` to `2025–26`)
 - **82/82 club-seasons (`839` regular-season matches)** reconciled 100% against official league tables.
 - Powers the **7-Season ISL Benchmarks** chart (with 7-year Winner Avg PPG line), **Same-Stage Start Tracker**, and **2019–2027 Head-to-Head Explorer**.
 

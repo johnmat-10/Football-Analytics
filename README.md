@@ -8,7 +8,7 @@ Football data science, tactical visualization, and interactive analytics project
 
 | Project | Description | Live / Docs |
 |---|---|---|
-| **[ISL 2026–27 Points Matrix](ISL2026Table/)** | Interactive Indian Super League analytics dashboard featuring Live & Expected Points (`xPts` Hyb / xG / xGOT), 4-Pillar Attribution, Tactical Efficiency Quadrant, Animated Rank Bump Chart, 2,000-Run Season Simulator, and a 7-season (`82/82` reconciled) historical archive. | **[Live App (Cloudflare Pages)](https://isl-points-matrix.pages.dev/)** · [README](ISL2026Table/README.md) |
+| **[ISL 2026–27 Points Matrix](ISL2026Table/)** | Interactive Indian Super League analytics dashboard featuring Live & Expected Points (`xPts` Hyb / xG / xGOT), 4-Pillar Attribution, Tactical Efficiency Quadrant, Animated Rank Bump Chart, Home vs Away Dumbbell, and a 7-season (`82/82` reconciled) historical archive. | **[Live App (Cloudflare Pages)](https://isl-points-matrix.pages.dev/)** · [README](ISL2026Table/README.md) |
 | **[Goalkeeper Profiling](Goalkeeper-Profiling/)** | Python analytics suite evaluating goalkeepers across Shot Stopping (`PSxG+/-`), Passing Reliability, and Sweeping actions with quadrant matrices and profile heatmaps. | [README](Goalkeeper-Profiling/README.md) · [`main.py`](Goalkeeper-Profiling/main.py) |
 
 ---
