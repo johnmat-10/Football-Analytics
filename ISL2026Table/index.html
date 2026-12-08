@@ -253,8 +253,7 @@
                             <span class="font-mono-num text-[9px] text-slate-600 uppercase tracking-widest">@totalf0otball</span>
                         </div>
                     </div>
-                    <div id="modalHistStrip" class="flex flex-wrap gap-2 mb-4"></div>
-                    <div class="h-[190px] w-full relative">
+                    <div class="h-[205px] w-full relative">
                         <canvas id="modalHistChart"></canvas>
                     </div>
                 </div>
@@ -270,8 +269,8 @@
                         <table class="w-full text-[11px] text-left border-collapse">
                             <thead class="text-slate-500 text-[9px] uppercase tracking-wider border-b border-white/10">
                                 <tr>
-                                    <th class="py-2 pr-2">Date</th>
-                                    <th class="py-2 px-2">Opponent</th>
+                                    <th class="py-2 pr-2">Game</th>
+                                    <th class="py-2 px-2">Opp</th>
                                     <th class="py-2 px-2 text-center">Score</th>
                                     <th class="py-2 px-2 text-center">xG</th>
                                     <th class="py-2 px-2 text-center hidden sm:table-cell">xGOT</th>
@@ -440,8 +439,8 @@
             </div>
         </section>
 
-        <!-- ISL Cup Knockout & Playoff Bracket -->
-        <section class="panel rounded-[28px] p-6 md:p-8">
+        <!-- ISL Cup Knockout & Playoff Bracket (Unlocks at 60%+ season completion) -->
+        <section id="secKnockoutBracket" class="panel rounded-[28px] p-6 md:p-8 hidden">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
                 <div>
                     <span class="text-[10px] font-bold uppercase tracking-[0.3em] text-violet-400 block mb-1">Table → Bracket Progression</span>
@@ -461,14 +460,14 @@
 
         <!-- Two-Column Graphical Analytics: Attack vs Defense Quadrant + Season Momentum -->
         <section class="grid grid-cols-1 xl:grid-cols-12 gap-6">
-            <div class="xl:col-span-6 panel rounded-[28px] p-6 md:p-8 flex flex-col">
-                <div class="flex items-start justify-between gap-2 mb-4">
+            <div class="xl:col-span-6 panel rounded-[28px] p-5 sm:p-6 md:p-8 flex flex-col">
+                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-4">
                     <div>
                         <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-emerald-400 block mb-1">Tactical Efficiency</span>
                         <h2 id="quadrantTitle" class="font-display text-lg md:text-xl font-bold text-white">Attack vs Defense Quadrant</h2>
                         <p id="quadrantSub" class="text-xs text-slate-400 mt-1">Hover a club to highlight its xG → Actual shift</p>
                     </div>
-                    <div class="flex flex-col items-end gap-1.5 shrink-0">
+                    <div class="flex items-center sm:flex-col sm:items-end justify-between gap-1.5 shrink-0">
                         <div class="inline-flex p-0.5 rounded-lg bg-white/[0.04] border border-white/5">
                             <button onclick="setQuadMode('vector')" id="btnQuadVector" class="px-2.5 py-1 rounded-md text-[10px] font-bold bg-emerald-500 text-slate-950 transition">xG → Actual</button>
                             <button onclick="setQuadMode('actual')" id="btnQuadActual" class="px-2.5 py-1 rounded-md text-[10px] font-bold text-slate-400 hover:text-white transition">Actual</button>
@@ -531,8 +530,8 @@
 
         <!-- Same-Stage League-Wide Comparison & Light Season Simulation -->
         <section class="grid grid-cols-1 xl:grid-cols-12 gap-6">
-            <div class="xl:col-span-6 panel rounded-[28px] p-6 md:p-8">
-                <div class="flex items-center justify-between mb-5">
+            <div class="xl:col-span-6 panel rounded-[28px] p-5 sm:p-6 md:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
                     <div>
                         <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-cyan-400 block mb-1">Exact Same-Game Benchmark</span>
                         <h2 class="font-display text-lg md:text-xl font-bold text-white">Start Comparison vs 7-Yr History</h2>
@@ -542,39 +541,39 @@
                 <div id="sameStageBoard" class="space-y-2.5 max-h-[380px] overflow-y-auto custom-scrollbar pr-1"></div>
             </div>
 
-            <div class="xl:col-span-6 panel rounded-[28px] p-6 md:p-8">
+            <div class="xl:col-span-6 panel rounded-[28px] p-5 sm:p-6 md:p-8">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
                     <div>
-                        <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-emerald-400 block mb-1">2,000-Run Fixture Simulation</span>
+                        <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-emerald-400 block mb-1">2,000-Run Poisson Simulation</span>
                         <h2 class="font-display text-lg md:text-xl font-bold text-white">Projected Finish Probabilities</h2>
-                        <p id="simSubtitle" class="text-[11px] text-slate-400 mt-0.5">Remaining fixtures simulated using xPts (Hyb) team strength</p>
+                        <p id="simSubtitle" class="text-[11px] text-slate-400 mt-0.5">Empirical-Bayes xG/xGA Poisson match simulation · p10–p90 points range</p>
                     </div>
                     <div class="inline-flex p-1 rounded-xl bg-white/[0.04] border border-white/5 self-start sm:self-auto">
-                        <button onclick="setSimMode('xpts')" id="btnSimXpts" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-emerald-500 text-slate-950 transition">xPts Strength</button>
-                        <button onclick="setSimMode('ppg')" id="btnSimPpg" class="px-2.5 py-1 rounded-lg text-[10px] font-bold text-slate-400 hover:text-white transition">Actual PPG</button>
+                        <button onclick="setSimMode('xpts')" id="btnSimXpts" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-emerald-500 text-slate-950 transition">xG Strength</button>
+                        <button onclick="setSimMode('ppg')" id="btnSimPpg" class="px-2.5 py-1 rounded-lg text-[10px] font-bold text-slate-400 hover:text-white transition">Actual Goals</button>
                     </div>
                 </div>
-                <div id="simProbBoard" class="space-y-2.5 max-h-[380px] overflow-y-auto custom-scrollbar pr-1"></div>
+                <div id="simProbBoard" class="space-y-2.5 max-h-[410px] overflow-y-auto custom-scrollbar pr-1"></div>
             </div>
         </section>
 
         <!-- Home vs Away Splits & Head-to-Head Explorer -->
         <section class="grid grid-cols-1 xl:grid-cols-12 gap-6">
-            <div class="xl:col-span-6 panel rounded-[28px] p-6 md:p-8">
-                <div class="flex items-center justify-between mb-5">
+            <div class="xl:col-span-6 panel rounded-[28px] p-5 sm:p-6 md:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
                     <div>
-                        <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-emerald-400 block mb-1">Venue Performance</span>
-                        <h2 class="font-display text-lg md:text-xl font-bold text-white">2026–27 Home vs Away PPG</h2>
+                        <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-emerald-400 block mb-1">Venue Split (0.0 → 3.0 PPG)</span>
+                        <h2 class="font-display text-lg md:text-xl font-bold text-white">Home vs Away Dumbbell</h2>
                     </div>
                     <div class="flex items-center gap-3 text-[10px] font-mono-num text-slate-400">
-                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-400 inline-block"></span> Home</span>
-                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-cyan-400 inline-block"></span> Away</span>
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span> Home</span>
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cyan-400 inline-block"></span> Away</span>
                     </div>
                 </div>
-                <div id="homeAwayBoard" class="space-y-2.5 max-h-[360px] overflow-y-auto custom-scrollbar pr-1"></div>
+                <div id="homeAwayBoard" class="space-y-2.5 max-h-[380px] overflow-y-auto custom-scrollbar pr-1"></div>
             </div>
 
-            <div class="xl:col-span-6 panel rounded-[28px] p-6 md:p-8 flex flex-col">
+            <div class="xl:col-span-6 panel rounded-[28px] p-5 sm:p-6 md:p-8 flex flex-col">
                 <div class="mb-4">
                     <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-violet-400 block mb-1">2019–2027 Regular Season</span>
                     <h2 class="font-display text-lg md:text-xl font-bold text-white">Head-to-Head Explorer</h2>
@@ -684,7 +683,14 @@
         let activeDatasetIndex = null;
         let userPickedMomentum = false;
         let hasAnimatedRankBump = false;
+        let hasAnimatedPoints = false;
+        let pointsObserverSet = false;
         let bumpAnimFrame = null;
+
+        function clubCode(name) { return TEAM_META[name]?.code || name; }
+        function responsiveClubName(name) {
+            return `<span class="sm:hidden">${clubCode(name)}</span><span class="hidden sm:inline">${name}</span>`;
+        }
 
         const TEAM_META = {
             "Mohun Bagan SG": { code: "MBSG", color: "#be123c", logo: "https://a.espncdn.com/i/teamlogos/soccer/500/20774.png", histKey: "Mohun Bagan SG" },
@@ -1426,23 +1432,23 @@
                     const dCol = deltaBadgeCls(delta);
 
                     return `<tr onclick="openDeepDive('${x.club}')" class="border-b border-white/[0.04] hover:bg-white/[0.04] transition cursor-pointer ${zoneClass}">
-                        <td class="px-4 py-4 text-center font-mono-num text-xs font-bold text-slate-300">${xRank}${rankBadge}</td>
-                        <td class="px-4 py-4">
-                            <div class="flex items-center gap-3">
+                        <td class="px-2 sm:px-4 py-3.5 sm:py-4 text-center font-mono-num text-xs font-bold text-slate-300 whitespace-nowrap">${xRank}${rankBadge}</td>
+                        <td class="px-2 sm:px-4 py-3.5 sm:py-4" title="${x.club}">
+                            <div class="flex items-center justify-center sm:justify-start gap-2.5">
                                 ${getTeamLogo(x.club, "w-7 h-7")}
-                                <span class="text-xs sm:text-sm font-semibold text-white truncate">${x.club}</span>
+                                <span class="hidden sm:inline text-xs sm:text-sm font-semibold text-white truncate">${x.club}</span>
                             </div>
                         </td>
-                        <td class="px-2 py-4 text-center font-mono-num text-xs text-slate-400">${x.mp}</td>
-                        <td class="px-2 py-4 text-center font-mono-num text-xs text-emerald-300">${x.xG.toFixed(2)}</td>
-                        <td class="px-2 py-4 text-center font-mono-num text-xs text-rose-300">${x.xGA.toFixed(2)}</td>
-                        <td class="px-2 py-4 text-center font-mono-num text-xs font-bold ${xgdCol}">${x.xGD > 0 ? '+' : ''}${x.xGD.toFixed(2)}</td>
+                        <td class="px-1.5 sm:px-2 py-3.5 sm:py-4 text-center font-mono-num text-xs text-slate-400">${x.mp}</td>
+                        <td class="px-1.5 sm:px-2 py-3.5 sm:py-4 text-center font-mono-num text-xs text-emerald-300">${x.xG.toFixed(2)}</td>
+                        <td class="px-1.5 sm:px-2 py-3.5 sm:py-4 text-center font-mono-num text-xs text-rose-300">${x.xGA.toFixed(2)}</td>
+                        <td class="px-1.5 sm:px-2 py-3.5 sm:py-4 text-center font-mono-num text-xs font-bold ${xgdCol}">${x.xGD > 0 ? '+' : ''}${x.xGD.toFixed(2)}</td>
                         <td class="hidden md:table-cell px-2 py-4 text-center font-mono-num text-xs text-slate-300">${x.xGOT.toFixed(2)}</td>
                         <td class="hidden lg:table-cell px-2 py-4 text-center font-mono-num text-xs text-cyan-300">${x.xPts_xG.toFixed(2)}</td>
                         <td class="hidden lg:table-cell px-2 py-4 text-center font-mono-num text-xs text-violet-300">${x.xPts_xGOT.toFixed(2)}</td>
-                        <td class="px-3 py-4 text-right font-mono-num text-sm font-extrabold text-amber-300">${x.xPts_Hyb65.toFixed(2)}</td>
-                        <td class="px-4 md:px-6 py-4 text-right">
-                            <span class="px-2.5 py-1 rounded-full font-mono-num text-[10px] font-bold border ${dCol}">${delta >= 0 ? '+' : ''}${delta.toFixed(2)}</span>
+                        <td class="px-2 sm:px-3 py-3.5 sm:py-4 text-right font-mono-num text-sm font-extrabold text-amber-300">${x.xPts_Hyb65.toFixed(2)}</td>
+                        <td class="px-2 sm:px-4 md:px-6 py-3.5 sm:py-4 text-right">
+                            <span class="px-2 sm:px-2.5 py-1 rounded-full font-mono-num text-[10px] font-bold border ${dCol}">${delta >= 0 ? '+' : ''}${delta.toFixed(2)}</span>
                         </td>
                     </tr>`;
                 }).join('');
@@ -1480,11 +1486,14 @@
                 const isLive = liveTeamNames.has(t.name);
 
                 return `<tr onclick="openDeepDive('${t.name}')" class="border-b border-white/[0.04] hover:bg-white/[0.04] transition cursor-pointer ${zoneClass}">
-                    <td class="px-4 py-4 text-center font-mono-num text-xs font-bold text-slate-400">${t.rank}</td>
-                    <td class="px-4 py-4">
-                        <div class="flex items-center gap-3">
-                            ${getTeamLogo(t.name, "w-7 h-7")}
-                            <div class="min-w-0">
+                    <td class="px-2 sm:px-4 py-3.5 sm:py-4 text-center font-mono-num text-xs font-bold text-slate-400">${t.rank}</td>
+                    <td class="px-2 sm:px-4 py-3.5 sm:py-4" title="${t.name}">
+                        <div class="flex items-center justify-center sm:justify-start gap-2.5">
+                            <div class="relative shrink-0">
+                                ${getTeamLogo(t.name, "w-7 h-7")}
+                                ${isLive ? '<span class="live-dot sm:hidden absolute -top-0.5 -right-0.5" title="Playing Live"></span>' : ''}
+                            </div>
+                            <div class="hidden sm:block min-w-0">
                                 <div class="flex items-center gap-2">
                                     <span class="text-xs sm:text-sm font-semibold text-white truncate">${t.name}</span>
                                     ${isLive ? '<span class="live-dot" title="Playing Live"></span>' : ''}
@@ -1493,10 +1502,10 @@
                             <span class="status-pill ${pillClass} hidden sm:inline-block">${pillLabel}</span>
                         </div>
                     </td>
-                    <td class="px-2 py-4 text-center font-mono-num text-xs text-slate-300">${t.p}</td>
-                    <td class="px-2 py-4 text-center font-mono-num text-xs text-emerald-400">${t.w}</td>
-                    <td class="px-2 py-4 text-center font-mono-num text-xs text-slate-400">${t.d}</td>
-                    <td class="px-2 py-4 text-center font-mono-num text-xs text-rose-400">${t.l}</td>
+                    <td class="px-1.5 sm:px-2 py-3.5 sm:py-4 text-center font-mono-num text-xs text-slate-300">${t.p}</td>
+                    <td class="px-1.5 sm:px-2 py-3.5 sm:py-4 text-center font-mono-num text-xs text-emerald-400">${t.w}</td>
+                    <td class="px-1.5 sm:px-2 py-3.5 sm:py-4 text-center font-mono-num text-xs text-slate-400">${t.d}</td>
+                    <td class="px-1.5 sm:px-2 py-3.5 sm:py-4 text-center font-mono-num text-xs text-rose-400">${t.l}</td>
                     <td class="hidden lg:table-cell px-4 py-4">
                         <div class="w-24 h-2 rounded-full bg-white/5 overflow-hidden flex mx-auto">
                             <div class="bg-emerald-500 h-full" style="width:${wPct}%"></div>
@@ -1504,8 +1513,8 @@
                             <div class="bg-rose-500 h-full" style="width:${lPct}%"></div>
                         </div>
                     </td>
-                    <td class="px-2 py-4 text-center font-mono-num text-xs text-slate-400">${t.gf}:${t.ga}</td>
-                    <td class="px-2 py-4 text-center font-mono-num text-xs font-bold ${gdCol}">${t.gd > 0 ? '+' : ''}${t.gd}</td>
+                    <td class="px-1.5 sm:px-2 py-3.5 sm:py-4 text-center font-mono-num text-xs text-slate-400">${t.gf}:${t.ga}</td>
+                    <td class="px-1.5 sm:px-2 py-3.5 sm:py-4 text-center font-mono-num text-xs font-bold ${gdCol}">${t.gd > 0 ? '+' : ''}${t.gd}</td>
                     <td class="hidden sm:table-cell px-2 py-4 text-center font-mono-num text-xs font-bold text-cyan-300">${t.ppg.toFixed(2)}</td>
                     <td class="hidden xl:table-cell px-2 py-4 text-center font-mono-num text-xs text-emerald-400">${t.homePpg.toFixed(2)}</td>
                     <td class="hidden xl:table-cell px-2 py-4 text-center font-mono-num text-xs text-cyan-400">${t.awayPpg.toFixed(2)}</td>
@@ -1514,7 +1523,7 @@
                             ${(t.form || []).slice(-5).map(f => `<span class="w-2 h-2 rounded-full ${f === 'W' ? 'bg-emerald-400' : (f === 'D' ? 'bg-slate-500' : 'bg-rose-500')}"></span>`).join('')}
                         </div>
                     </td>
-                    <td class="px-4 md:px-6 py-4 text-right font-mono-num text-sm sm:text-base font-extrabold text-white">${t.pts}</td>
+                    <td class="px-2.5 sm:px-4 md:px-6 py-3.5 sm:py-4 text-right font-mono-num text-sm sm:text-base font-extrabold text-white">${t.pts}</td>
                 </tr>`;
             }).join('');
         }
@@ -1544,8 +1553,20 @@
         }
 
         function renderKnockoutBracket() {
+            const sec = document.getElementById('secKnockoutBracket');
             const container = document.getElementById('knockoutBracket');
             if (!container || standingsData.length < 6) return;
+
+            // Hide projected bracket until at least 60% of the 156-match regular season is completed
+            const totalRegularMatches = (standingsData.length * MAX_GAMES) / 2;
+            const completedMatches = standingsData.reduce((s, t) => s + (t.p || 0), 0) / 2;
+            if (sec) {
+                if ((completedMatches / totalRegularMatches) < 0.60) {
+                    sec.classList.add('hidden');
+                    return;
+                }
+                sec.classList.remove('hidden');
+            }
 
             const top2Cutoff = standingsData[2]?.maxPts ?? 72; // 3rd place max
             const top6Cutoff = standingsData[6]?.maxPts ?? 72; // 7th place max
@@ -1911,7 +1932,7 @@
                     return `<div onclick="openDeepDive('${x.club}')" class="flex flex-col md:flex-row md:items-center gap-3 p-3 rounded-2xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/5 cursor-pointer transition">
                         <div class="flex items-center gap-2.5 min-w-0 md:w-48 shrink-0">
                             ${getTeamLogo(x.club, "w-5 h-5")}
-                            <span class="text-xs font-bold text-white truncate">${x.club}</span>
+                            <span class="text-xs font-bold text-white truncate">${responsiveClubName(x.club)}</span>
                         </div>
                         <div class="flex-1 h-4 bg-white/[0.03] rounded-full relative overflow-hidden flex items-center">
                             <div class="w-1/2 h-full flex justify-end items-center pr-px">
@@ -1951,17 +1972,17 @@
                 const barCol = isNegligible ? 'bg-amber-400/50' : (isOver ? 'bg-emerald-400/50' : 'bg-rose-500/50');
                 const dBadge = deltaBadgeCls(item.delta);
 
-                return `<div onclick="openDeepDive('${item.club}')" class="flex items-center gap-3 p-2.5 rounded-2xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/5 cursor-pointer transition">
-                    <div class="w-36 sm:w-48 flex items-center gap-2.5 shrink-0 min-w-0">
-                        ${getTeamLogo(item.club, "w-5 h-5")}
-                        <span class="text-xs font-bold text-white truncate">${item.club}</span>
+                return `<div onclick="openDeepDive('${item.club}')" class="flex items-center gap-2.5 sm:gap-3 p-2.5 rounded-2xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/5 cursor-pointer transition">
+                    <div class="w-20 sm:w-48 flex items-center gap-2 shrink-0 min-w-0">
+                        ${getTeamLogo(item.club, "w-5 h-5 shrink-0")}
+                        <span class="text-xs font-bold text-white truncate">${responsiveClubName(item.club)}</span>
                     </div>
                     <div class="flex-1 relative h-3 bg-white/[0.04] rounded-full">
                         <div class="absolute top-0 bottom-0 rounded-full ${barCol}" style="left:${leftP}%; width:${widthP}%"></div>
                         <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-cyan-400 border-2 border-[#070b12]" style="left:${pExp}%" title="xPts: ${item.exp.toFixed(2)}"></div>
                         <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-amber-400 border-2 border-[#070b12]" style="left:${pAct}%" title="Actual: ${item.pts}"></div>
                     </div>
-                    <div class="w-36 sm:w-44 flex items-center justify-end gap-2 shrink-0">
+                    <div class="w-28 sm:w-44 flex items-center justify-end gap-1.5 sm:gap-2 shrink-0">
                         <span class="font-mono-num text-[10px] text-slate-400 hidden sm:inline">${item.pts} vs ${item.exp.toFixed(1)}</span>
                         <span class="px-2 py-0.5 rounded-full font-mono-num text-[10px] font-bold border ${dBadge}">${isOver ? '+' : ''}${item.delta.toFixed(2)}</span>
                     </div>
@@ -1988,60 +2009,85 @@
             }
         }
 
-        function buildRankPoints(hist, progress) {
+        function buildSeriesPoints(hist, progress, maxLen = null) {
             if (!hist || !hist.length) return [];
-            const lastIdx = hist.length - 1;
+            let full = hist;
+            if (maxLen && full.length < maxLen) {
+                const lastVal = full[full.length - 1];
+                full = [...full, ...Array(maxLen - full.length).fill(lastVal)];
+            }
+            const lastIdx = full.length - 1;
             if (progress === null || progress >= lastIdx) {
-                return hist.map((y, x) => ({ x, y }));
+                return full.map((y, x) => ({ x, y }));
             }
             const whole = Math.floor(progress);
             const frac = progress - whole;
             const pts = [];
             for (let i = 0; i <= Math.min(whole, lastIdx); i++) {
-                pts.push({ x: i, y: hist[i] });
+                pts.push({ x: i, y: full[i] });
             }
             if (frac > 0.001 && whole < lastIdx) {
-                const s = frac * frac * (3 - 2 * frac); // smoothstep glide between weeks
-                const yInterp = hist[whole] + (hist[whole + 1] - hist[whole]) * s;
+                const s = frac * frac * (3 - 2 * frac);
+                const yInterp = full[whole] + (full[whole + 1] - full[whole]) * s;
                 pts.push({ x: progress, y: yInterp });
             }
             return pts;
         }
 
-        function animateRankBump() {
-            const maxLen = Math.max(2, ...standingsData.map(t => (t.rankHistory || []).length));
+        function animateMomentum(targetMode) {
+            const isRank = targetMode === 'rank';
+            const maxLen = isRank
+                ? Math.max(2, ...standingsData.map(t => (t.rankHistory || []).length))
+                : Math.max(2, ...standingsData.map(t => (t.history || [0]).length));
             const maxStep = maxLen - 1;
-            const durationMs = Math.min(8200, Math.max(3800, maxStep * 780));
+            const durationMs = Math.min(8200, Math.max(3600, maxStep * (isRank ? 780 : 620)));
             renderMomentumChart(0, true);
             if (bumpAnimFrame) cancelAnimationFrame(bumpAnimFrame);
             const startTime = performance.now();
             const tick = (now) => {
-                if (!momentumChart || momentumMode !== 'rank') {
+                if (!momentumChart || momentumMode !== targetMode) {
                     bumpAnimFrame = null;
                     return;
                 }
                 const elapsed = now - startTime;
                 const t = Math.min(1, elapsed / durationMs);
-                // Subtle ease-in/out on overall pacing so start and finish feel natural
                 const eased = t < 0.08
                     ? (t / 0.08) * (t / 0.08) * 0.08
                     : (t > 0.92 ? 1 - Math.pow((1 - t) / 0.08, 2) * 0.08 : t);
                 const progress = eased * maxStep;
                 momentumChart.data.datasets.forEach((ds, idx) => {
-                    ds.data = buildRankPoints(standingsData[idx].rankHistory || [], t >= 1 ? null : progress);
+                    const src = isRank ? (standingsData[idx].rankHistory || []) : (standingsData[idx].history || [0]);
+                    ds.data = buildSeriesPoints(src, t >= 1 ? null : progress, isRank ? null : maxLen);
                 });
                 momentumChart.update('none');
                 if (t < 1) {
                     bumpAnimFrame = requestAnimationFrame(tick);
                 } else {
                     bumpAnimFrame = null;
-                    // After playback finishes, spotlight the biggest rank gainer over the last 3G
-                    if (!userPickedMomentum && momentumMode === 'rank') {
+                    if (!userPickedMomentum && momentumMode === targetMode) {
                         renderMomentumChart(null, false);
                     }
                 }
             };
             bumpAnimFrame = requestAnimationFrame(tick);
+        }
+
+        function animateRankBump() { animateMomentum('rank'); }
+        function animatePointsProgression() { animateMomentum('points'); }
+
+        function setupPointsScrollAnimation() {
+            if (pointsObserverSet || hasAnimatedPoints) return;
+            const sec = document.getElementById('secMomentum');
+            if (!sec || typeof IntersectionObserver === 'undefined') return;
+            pointsObserverSet = true;
+            const obs = new IntersectionObserver((entries) => {
+                if (entries.some(e => e.isIntersecting) && !hasAnimatedPoints && momentumMode === 'points' && standingsData.length > 0) {
+                    hasAnimatedPoints = true;
+                    obs.disconnect();
+                    animatePointsProgression();
+                }
+            }, { threshold: 0.35 });
+            obs.observe(sec);
         }
 
         function findBiggestRankGainerIndex() {
@@ -2087,21 +2133,21 @@
             return bestIdx;
         }
 
-        function renderMomentumChart(rankProgress = null, isAnimatingRank = false) {
+        function renderMomentumChart(progressLimit = null, isAnimating = false) {
             const ctx = document.getElementById('momentumChart').getContext('2d');
             const isRank = momentumMode === 'rank';
             const maxLen = isRank
                 ? Math.max(2, ...standingsData.map(t => (t.rankHistory || []).length))
                 : Math.max(2, ...standingsData.map(t => (t.history || [0]).length));
-            const labels = Array.from({ length: maxLen }, (_, i) => `G${i}`);
+            const maxPtsY = Math.max(12, ...standingsData.map(t => t.pts || 0)) + 2;
 
             const inFormIdx = findMostInFormIndex();
             const gainerInfo = findBiggestRankGainerIndex();
             if (!userPickedMomentum) {
                 if (isRank) {
-                    activeDatasetIndex = isAnimatingRank ? null : gainerInfo.idx;
+                    activeDatasetIndex = isAnimating ? null : gainerInfo.idx;
                 } else {
-                    activeDatasetIndex = inFormIdx;
+                    activeDatasetIndex = isAnimating ? null : inFormIdx;
                 }
             }
 
@@ -2111,11 +2157,11 @@
                 if (isRank) {
                     const gt = standingsData[gainerInfo.idx];
                     const sign = gainerInfo.gain > 0 ? `+${gainerInfo.gain}` : `${gainerInfo.gain}`;
-                    const lead = isAnimatingRank
+                    const lead = isAnimating
                         ? `<span class="text-amber-400 font-semibold">Replaying season rank progression…</span>`
-                        : `<span class="text-emerald-400 font-semibold">Biggest Climber: ${gt.name} (${sign} pos last ${gainerInfo.span}G)</span>`;
+                        : `<span class="text-emerald-400 font-semibold">Biggest Climber: ${responsiveClubName(gt.name)} (${sign} pos last ${gainerInfo.span}G)</span>`;
                     badgeEl.innerHTML = cur
-                        ? `${lead} · <span class="text-slate-500">Spotlight: ${cur.name} · Dotted = game in hand</span>`
+                        ? `${lead} · <span class="text-slate-500">Spotlight: ${responsiveClubName(cur.name)} · Dotted = game in hand</span>`
                         : `${lead} · <span class="text-slate-500">Click any line to spotlight · Dotted = game in hand</span>`;
                 } else if (standingsData[inFormIdx]) {
                     const ft = standingsData[inFormIdx];
@@ -2123,9 +2169,12 @@
                     const fn = fh.length - 1;
                     const fw = Math.min(3, fn);
                     const fPts3 = fw > 0 ? (fh[fn] - fh[fn - fw]) : 0;
+                    const lead = isAnimating
+                        ? `<span class="text-amber-400 font-semibold">Replaying season points progression…</span>`
+                        : `<span class="text-emerald-400 font-semibold">Peak Momentum: ${responsiveClubName(ft.name)} (${fPts3}/${fw * 3} last ${fw}G)</span>`;
                     badgeEl.innerHTML = cur
-                        ? `<span class="text-emerald-400 font-semibold">Peak Momentum: ${ft.name} (${fPts3}/${fw * 3} last ${fw}G)</span> · <span class="text-slate-500">Spotlight: ${cur.name} (click again to show all)</span>`
-                        : `<span class="text-emerald-400 font-semibold">Peak Momentum: ${ft.name} (${fPts3}/${fw * 3} last ${fw}G)</span> · <span class="text-slate-500">Click any line to spotlight</span>`;
+                        ? `${lead} · <span class="text-slate-500">Spotlight: ${responsiveClubName(cur.name)} (click again to show all)</span>`
+                        : `${lead} · <span class="text-slate-500">Click any line to spotlight</span>`;
                 }
             }
 
@@ -2142,17 +2191,12 @@
                     grad.addColorStop(1, `${col}00`);
                     bg = grad;
                 }
-                let ptsData = t.history || [0];
-                if (!isRank && ptsData.length < maxLen) {
-                    const lastVal = ptsData[ptsData.length - 1];
-                    ptsData = [...ptsData, ...Array(maxLen - ptsData.length).fill(lastVal)];
-                }
                 return {
                     label: t.name,
                     playedCount: played,
                     data: isRank
-                        ? buildRankPoints(t.rankHistory || [], rankProgress)
-                        : ptsData,
+                        ? buildSeriesPoints(t.rankHistory || [], progressLimit, null)
+                        : buildSeriesPoints(t.history || [0], progressLimit, maxLen),
                     borderColor: isDim ? `${col}22` : col,
                     backgroundColor: bg,
                     fill: showFill,
@@ -2163,14 +2207,10 @@
                     pointHoverRadius: 5,
                     pointHitRadius: 12,
                     segment: {
-                        borderDash: (sCtx) => {
-                            const xVal = isRank ? sCtx.p1.parsed.x : sCtx.p1DataIndex;
-                            return xVal > played ? [4, 4] : undefined;
-                        },
+                        borderDash: (sCtx) => (sCtx.p1.parsed.x > played ? [4, 4] : undefined),
                         borderColor: (sCtx) => {
                             if (isDim) return `${col}22`;
-                            const xVal = isRank ? sCtx.p1.parsed.x : sCtx.p1DataIndex;
-                            return xVal > played ? `${col}88` : col;
+                            return sCtx.p1.parsed.x > played ? `${col}88` : col;
                         }
                     }
                 };
@@ -2194,12 +2234,12 @@
             if (momentumChart) momentumChart.destroy();
             momentumChart = new Chart(ctx, {
                 type: 'line',
-                data: isRank ? { datasets } : { labels, datasets },
+                data: { datasets },
                 plugins: [endpointLogoPlugin],
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    animation: rankProgress !== null ? false : { duration: 450, easing: 'easeOutQuart' },
+                    animation: progressLimit !== null ? false : { duration: 450, easing: 'easeOutQuart' },
                     layout: { padding: { right: 20, top: 14, bottom: 4 } },
                     onClick: (_, els) => {
                         if (els.length > 0) {
@@ -2222,17 +2262,14 @@
                             bodyFont: { family: 'Inter', size: 11 },
                             padding: 9,
                             callbacks: {
-                                title: (items) => {
-                                    if (!items.length) return '';
-                                    return isRank ? `G${Math.round(items[0].parsed.x)}` : items[0].label;
-                                },
+                                title: (items) => items.length ? `G${Math.round(items[0].parsed.x)}` : '',
                                 label: (c) => {
                                     const played = c.dataset.playedCount ?? 99;
-                                    const xVal = isRank ? Math.round(c.parsed.x) : c.dataIndex;
+                                    const xVal = Math.round(c.parsed.x);
                                     const suffix = xVal > played ? ' (game in hand)' : '';
                                     return isRank
                                         ? `${c.dataset.label}: #${Math.round(c.parsed.y)}${suffix}`
-                                        : `${c.dataset.label}: ${c.parsed.y} pts${suffix}`;
+                                        : `${c.dataset.label}: ${Math.round(c.parsed.y)} pts${suffix}`;
                                 }
                             }
                         }
@@ -2240,13 +2277,12 @@
                     scales: {
                         y: isRank
                             ? { reverse: true, min: 1, max: standingsData.length, grid: { color: 'rgba(255,255,255,0.035)' }, border: { display: false }, ticks: { stepSize: 1, color: '#64748b', font: { family: 'JetBrains Mono', size: 10 }, callback: v => `#${v}` } }
-                            : { min: 0, grid: { color: 'rgba(255,255,255,0.035)' }, border: { display: false }, ticks: { color: '#64748b', font: { family: 'JetBrains Mono', size: 10 } } },
-                        x: isRank
-                            ? { type: 'linear', min: 0, max: Math.max(1, maxLen - 1), grid: { display: false }, border: { display: false }, ticks: { stepSize: 1, color: '#64748b', font: { family: 'JetBrains Mono', size: 10 }, callback: v => Number.isInteger(v) ? `G${v}` : '' } }
-                            : { grid: { display: false }, border: { display: false }, ticks: { color: '#64748b', font: { family: 'JetBrains Mono', size: 10 } } }
+                            : { min: 0, max: maxPtsY, grid: { color: 'rgba(255,255,255,0.035)' }, border: { display: false }, ticks: { color: '#64748b', font: { family: 'JetBrains Mono', size: 10 } } },
+                        x: { type: 'linear', min: 0, max: Math.max(1, maxLen - 1), grid: { display: false }, border: { display: false }, ticks: { stepSize: 1, color: '#64748b', font: { family: 'JetBrains Mono', size: 10 }, callback: v => Number.isInteger(v) ? `G${v}` : '' } }
                     }
                 }
             });
+            setupPointsScrollAnimation();
         }
 
         function renderSameStageBoard() {
@@ -2256,15 +2292,15 @@
                 const trajMap = historicalTrajectories[t.name] || {};
                 const seasons = Object.keys(trajMap).filter(s => t.p > 0 && trajMap[s].length >= t.p);
                 if (seasons.length === 0) {
-                    return `<div onclick="openDeepDive('${t.name}')" class="flex items-center justify-between p-3 rounded-2xl bg-white/[0.025] hover:bg-white/[0.05] border border-white/5 cursor-pointer transition">
+                    return `<div onclick="openDeepDive('${t.name}')" class="flex items-center justify-between gap-2 p-2.5 sm:p-3 rounded-2xl bg-white/[0.025] hover:bg-white/[0.05] border border-white/5 cursor-pointer transition">
                         <div class="flex items-center gap-2.5 min-w-0">
-                            ${getTeamLogo(t.name, "w-6 h-6")}
+                            ${getTeamLogo(t.name, "w-6 h-6 shrink-0")}
                             <div class="min-w-0">
-                                <div class="text-xs font-bold text-white truncate">${t.name}</div>
-                                <div class="font-mono-num text-[10px] text-slate-500">After ${t.p}G: ${t.pts} pts · No prior ${t.p}G baseline</div>
+                                <div class="text-xs font-bold text-white truncate">${responsiveClubName(t.name)}</div>
+                                <div class="font-mono-num text-[10px] text-slate-500 truncate">${t.p}G: ${t.pts} pts · No prior baseline</div>
                             </div>
                         </div>
-                        <span class="status-pill pill-cyan">DEBUT</span>
+                        <span class="status-pill pill-cyan shrink-0">DEBUT</span>
                     </div>`;
                 }
                 const vals = seasons.map(s => trajMap[s][t.p - 1]);
@@ -2274,18 +2310,18 @@
                 let tag = 'BELOW AVG', cls = 'pill-rose';
                 if (t.pts > best) { tag = 'BEST START'; cls = 'pill-gold'; }
                 else if (t.pts === best) { tag = 'TIED BEST'; cls = 'pill-gold'; }
-                else if (diff >= 0) { tag = `+${diff.toFixed(1)} VS AVG`; cls = 'border-emerald-400/40 bg-emerald-500/15 text-emerald-300'; }
-                else { tag = `${diff.toFixed(1)} VS AVG`; }
+                else if (diff >= 0) { tag = `+${diff.toFixed(1)} AVG`; cls = 'border-emerald-400/40 bg-emerald-500/15 text-emerald-300'; }
+                else { tag = `${diff.toFixed(1)} AVG`; }
 
-                return `<div onclick="openDeepDive('${t.name}')" class="flex items-center justify-between p-3 rounded-2xl bg-white/[0.025] hover:bg-white/[0.05] border border-white/5 cursor-pointer transition">
+                return `<div onclick="openDeepDive('${t.name}')" class="flex items-center justify-between gap-2 p-2.5 sm:p-3 rounded-2xl bg-white/[0.025] hover:bg-white/[0.05] border border-white/5 cursor-pointer transition">
                     <div class="flex items-center gap-2.5 min-w-0">
-                        ${getTeamLogo(t.name, "w-6 h-6")}
+                        ${getTeamLogo(t.name, "w-6 h-6 shrink-0")}
                         <div class="min-w-0">
-                            <div class="text-xs font-bold text-white truncate">${t.name}</div>
-                            <div class="font-mono-num text-[10px] text-slate-400">After ${t.p}G: <span class="text-white font-bold">${t.pts}</span> · 7-Yr Avg ${avg.toFixed(1)} · Best ${best}</div>
+                            <div class="text-xs font-bold text-white truncate">${responsiveClubName(t.name)}</div>
+                            <div class="font-mono-num text-[10px] text-slate-400 truncate">${t.p}G: <span class="text-white font-bold">${t.pts}p</span> · Avg ${avg.toFixed(1)} · Best ${best}</div>
                         </div>
                     </div>
-                    <span class="status-pill ${cls}">${tag}</span>
+                    <span class="status-pill ${cls} shrink-0">${tag}</span>
                 </div>`;
             }).join('');
         }
@@ -2300,9 +2336,16 @@
                 bP.className = mode === 'ppg' ? 'px-2.5 py-1 rounded-lg text-[10px] font-bold bg-amber-400 text-slate-950 transition' : 'px-2.5 py-1 rounded-lg text-[10px] font-bold text-slate-400 hover:text-white transition';
             }
             if (sub) sub.innerText = mode === 'xpts'
-                ? 'Remaining fixtures simulated using xPts (Hyb) team strength'
-                : 'Remaining fixtures simulated using actual PPG team strength';
+                ? 'Empirical-Bayes xG/xGA Poisson match simulation · p10–p90 points range'
+                : 'Empirical-Bayes GF/GA Poisson match simulation · p10–p90 points range';
             renderSimProbBoard();
+        }
+
+        function samplePoisson(lambda) {
+            const L = Math.exp(-Math.max(0.05, lambda));
+            let k = 0, p = 1;
+            do { k++; p *= Math.random(); } while (p > L && k < 12);
+            return k - 1;
         }
 
         function renderSimProbBoard() {
@@ -2311,20 +2354,37 @@
             const remaining = Array.from(allEventsMap.values()).map(parseMatch).filter(m => m && m.state === 'pre');
             const N = 2000;
             const counts = {};
-            const basePts = {}, baseGd = {}, strength = {};
+            const basePts = {}, baseGd = {}, attRate = {}, defRate = {};
             const useXpts = simMode === 'xpts' && Object.keys(xptsByClub).length > 0;
+
+            // Compute league average goals/xG per team-match for Empirical-Bayes shrinkage
+            let sumFor = 0, sumMp = 0;
             standingsData.forEach(t => {
-                counts[t.name] = { shield: 0, top2: 0, top6: 0, sumPts: 0 };
+                const xp = xptsByClub[t.name];
+                if (useXpts && xp && xp.mp > 0) { sumFor += xp.xG; sumMp += xp.mp; }
+                else if (t.p > 0) { sumFor += t.gf; sumMp += t.p; }
+            });
+            const leagueAvgG = sumMp > 0 ? (sumFor / sumMp) : 1.32;
+            const priorW = useXpts ? 6.0 : 7.5; // strong early-season shrinkage prevents absurd 90% Shield numbers
+
+            standingsData.forEach(t => {
+                counts[t.name] = { shield: 0, top2: 0, top6: 0, ptsArr: [] };
                 basePts[t.name] = t.pts;
                 baseGd[t.name] = t.gd;
                 const xp = xptsByClub[t.name];
                 if (useXpts && xp && xp.mp > 0) {
-                    const xRate = xp.xPts_Hyb65 / xp.mp;
-                    strength[t.name] = (xRate * xp.mp + 1.35 * 3) / (xp.mp + 3);
+                    const blendedFor = 0.65 * xp.xG + 0.35 * xp.xGOT;
+                    const blendedAg = 0.65 * xp.xGA + 0.35 * (xp.xGA + (xp.xGA - xp.ga) * 0.2);
+                    attRate[t.name] = (blendedFor + leagueAvgG * priorW) / (xp.mp + priorW);
+                    defRate[t.name] = (Math.max(0.1, blendedAg) + leagueAvgG * priorW) / (xp.mp + priorW);
                 } else {
-                    strength[t.name] = (t.ppg * t.p + 1.35 * 4) / (t.p + 4);
+                    attRate[t.name] = (t.gf + leagueAvgG * priorW) / (t.p + priorW);
+                    defRate[t.name] = (t.ga + leagueAvgG * priorW) / (t.p + priorW);
                 }
             });
+
+            const homeBoost = 1.07;
+            const awayFactor = 0.93;
 
             for (let iter = 0; iter < N; iter++) {
                 const pts = { ...basePts };
@@ -2332,44 +2392,66 @@
                 for (let k = 0; k < remaining.length; k++) {
                     const m = remaining[k];
                     if (pts[m.home] === undefined || pts[m.away] === undefined) continue;
-                    const diff = (strength[m.home] - strength[m.away]) + 0.18; // mild home edge
-                    const pDraw = 0.27;
-                    const pHome = Math.min(0.72, Math.max(0.08, (1 - pDraw) * (1 / (1 + Math.exp(-1.4 * diff)))));
-                    const r = Math.random();
-                    if (r < pHome) { pts[m.home] += 3; gd[m.home] += 1; gd[m.away] -= 1; }
-                    else if (r < pHome + pDraw) { pts[m.home] += 1; pts[m.away] += 1; }
-                    else { pts[m.away] += 3; gd[m.away] += 1; gd[m.home] -= 1; }
+                    const lamH = Math.min(3.6, Math.max(0.25, (attRate[m.home] * defRate[m.away] / leagueAvgG) * homeBoost));
+                    const lamA = Math.min(3.4, Math.max(0.22, (attRate[m.away] * defRate[m.home] / leagueAvgG) * awayFactor));
+                    const gH = samplePoisson(lamH);
+                    const gA = samplePoisson(lamA);
+                    gd[m.home] += (gH - gA);
+                    gd[m.away] += (gA - gH);
+                    if (gH > gA) pts[m.home] += 3;
+                    else if (gA > gH) pts[m.away] += 3;
+                    else { pts[m.home] += 1; pts[m.away] += 1; }
                 }
                 const order = standingsData.map(t => ({ name: t.name, p: pts[t.name], g: gd[t.name] })).sort((a, b) => b.p - a.p || b.g - a.g);
                 order.forEach((item, idx) => {
-                    counts[item.name].sumPts += item.p;
+                    counts[item.name].ptsArr.push(item.p);
                     if (idx === 0) counts[item.name].shield++;
                     if (idx < 2) counts[item.name].top2++;
                     if (idx < 6) counts[item.name].top6++;
                 });
             }
 
-            const sortedSim = [...standingsData].sort((a, b) => counts[b.name].shield - counts[a.name].shield || counts[b.name].top6 - counts[a.name].top6 || counts[b.name].sumPts - counts[a.name].sumPts);
+            const stats = {};
+            standingsData.forEach(t => {
+                const arr = counts[t.name].ptsArr.sort((a, b) => a - b);
+                const p10 = arr[Math.floor(N * 0.10)] ?? t.pts;
+                const med = arr[Math.floor(N * 0.50)] ?? t.pts;
+                const p90 = arr[Math.floor(N * 0.90)] ?? t.pts;
+                stats[t.name] = {
+                    sh: (counts[t.name].shield / N) * 100,
+                    t2: (counts[t.name].top2 / N) * 100,
+                    t6: (counts[t.name].top6 / N) * 100,
+                    p10, med, p90
+                };
+            });
+
+            const sortedSim = [...standingsData].sort((a, b) => stats[b.name].med - stats[a.name].med || stats[b.name].sh - stats[a.name].sh || stats[b.name].t6 - stats[a.name].t6);
             el.innerHTML = sortedSim.map(t => {
-                const c = counts[t.name];
-                const sh = ((c.shield / N) * 100).toFixed(0);
-                const t2 = ((c.top2 / N) * 100).toFixed(0);
-                const t6 = ((c.top6 / N) * 100).toFixed(0);
-                const proj = Math.round(c.sumPts / N);
-                return `<div onclick="openDeepDive('${t.name}')" class="p-3 rounded-2xl bg-white/[0.025] hover:bg-white/[0.05] border border-white/5 cursor-pointer transition space-y-1.5">
-                    <div class="flex items-center justify-between text-xs">
+                const s = stats[t.name];
+                const col = TEAM_META[t.name]?.color || '#10b981';
+                const leftP = (s.p10 / TOTAL_MAX_PTS) * 100;
+                const widthP = Math.max(2, ((s.p90 - s.p10) / TOTAL_MAX_PTS) * 100);
+                const medP = (s.med / TOTAL_MAX_PTS) * 100;
+                const fmtP = v => v > 0 && v < 1 ? '<1%' : `${Math.round(v)}%`;
+                return `<div onclick="openDeepDive('${t.name}')" class="p-2.5 sm:p-3 rounded-2xl bg-white/[0.025] hover:bg-white/[0.05] border border-white/5 cursor-pointer transition space-y-2">
+                    <div class="flex items-center justify-between gap-2 text-xs">
                         <div class="flex items-center gap-2 min-w-0">
-                            ${getTeamLogo(t.name, "w-5 h-5")}
-                            <span class="font-bold text-white truncate">${t.name}</span>
+                            ${getTeamLogo(t.name, "w-5 h-5 shrink-0")}
+                            <span class="font-bold text-white truncate">${responsiveClubName(t.name)}</span>
                         </div>
-                        <div class="font-mono-num text-[10px] text-slate-400 shrink-0">
-                            <span class="text-amber-400 font-bold">${sh}%</span> Shield · <span class="text-cyan-400 font-bold">${t2}%</span> T2 · <span class="text-violet-400 font-bold">${t6}%</span> T6 · ~${proj}p
+                        <div class="flex items-center gap-1.5 sm:gap-2 font-mono-num text-[10px] shrink-0">
+                            <span class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 font-bold" title="Shield probability">1st ${fmtP(s.sh)}</span>
+                            <span class="px-1.5 py-0.5 rounded bg-violet-500/15 text-violet-300 font-bold" title="Top-6 Playoff probability">T6 ${fmtP(s.t6)}</span>
+                            <span class="text-slate-300 font-bold">${s.med}p</span>
                         </div>
                     </div>
-                    <div class="w-full h-1.5 rounded-full bg-white/5 overflow-hidden flex">
-                        <div class="bg-amber-400 h-full" style="width:${sh}%"></div>
-                        <div class="bg-cyan-400 h-full" style="width:${Math.max(0, t2 - sh)}%"></div>
-                        <div class="bg-violet-500 h-full" style="width:${Math.max(0, t6 - t2)}%"></div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-mono-num text-[9px] text-slate-500 w-7 text-right shrink-0">${s.p10}</span>
+                        <div class="flex-1 h-2 rounded-full bg-white/[0.04] relative overflow-hidden">
+                            <div class="absolute top-0 bottom-0 rounded-full opacity-40" style="left:${leftP}%; width:${widthP}%; background:${col}"></div>
+                            <div class="absolute top-0 bottom-0 w-1.5 -ml-[3px] rounded-full bg-white shadow" style="left:${medP}%"></div>
+                        </div>
+                        <span class="font-mono-num text-[9px] text-slate-500 w-7 shrink-0">${s.p90}</span>
                     </div>
                 </div>`;
             }).join('');
@@ -2378,20 +2460,33 @@
         function renderHomeAwayBoard() {
             const el = document.getElementById('homeAwayBoard');
             if (!el) return;
-            el.innerHTML = standingsData.map(t => {
-                const hW = Math.min(100, (t.homePpg / 3) * 100);
-                const aW = Math.min(100, (t.awayPpg / 3) * 100);
-                return `<div onclick="openDeepDive('${t.name}')" class="p-3 rounded-2xl bg-white/[0.025] hover:bg-white/[0.05] border border-white/5 cursor-pointer transition">
-                    <div class="flex items-center justify-between mb-2">
+            const sorted = [...standingsData].sort((a, b) => (b.homePpg + b.awayPpg) - (a.homePpg + a.awayPpg));
+            el.innerHTML = sorted.map(t => {
+                const hPos = Math.min(100, (t.homePpg / 3) * 100);
+                const aPos = Math.min(100, (t.awayPpg / 3) * 100);
+                const leftP = Math.min(hPos, aPos);
+                const spanP = Math.max(1.5, Math.abs(hPos - aPos));
+                const diff = t.homePpg - t.awayPpg;
+                let badge = 'BALANCED', bCls = 'text-slate-400 border-white/10 bg-white/[0.03]';
+                if (t.homeP > 0 && t.awayP > 0) {
+                    if (diff >= 0.6) { badge = 'FORTRESS'; bCls = 'text-emerald-300 border-emerald-400/30 bg-emerald-500/10'; }
+                    else if (diff <= -0.4) { badge = 'ROAD'; bCls = 'text-cyan-300 border-cyan-400/30 bg-cyan-500/10'; }
+                }
+                const connCol = diff >= 0 ? 'rgba(16,185,129,0.55)' : 'rgba(6,182,212,0.55)';
+                return `<div onclick="openDeepDive('${t.name}')" class="p-2.5 sm:p-3 rounded-2xl bg-white/[0.025] hover:bg-white/[0.05] border border-white/5 cursor-pointer transition space-y-2">
+                    <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2 min-w-0">
-                            ${getTeamLogo(t.name, "w-5 h-5")}
-                            <span class="text-xs font-bold text-white truncate">${t.name}</span>
+                            ${getTeamLogo(t.name, "w-5 h-5 shrink-0")}
+                            <span class="text-xs font-bold text-white truncate">${responsiveClubName(t.name)}</span>
+                            <span class="px-1.5 py-0.5 rounded-full border text-[8px] font-mono-num font-bold tracking-wider ${bCls}">${badge}</span>
                         </div>
-                        <span class="font-mono-num text-[10px] text-slate-400">H: <span class="text-emerald-400 font-bold">${t.homePpg.toFixed(2)}</span> (${t.homeP}G) · A: <span class="text-cyan-400 font-bold">${t.awayPpg.toFixed(2)}</span> (${t.awayP}G)</span>
+                        <span class="font-mono-num text-[10px] text-slate-400 shrink-0">H <span class="text-emerald-400 font-bold">${t.homePpg.toFixed(2)}</span> · A <span class="text-cyan-400 font-bold">${t.awayPpg.toFixed(2)}</span></span>
                     </div>
-                    <div class="grid grid-cols-2 gap-2">
-                        <div class="h-1.5 rounded-full bg-white/5 overflow-hidden"><div class="h-full bg-emerald-400 rounded-full" style="width:${hW}%"></div></div>
-                        <div class="h-1.5 rounded-full bg-white/5 overflow-hidden"><div class="h-full bg-cyan-400 rounded-full" style="width:${aW}%"></div></div>
+                    <div class="relative h-3 flex items-center">
+                        <div class="w-full h-1 rounded-full bg-white/[0.06]"></div>
+                        <div class="absolute h-1 rounded-full" style="left:${leftP}%; width:${spanP}%; background:${connCol}"></div>
+                        <div class="absolute w-2.5 h-2.5 rounded-full bg-cyan-400 border border-slate-950 -ml-1.5 shadow" style="left:${aPos}%" title="Away: ${t.awayPpg.toFixed(2)} PPG (${t.awayP}G)"></div>
+                        <div class="absolute w-2.5 h-2.5 rounded-full bg-emerald-400 border border-slate-950 -ml-1.5 shadow" style="left:${hPos}%" title="Home: ${t.homePpg.toFixed(2)} PPG (${t.homeP}G)"></div>
                     </div>
                 </div>`;
             }).join('');
@@ -2447,11 +2542,14 @@
 
             const tot = matches.length || 1;
             box.innerHTML = `
-                <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/5 space-y-3">
-                    <div class="flex items-center justify-between text-xs font-bold">
-                        <div class="flex items-center gap-2">${getTeamLogo(a, "w-6 h-6")}<span class="text-emerald-400">${wA}W</span></div>
-                        <span class="font-mono-num text-[11px] text-slate-400">${matches.length} Played · ${d} Draws · ${gA}:${gB} Goals</span>
-                        <div class="flex items-center gap-2"><span class="text-cyan-400">${wB}W</span>${getTeamLogo(b, "w-6 h-6")}</div>
+                <div class="p-3.5 sm:p-4 rounded-2xl bg-white/[0.03] border border-white/5 space-y-3">
+                    <div class="flex items-center justify-between gap-2 text-xs font-bold">
+                        <div class="flex items-center gap-2 shrink-0">${getTeamLogo(a, "w-6 h-6")}<span class="text-emerald-400 font-mono-num">${clubCode(a)} ${wA}W</span></div>
+                        <div class="text-center font-mono-num text-[10px] sm:text-[11px] text-slate-400 leading-tight">
+                            <div>${matches.length}G · ${d}D</div>
+                            <div class="text-slate-300 font-bold">${gA}–${gB}</div>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0"><span class="text-cyan-400 font-mono-num">${wB}W ${clubCode(b)}</span>${getTeamLogo(b, "w-6 h-6")}</div>
                     </div>
                     <div class="w-full h-2.5 rounded-full bg-white/5 overflow-hidden flex">
                         <div class="bg-emerald-400 h-full" style="width:${(wA / tot) * 100}%"></div>
@@ -2459,11 +2557,17 @@
                         <div class="bg-cyan-400 h-full" style="width:${(wB / tot) * 100}%"></div>
                     </div>
                 </div>
-                <div class="space-y-2 max-h-[210px] overflow-y-auto custom-scrollbar pr-1">
-                    ${matches.length ? matches.slice(0, 8).map(m => `<div class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.02] border border-white/5 text-[11px]">
-                        <span class="font-mono-num text-[10px] text-slate-500">${m.season}</span>
-                        <span class="text-white font-semibold truncate px-2">${TEAM_META[m.home]?.code || m.home} <span class="font-mono-num text-emerald-300 mx-1">${m.hs}-${m.as}</span> ${TEAM_META[m.away]?.code || m.away}</span>
-                        <span class="font-mono-num text-[10px] text-slate-500">${m.date.slice(0, 10)}</span>
+                <div class="space-y-2 max-h-[220px] overflow-y-auto custom-scrollbar pr-1">
+                    ${matches.length ? matches.slice(0, 8).map(m => `<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/[0.02] border border-white/5 text-[11px]">
+                        <span class="font-mono-num text-[10px] text-slate-500 shrink-0">${m.season}</span>
+                        <div class="flex items-center gap-1.5 font-semibold text-white">
+                            ${getTeamLogo(m.home, "w-4 h-4")}
+                            <span class="font-mono-num text-[10px]">${clubCode(m.home)}</span>
+                            <span class="font-mono-num text-emerald-300 font-bold mx-1">${m.hs}–${m.as}</span>
+                            <span class="font-mono-num text-[10px]">${clubCode(m.away)}</span>
+                            ${getTeamLogo(m.away, "w-4 h-4")}
+                        </div>
+                        <span class="hidden sm:inline font-mono-num text-[10px] text-slate-500 shrink-0">${m.date.slice(0, 10)}</span>
                     </div>`).join('') : '<div class="text-xs text-slate-500 text-center py-4">No regular-season meetings in 2019–2027 dataset.</div>'}
                 </div>
             `;
@@ -2543,7 +2647,7 @@
                     <div class="flex items-center gap-3 min-w-0">
                         ${getTeamLogo(t.name, "w-6 h-6")}
                         <div class="min-w-0">
-                            <div class="text-xs font-bold text-white truncate">${t.name}</div>
+                            <div class="text-xs font-bold text-white truncate">${responsiveClubName(t.name)}</div>
                             <div class="font-mono-num text-[10px] text-slate-400">26–27: ${t.ppg.toFixed(2)} PPG · Hist: ${avgPpg !== null ? avgPpg.toFixed(2) : 'N/A'} (${hist.length}s)</div>
                         </div>
                     </div>
@@ -2605,42 +2709,54 @@
 
                 const bridgeWrap = document.getElementById('modalBridgeVisual');
                 if (bridgeWrap) {
-                    let cur = xp.xPts_xG;
-                    const steps = [
-                        { label: 'Base xPts (xG)', start: 0, end: cur, val: cur, isTotal: true, barCls: 'from-cyan-500 to-cyan-300', txtCls: 'text-cyan-300' }
+                    const pillars = [
+                        { label: '1. Shooting Quality For', val: xp.attExec },
+                        { label: '2. Shooting Quality Against', val: xp.defExec },
+                        { label: '3. Goalkeeping For', val: xp.ourGk },
+                        { label: '4. Goalkeeping Against', val: xp.oppGk }
                     ];
-                    const addPillar = (label, delta) => {
-                        const prev = cur;
-                        cur += delta;
-                        steps.push({
-                            label,
-                            start: Math.min(prev, cur),
-                            end: Math.max(prev, cur),
-                            val: delta,
-                            isTotal: false,
-                            barCls: delta >= 0 ? 'from-emerald-500 to-emerald-300' : 'from-rose-600 to-rose-400',
-                            txtCls: Math.abs(delta) <= 0.15 ? 'text-amber-300' : (delta >= 0 ? 'text-emerald-400' : 'text-rose-400')
-                        });
-                    };
-                    addPillar('1. Shooting Quality For', xp.attExec);
-                    addPillar('2. Shooting Quality Against', xp.defExec);
-                    addPillar('3. Goalkeeping For', xp.ourGk);
-                    addPillar('4. Goalkeeping Against', xp.oppGk);
-                    steps.push({ label: 'Actual Table Points', start: 0, end: xp.pts, val: xp.pts, isTotal: true, barCls: 'from-amber-500 to-amber-300', txtCls: 'text-amber-300' });
+                    const totalMax = Math.max(12, xp.xPts_xG, xp.pts) * 1.08;
+                    const pillarMax = Math.max(1.2, ...pillars.map(p => Math.abs(p.val))) * 1.15;
 
-                    const maxScale = Math.max(20, ...steps.map(s => s.end)) * 1.06;
-                    bridgeWrap.innerHTML = steps.map(s => {
-                        const leftP = Math.max(0, (s.start / maxScale) * 100);
-                        const widthP = Math.max(1.2, ((s.end - s.start) / maxScale) * 100);
-                        const valStr = s.isTotal ? s.val.toFixed(s.label.includes('Actual') ? 0 : 2) : `${s.val >= 0 ? '+' : ''}${s.val.toFixed(2)}`;
-                        return `<div class="flex items-center gap-3 ${s.isTotal ? 'py-1' : 'py-0.5'}">
-                            <span class="w-40 sm:w-44 text-[10px] ${s.isTotal ? 'font-bold text-white' : 'text-slate-400'} truncate shrink-0">${s.label}</span>
-                            <div class="flex-1 h-3.5 rounded-full bg-white/[0.03] relative overflow-hidden">
-                                <div class="absolute top-0.5 bottom-0.5 rounded-full bg-gradient-to-r ${s.barCls} shadow-sm" style="left:${leftP}%; width:${widthP}%"></div>
+                    const renderTotalRow = (label, val, decimals, barCls, txtCls) => {
+                        const wP = Math.max(4, (val / totalMax) * 100);
+                        return `<div class="space-y-1 sm:space-y-0 sm:flex sm:items-center sm:gap-3 py-1">
+                            <div class="flex items-center justify-between sm:w-44 sm:shrink-0">
+                                <span class="text-[11px] sm:text-[10px] font-bold text-white">${label}</span>
+                                <span class="sm:hidden font-mono-num text-xs font-extrabold ${txtCls}">${val.toFixed(decimals)}</span>
                             </div>
-                            <span class="w-14 text-right font-mono-num text-[11px] font-bold ${s.txtCls} shrink-0">${valStr}</span>
+                            <div class="w-full sm:flex-1 h-4 rounded-full bg-white/[0.04] relative overflow-hidden">
+                                <div class="absolute top-0.5 bottom-0.5 left-0 rounded-full bg-gradient-to-r ${barCls} shadow-sm" style="width:${wP}%"></div>
+                            </div>
+                            <span class="hidden sm:block w-14 text-right font-mono-num text-[11px] font-extrabold ${txtCls} shrink-0">${val.toFixed(decimals)}</span>
                         </div>`;
-                    }).join('');
+                    };
+
+                    const renderPillarRow = (p) => {
+                        const pct = Math.min(48, Math.max(3, (Math.abs(p.val) / pillarMax) * 48));
+                        const isPos = p.val >= 0;
+                        const barCls = isPos ? 'from-emerald-500 to-emerald-300' : 'from-rose-400 to-rose-600';
+                        const txtCls = Math.abs(p.val) <= 0.15 ? 'text-amber-300' : (isPos ? 'text-emerald-400' : 'text-rose-400');
+                        const valStr = `${isPos ? '+' : ''}${p.val.toFixed(2)}`;
+                        const posStyle = isPos ? `left:50%; width:${pct}%` : `right:50%; width:${pct}%`;
+                        return `<div class="space-y-1 sm:space-y-0 sm:flex sm:items-center sm:gap-3 py-1">
+                            <div class="flex items-center justify-between sm:w-44 sm:shrink-0">
+                                <span class="text-[11px] sm:text-[10px] text-slate-300">${p.label}</span>
+                                <span class="sm:hidden font-mono-num text-[11px] font-bold ${txtCls}">${valStr}</span>
+                            </div>
+                            <div class="w-full sm:flex-1 h-4 rounded-full bg-white/[0.035] relative overflow-hidden">
+                                <div class="absolute top-0 bottom-0 left-1/2 w-px bg-white/15"></div>
+                                <div class="absolute top-0.5 bottom-0.5 rounded-full bg-gradient-to-r ${barCls}" style="${posStyle}"></div>
+                            </div>
+                            <span class="hidden sm:block w-14 text-right font-mono-num text-[11px] font-bold ${txtCls} shrink-0">${valStr}</span>
+                        </div>`;
+                    };
+
+                    bridgeWrap.innerHTML = [
+                        renderTotalRow('Base xPts (xG)', xp.xPts_xG, 2, 'from-cyan-500 to-cyan-300', 'text-cyan-300'),
+                        `<div class="py-1 my-1 border-y border-white/[0.06] space-y-1">${pillars.map(renderPillarRow).join('')}</div>`,
+                        renderTotalRow('Actual Table Points', xp.pts, 0, 'from-amber-500 to-amber-300', 'text-amber-300')
+                    ].join('');
                 }
             } else if (xpSection) {
                 xpSection.classList.add('hidden');
@@ -2656,14 +2772,11 @@
                 const dStr = `${rd > 0 ? '+' : ''}${rd.toFixed(2)}`;
                 const best = hist.reduce((b, r) => r.pos < b.pos ? r : b, hist[0]);
                 document.getElementById('modalHistSummary').innerHTML = `7-Yr Avg: <span class="text-white">${avgPpg.toFixed(2)}</span> · 26–27: <span class="${rd >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${team.ppg.toFixed(2)} (${dStr})</span> · Best: <span class="text-amber-400">P${best.pos} (${best.season})</span>`;
-                document.getElementById('modalHistStrip').innerHTML = [...hist].sort((a, b) => a.season.localeCompare(b.season)).map(r => {
-                    const cls = r.pos === 1 ? 'border-amber-400/40 bg-amber-400/10 text-amber-300' : (r.pos <= 4 ? 'border-cyan-400/30 bg-cyan-400/10 text-cyan-300' : 'border-white/10 bg-white/[0.03] text-slate-300');
-                    return `<div class="px-3 py-1.5 rounded-xl border ${cls} font-mono-num text-[10px] font-bold">${r.season}: P${r.pos} (${r.ppg.toFixed(2)})</div>`;
-                }).join('');
 
                 const sortedHist = [...hist].sort((a, b) => a.season.localeCompare(b.season));
                 const clubTraj = historicalTrajectories[name] || {};
                 const labels = [...sortedHist.map(r => r.season), '2026-27'];
+                const finalPpgs = [...sortedHist.map(r => r.ppg), team.ppg];
                 const ptsAtSameStage = [
                     ...sortedHist.map(r => {
                         const arr = clubTraj[r.season];
@@ -2681,6 +2794,26 @@
                 const barColors = [...sortedHist.map((_, i) => isExactArr[i] ? 'rgba(56, 189, 248, 0.45)' : 'rgba(148, 163, 184, 0.25)'), '#10b981'];
                 const borderColors = [...sortedHist.map((_, i) => isExactArr[i] ? '#38bdf8' : '#64748b'), '#34d399'];
 
+                const barPpgPlugin = {
+                    id: 'barPpgLabels',
+                    afterDatasetsDraw(chart) {
+                        const { ctx: c } = chart;
+                        const meta = chart.getDatasetMeta(0);
+                        c.save();
+                        c.font = '700 10px "JetBrains Mono", monospace';
+                        c.textAlign = 'center';
+                        c.textBaseline = 'bottom';
+                        meta.data.forEach((bar, i) => {
+                            const ppgVal = finalPpgs[i];
+                            if (ppgVal == null) return;
+                            c.fillStyle = i === meta.data.length - 1 ? '#34d399' : '#94a3b8';
+                            c.fillText(`${ppgVal.toFixed(2)}`, bar.x, bar.y - 4);
+                        });
+                        c.restore();
+                    }
+                };
+
+                const maxBarPts = Math.max(8, ...ptsAtSameStage) + 4;
                 const mCtx = document.getElementById('modalHistChart').getContext('2d');
                 if (modalHistChart) modalHistChart.destroy();
                 modalHistChart = new Chart(mCtx, {
@@ -2696,12 +2829,14 @@
                             borderRadius: 6
                         }]
                     },
+                    plugins: [barPpgPlugin],
                     options: {
                         responsive: true,
                         maintainAspectRatio: false,
+                        layout: { padding: { top: 14 } },
                         plugins: {
                             legend: { display: false },
-                            title: { display: true, text: `Actual Points After ${team.p} Games (2026–27 vs Past Seasons)`, color: '#94a3b8', font: { size: 10, weight: 'bold' }, padding: { bottom: 8 } },
+                            title: { display: true, text: `Pts After ${team.p}G (Bar) · Final Season PPG (Above Bar)`, color: '#94a3b8', font: { size: 10, weight: 'bold' }, padding: { bottom: 12 } },
                             tooltip: {
                                 callbacks: {
                                     label: (ctx) => {
@@ -2711,11 +2846,11 @@
                                             const arr = clubTraj[r.season];
                                             if (arr && team.p > 0) {
                                                 if (arr.length >= team.p) {
-                                                    return `${ctx.parsed.y} pts (exact after ${team.p}G · Finished P${r.pos})`;
+                                                    return `${ctx.parsed.y} pts after ${team.p}G · Final: ${r.ppg.toFixed(2)} PPG (P${r.pos})`;
                                                 }
-                                                return `${ctx.parsed.y} pts (full ${arr.length}G season · Finished P${r.pos})`;
+                                                return `${ctx.parsed.y} pts (${arr.length}G) · Final: ${r.ppg.toFixed(2)} PPG (P${r.pos})`;
                                             }
-                                            return `${ctx.parsed.y} pts pace (${r.ppg.toFixed(2)} PPG · Finished P${r.pos})`;
+                                            return `${ctx.parsed.y} pts pace · Final: ${r.ppg.toFixed(2)} PPG (P${r.pos})`;
                                         }
                                         return `${team.pts} pts actual (${team.ppg.toFixed(2)} PPG · Current #${team.rank})`;
                                     }
@@ -2723,7 +2858,7 @@
                             }
                         },
                         scales: {
-                            y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#64748b', font: { size: 10 } } },
+                            y: { beginAtZero: true, suggestedMax: maxBarPts, grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#64748b', font: { size: 10 } } },
                             x: { grid: { display: false }, ticks: { color: '#94a3b8', font: { size: 10 } } }
                         }
                     }
@@ -2739,7 +2874,7 @@
                 const fmtD = v => `<span class="${Math.abs(v) <= 0.15 ? 'text-amber-300' : (v > 0 ? 'text-emerald-400' : 'text-rose-400')}">${v >= 0 ? '+' : ''}${v.toFixed(2)}</span>`;
                 if (clubMx.length > 0) {
                     let sXg = 0, sXga = 0, sXgot = 0, sXgota = 0, sXp = 0, sAtt = 0, sDef = 0, sOgk = 0, sOppgk = 0, sPts = 0;
-                    attrBody.innerHTML = clubMx.map(m => {
+                    attrBody.innerHTML = clubMx.map((m, idx) => {
                         const isH = m.home === name;
                         const opp = isH ? m.away : m.home;
                         const gf = isH ? m.hg : m.ag, ga = isH ? m.ag : m.hg;
@@ -2754,8 +2889,14 @@
                         const r = gf > ga ? 'W' : (gf < ga ? 'L' : 'D');
                         const rCls = r === 'W' ? 'text-emerald-400' : (r === 'L' ? 'text-rose-400' : 'text-slate-400');
                         return `<tr class="hover:bg-white/[0.03] transition">
-                            <td class="py-2 pr-2 text-slate-500 text-[10px]">${m.date.slice(5)}</td>
-                            <td class="py-2 px-2 font-sans font-semibold text-white truncate max-w-[140px]">${isH ? 'vs' : '@'} ${TEAM_META[opp]?.code || opp}</td>
+                            <td class="py-2 pr-2 text-slate-400 text-[10px] font-bold">G${idx + 1}</td>
+                            <td class="py-2 px-2" title="${isH ? 'Home vs' : 'Away at'} ${opp}">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-[9px] font-bold ${isH ? 'text-emerald-400' : 'text-cyan-400'}">${isH ? 'H' : 'A'}</span>
+                                    ${getTeamLogo(opp, "w-5 h-5 shrink-0")}
+                                    <span class="hidden sm:inline font-sans text-[11px] font-semibold text-white">${clubCode(opp)}</span>
+                                </div>
+                            </td>
                             <td class="py-2 px-2 text-center font-bold ${rCls}">${gf}-${ga}</td>
                             <td class="py-2 px-2 text-center text-slate-300">${xg.toFixed(2)}-${xga.toFixed(2)}</td>
                             <td class="py-2 px-2 text-center text-slate-400 hidden sm:table-cell">${xgot.toFixed(2)}-${xgota.toFixed(2)}</td>
