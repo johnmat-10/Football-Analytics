@@ -2843,26 +2843,6 @@
                 const barColors = [...sortedHist.map((_, i) => isExactArr[i] ? 'rgba(56, 189, 248, 0.45)' : 'rgba(148, 163, 184, 0.25)'), '#10b981'];
                 const borderColors = [...sortedHist.map((_, i) => isExactArr[i] ? '#38bdf8' : '#64748b'), '#34d399'];
 
-                const barPpgPlugin = {
-                    id: 'barPpgLabels',
-                    afterDatasetsDraw(chart) {
-                        const { ctx: c } = chart;
-                        const meta = chart.getDatasetMeta(0);
-                        c.save();
-                        c.font = '700 10px "JetBrains Mono", monospace';
-                        c.textAlign = 'center';
-                        c.textBaseline = 'bottom';
-                        meta.data.forEach((bar, i) => {
-                            const ppgVal = finalPpgs[i];
-                            if (ppgVal == null) return;
-                            c.fillStyle = i === meta.data.length - 1 ? '#34d399' : '#94a3b8';
-                            c.fillText(`${ppgVal.toFixed(2)}`, bar.x, bar.y - 4);
-                        });
-                        c.restore();
-                    }
-                };
-
-                const maxBarPts = Math.max(8, ...ptsAtSameStage) + 4;
                 const mCtx = document.getElementById('modalHistChart').getContext('2d');
                 if (modalHistChart) modalHistChart.destroy();
                 modalHistChart = new Chart(mCtx, {
@@ -2878,14 +2858,12 @@
                             borderRadius: 6
                         }]
                     },
-                    plugins: [barPpgPlugin],
                     options: {
                         responsive: true,
                         maintainAspectRatio: false,
-                        layout: { padding: { top: 14 } },
                         plugins: {
                             legend: { display: false },
-                            title: { display: true, text: `Pts After ${team.p}G (Bar) · Final Season PPG (Above Bar)`, color: '#94a3b8', font: { size: 10, weight: 'bold' }, padding: { bottom: 12 } },
+                            title: { display: true, text: `Actual Points After ${team.p} Games (2026–27 vs Past Seasons)`, color: '#94a3b8', font: { size: 10, weight: 'bold' }, padding: { bottom: 8 } },
                             tooltip: {
                                 callbacks: {
                                     label: (ctx) => {
@@ -2907,7 +2885,7 @@
                             }
                         },
                         scales: {
-                            y: { beginAtZero: true, suggestedMax: maxBarPts, grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#64748b', font: { size: 10 } } },
+                            y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#64748b', font: { size: 10 } } },
                             x: { grid: { display: false }, ticks: { color: '#94a3b8', font: { size: 10 } } }
                         }
                     }
