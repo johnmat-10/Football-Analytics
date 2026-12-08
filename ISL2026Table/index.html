@@ -206,14 +206,12 @@
                         <span id="modalXptsMeta" class="font-mono-num text-[10px] text-slate-500"></span>
                     </div>
                     <div id="modalXptsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3"></div>
-                    <div id="modalPointsBridge" class="pt-3 border-t border-white/5">
-                        <div class="flex items-center justify-between mb-2">
-                            <span class="text-[9px] font-bold uppercase tracking-widest text-slate-500">Points Bridge Waterfall (xPts (xG) → Actual Pts)</span>
+                    <div id="modalPointsBridge" class="pt-4 border-t border-white/5">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-[9px] font-bold uppercase tracking-widest text-slate-400">Points Bridge (xPts (xG) → Actual Pts)</span>
                             <span class="font-mono-num text-[9px] text-slate-600">@totalf0otball</span>
                         </div>
-                        <div class="h-[175px] w-full relative">
-                            <canvas id="modalBridgeChart"></canvas>
-                        </div>
+                        <div id="modalBridgeVisual" class="space-y-2"></div>
                     </div>
                 </div>
 
@@ -233,11 +231,34 @@
                     </div>
                 </div>
 
-                <div>
-                    <h4 class="text-[10px] font-bold text-slate-400 uppercase tracking-[0.25em] mb-4 flex items-center gap-2">
-                        <i data-lucide="calendar-range" size="14"></i> 2026–27 Season Schedule
-                    </h4>
-                    <div id="modalFullSchedule" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                <div class="bg-white/[0.02] p-5 rounded-2xl border border-white/5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                        <h4 class="text-[10px] font-bold text-emerald-400 uppercase tracking-[0.25em] flex items-center gap-2">
+                            <i data-lucide="layers" size="14"></i> Match-by-Match Performance &amp; 4-Pillar Attribution
+                        </h4>
+                        <span class="font-mono-num text-[9px] text-slate-500">xPts (xG) + 4 Pillars = Actual Pts</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-[11px] text-left border-collapse">
+                            <thead class="text-slate-500 text-[9px] uppercase tracking-wider border-b border-white/10">
+                                <tr>
+                                    <th class="py-2 pr-2">Date</th>
+                                    <th class="py-2 px-2">Opponent</th>
+                                    <th class="py-2 px-2 text-center">Score</th>
+                                    <th class="py-2 px-2 text-center">xG</th>
+                                    <th class="py-2 px-2 text-center hidden sm:table-cell">xGOT</th>
+                                    <th class="py-2 px-2 text-right text-cyan-300">xPts</th>
+                                    <th class="py-2 px-2 text-right text-emerald-400">SQ For</th>
+                                    <th class="py-2 px-2 text-right text-cyan-400">SQ Agst</th>
+                                    <th class="py-2 px-2 text-right text-amber-400">GK For</th>
+                                    <th class="py-2 px-2 text-right text-violet-400">GK Agst</th>
+                                    <th class="py-2 pl-2 text-right text-white">Pts</th>
+                                </tr>
+                            </thead>
+                            <tbody id="modalMatchAttrBody" class="divide-y divide-white/[0.04] font-mono-num"></tbody>
+                            <tfoot id="modalMatchAttrFoot" class="border-t border-white/15 font-mono-num font-bold bg-white/[0.02]"></tfoot>
+                        </table>
+                    </div>
                 </div>
             </div>
             <div class="p-4 bg-black/40 border-t border-white/5 flex justify-end">
@@ -354,7 +375,6 @@
                     <span class="flex items-center gap-1.5"><span class="w-3 border-t-2 border-dashed border-violet-400 inline-block"></span> 6th Playoff Line</span>
                     <span class="flex items-center gap-1.5"><span class="w-3 border-t-2 border-dashed border-cyan-400 inline-block"></span> Hist. Title Floor (48 pts)</span>
                     <span class="flex items-center gap-1.5"><span class="w-3 border-t-2 border-dashed border-emerald-400 inline-block"></span> Hist. Top-6 Avg (35 pts)</span>
-                    <span class="font-mono-num text-[9px] text-slate-600">@totalf0otball</span>
                 </div>
             </div>
 
@@ -386,6 +406,9 @@
                     </div>
                     <div id="plotRows" class="space-y-3 relative z-10"></div>
                 </div>
+                <div class="mt-4 flex justify-end">
+                    <span class="font-mono-num text-[9px] text-slate-600">@totalf0otball</span>
+                </div>
             </div>
         </section>
 
@@ -410,12 +433,12 @@
 
         <!-- Two-Column Graphical Analytics: Attack vs Defense Quadrant + Season Momentum -->
         <section class="grid grid-cols-1 xl:grid-cols-12 gap-6">
-            <div class="xl:col-span-5 panel rounded-[28px] p-6 md:p-8 flex flex-col">
+            <div class="xl:col-span-6 panel rounded-[28px] p-6 md:p-8 flex flex-col">
                 <div class="flex items-start justify-between gap-2 mb-4">
                     <div>
                         <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-emerald-400 block mb-1">Tactical Efficiency</span>
                         <h2 id="quadrantTitle" class="font-display text-lg md:text-xl font-bold text-white">Attack vs Defense Quadrant</h2>
-                        <p id="quadrantSub" class="text-xs text-slate-400 mt-1">Goals Scored/Game vs Goals Conceded/Game (top-right = best)</p>
+                        <p id="quadrantSub" class="text-xs text-slate-400 mt-1">Hover a club to highlight its xG → Actual shift</p>
                     </div>
                     <div class="flex flex-col items-end gap-1.5 shrink-0">
                         <div class="inline-flex p-0.5 rounded-lg bg-white/[0.04] border border-white/5">
@@ -426,16 +449,17 @@
                         <span class="font-mono-num text-[9px] text-slate-600">@totalf0otball</span>
                     </div>
                 </div>
-                <div class="flex-1 min-h-[320px] relative">
+                <div class="flex-1 min-h-[360px] relative">
                     <canvas id="quadrantChart"></canvas>
                 </div>
             </div>
 
-            <div id="secMomentum" class="xl:col-span-7 panel rounded-[28px] p-6 md:p-8 flex flex-col">
+            <div id="secMomentum" class="xl:col-span-6 panel rounded-[28px] p-6 md:p-8 flex flex-col">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                     <div>
                         <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-amber-400 block mb-1">Season Progression</span>
                         <h2 id="momentumTitle" class="font-display text-lg md:text-xl font-bold text-white">2026–27 Season Momentum</h2>
+                        <p id="momentumFormBadge" class="text-[11px] text-slate-400 mt-0.5">Click any trajectory to spotlight a club</p>
                     </div>
                     <div class="flex items-center gap-3">
                         <div class="inline-flex p-1 rounded-xl bg-white/[0.04] border border-white/5">
@@ -445,7 +469,7 @@
                         <span class="font-mono-num text-[9px] text-slate-600 hidden sm:inline">@totalf0otball</span>
                     </div>
                 </div>
-                <div class="flex-1 min-h-[320px] relative">
+                <div class="flex-1 min-h-[360px] relative">
                     <canvas id="momentumChart"></canvas>
                 </div>
             </div>
@@ -566,21 +590,6 @@
             </div>
         </section>
 
-        <!-- Upcoming & Recent Fixtures -->
-        <section class="panel rounded-[28px] p-6 md:p-8">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-                <div>
-                    <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-violet-400 block mb-1">Auto-Synced Schedule</span>
-                    <h2 class="font-display text-xl font-bold text-white">Fixtures &amp; Results</h2>
-                </div>
-                <div class="inline-flex p-1 rounded-xl bg-white/[0.04] border border-white/5">
-                    <button onclick="setFixtureTab('upcoming')" id="tabUpcoming" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 transition">Upcoming</button>
-                    <button onclick="setFixtureTab('recent')" id="tabRecent" class="px-4 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">Recent FT</button>
-                </div>
-            </div>
-            <div id="fixturesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-        </section>
-
         <!-- Footer -->
         <footer class="panel rounded-[28px] px-6 py-6 md:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/10">
             <div class="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
@@ -643,8 +652,11 @@
         let quadrantChart = null;
         let historyTrendChart = null;
         let modalHistChart = null;
-        let modalBridgeChart = null;
+        let hoveredQuadIdx = null;
         let activeDatasetIndex = null;
+        let userPickedMomentum = false;
+        let hasAnimatedRankBump = false;
+        let bumpAnimFrame = null;
 
         const TEAM_META = {
             "Mohun Bagan SG": { code: "MBSG", color: "#be123c", logo: "https://a.espncdn.com/i/teamlogos/soccer/500/20774.png", histKey: "Mohun Bagan SG" },
@@ -1054,6 +1066,8 @@
                             away: normName(r.Away_Team || ''),
                             hg: parseInt(r.Home_Goals, 10),
                             ag: parseInt(r.Away_Goals, 10),
+                            hPts: parseInt(r.Home_Pts, 10),
+                            aPts: parseInt(r.Away_Pts, 10),
                             hXg: parseFloat(r.Home_xG),
                             aXg: parseFloat(r.Away_xG),
                             hXgot: parseFloat(r.Home_xGOT),
@@ -1061,7 +1075,15 @@
                             hXptsHyb: parseFloat(r.Home_xPts_Hyb65),
                             aXptsHyb: parseFloat(r.Away_xPts_Hyb65),
                             hXptsXg: parseFloat(r.Home_xPts_xG),
-                            aXptsXg: parseFloat(r.Away_xPts_xG)
+                            aXptsXg: parseFloat(r.Away_xPts_xG),
+                            hAtt: parseFloat(r.Home_Att_Exec_Delta),
+                            hDef: parseFloat(r.Home_Def_Exec_Delta),
+                            aAtt: parseFloat(r.Away_Att_Exec_Delta),
+                            aDef: parseFloat(r.Away_Def_Exec_Delta),
+                            hOurGk: parseFloat(r.Home_Our_GK_xPts),
+                            hOppGk: parseFloat(r.Home_Opp_GK_xPts),
+                            aOurGk: parseFloat(r.Away_Our_GK_xPts),
+                            aOppGk: parseFloat(r.Away_Opp_GK_xPts)
                         };
                     });
                 }
@@ -1328,7 +1350,7 @@
                 bA.className = mode === 'actual' ? 'px-3 py-1 rounded-lg text-[11px] font-bold bg-emerald-500 text-slate-950 transition' : 'px-3 py-1 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition';
                 bE.className = mode === 'expected' ? 'px-3 py-1 rounded-lg text-[11px] font-bold bg-amber-400 text-slate-950 transition' : 'px-3 py-1 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition';
             }
-            if (title) title.innerText = mode === 'actual' ? 'Live Standings & Form Matrix' : `Expected Points Table · xPts Hyb (${matchXptsList.length} Matches)`;
+            if (title) title.innerText = mode === 'actual' ? 'Live Standings & Form Matrix' : 'Expected Points Table · xPts Hyb';
             if (sub) sub.innerText = mode === 'actual'
                 ? 'Click any club row for schedule, title math, and 7-year historical comparison'
                 : 'Sorted by Hybrid xPts · Updated at end of each matchweek';
@@ -1651,10 +1673,10 @@
                 ? 'Attack vs Defense (xG → Actual)'
                 : (mode === 'actual' ? 'Attack vs Defense Quadrant' : 'Expected Attack vs Defense (xG)');
             if (sub) sub.innerText = mode === 'vector'
-                ? 'Ring = Expected (xG/G, xGA/G) → Logo = Actual (GF/G, GA/G) · Green arrow = Overperforming · Red = Underperforming'
+                ? 'Hover a club to spotlight its shift · Green arrow = Overperforming · Red = Underperforming'
                 : (mode === 'actual'
                     ? 'Goals Scored/Game vs Goals Conceded/Game (top-right = best)'
-                    : `xG/Game vs xGA/Game through ${matchXptsList.length} matches (top-right = best)`);
+                    : 'xG/Game vs xGA/Game (top-right = best)');
             renderQuadrantChart();
         }
 
@@ -1704,26 +1726,28 @@
                     c.beginPath(); c.moveTo(ca.left, yAvg); c.lineTo(ca.right, yAvg); c.stroke();
                     c.setLineDash([]);
 
-                    // Corner Quadrant Labels (Y is inverted: top = low GA = good defense, right = high GF = good attack)
-                    c.font = '700 8.5px "JetBrains Mono", monospace';
+                    // Subtle corner quadrant labels
+                    c.font = '700 8px "JetBrains Mono", monospace';
                     c.textBaseline = 'top';
                     c.textAlign = 'left';
-                    c.fillStyle = 'rgba(34, 211, 238, 0.55)';
-                    c.fillText('POOR ATTACK · GOOD DEFENSE', ca.left + 8, ca.top + 6);
+                    c.fillStyle = 'rgba(34, 211, 238, 0.42)';
+                    c.fillText('POOR ATT · GOOD DEF', ca.left + 8, ca.top + 6);
                     c.textAlign = 'right';
-                    c.fillStyle = 'rgba(16, 185, 129, 0.70)';
-                    c.fillText('GOOD ATTACK · GOOD DEFENSE', ca.right - 8, ca.top + 6);
+                    c.fillStyle = 'rgba(16, 185, 129, 0.55)';
+                    c.fillText('GOOD ATT · GOOD DEF', ca.right - 8, ca.top + 6);
 
                     c.textBaseline = 'bottom';
                     c.textAlign = 'left';
-                    c.fillStyle = 'rgba(244, 63, 94, 0.65)';
-                    c.fillText('POOR ATTACK · POOR DEFENSE', ca.left + 8, ca.bottom - 6);
+                    c.fillStyle = 'rgba(244, 63, 94, 0.48)';
+                    c.fillText('POOR ATT · POOR DEF', ca.left + 8, ca.bottom - 6);
                     c.textAlign = 'right';
-                    c.fillStyle = 'rgba(245, 158, 11, 0.65)';
-                    c.fillText('GOOD ATTACK · POOR DEFENSE', ca.right - 8, ca.bottom - 6);
+                    c.fillStyle = 'rgba(245, 158, 11, 0.48)';
+                    c.fillText('GOOD ATT · POOR DEF', ca.right - 8, ca.bottom - 6);
 
                     if (isVector) {
-                        chart.data.datasets.forEach((ds) => {
+                        chart.data.datasets.forEach((ds, i) => {
+                            const isFocus = hoveredQuadIdx === null || hoveredQuadIdx === i;
+                            const alpha = hoveredQuadIdx === null ? 0.52 : (isFocus ? 0.95 : 0.10);
                             const x1 = x.getPixelForValue(ds.xGf);
                             const y1 = y.getPixelForValue(ds.xGa);
                             const x2 = x.getPixelForValue(ds.actGf);
@@ -1731,33 +1755,30 @@
                             const netOver = ((ds.actGf - ds.xGf) - (ds.actGa - ds.xGa)) >= 0;
                             const arrowCol = netOver ? '#10b981' : '#f43f5e';
 
-                            // Hollow ring at Expected (xG, xGA)
+                            c.globalAlpha = alpha;
                             c.beginPath();
-                            c.arc(x1, y1, 4.5, 0, Math.PI * 2);
+                            c.arc(x1, y1, isFocus && hoveredQuadIdx !== null ? 4 : 3, 0, Math.PI * 2);
                             c.strokeStyle = arrowCol;
-                            c.lineWidth = 1.8;
-                            c.fillStyle = 'rgba(7,11,18,0.92)';
+                            c.lineWidth = 1.4;
+                            c.fillStyle = '#070b12';
                             c.fill();
                             c.stroke();
 
-                            // Vector shaft + arrowhead stopping just before the 22px logo
                             const dx = x2 - x1, dy = y2 - y1;
                             const dist = Math.hypot(dx, dy);
-                            if (dist > 14) {
+                            if (dist > 13) {
                                 const angle = Math.atan2(dy, dx);
-                                const tipX = x2 - Math.cos(angle) * 13;
-                                const tipY = y2 - Math.sin(angle) * 13;
+                                const tipX = x2 - Math.cos(angle) * 11;
+                                const tipY = y2 - Math.sin(angle) * 11;
 
                                 c.beginPath();
                                 c.moveTo(x1, y1);
                                 c.lineTo(tipX, tipY);
                                 c.strokeStyle = arrowCol;
-                                c.globalAlpha = 0.85;
-                                c.lineWidth = 1.8;
+                                c.lineWidth = isFocus && hoveredQuadIdx !== null ? 2.2 : 1.25;
                                 c.stroke();
 
-                                // Arrowhead
-                                const headLen = 7;
+                                const headLen = isFocus && hoveredQuadIdx !== null ? 7 : 5.5;
                                 c.beginPath();
                                 c.moveTo(tipX, tipY);
                                 c.lineTo(tipX - headLen * Math.cos(angle - Math.PI / 6), tipY - headLen * Math.sin(angle - Math.PI / 6));
@@ -1765,15 +1786,17 @@
                                 c.closePath();
                                 c.fillStyle = arrowCol;
                                 c.fill();
-                                c.globalAlpha = 1;
                             }
+                            c.globalAlpha = 1;
                         });
                     }
                     c.restore();
 
                     chart.data.datasets.forEach((ds, i) => {
                         const pt = chart.getDatasetMeta(i).data[0];
-                        if (pt) drawChartLogo(c, ds.label, pt.x, pt.y, 22, 1);
+                        const isFocus = hoveredQuadIdx === null || hoveredQuadIdx === i;
+                        const sz = hoveredQuadIdx === i ? 24 : 18;
+                        if (pt) drawChartLogo(c, ds.label, pt.x, pt.y, sz, isFocus ? 1 : 0.25);
                     });
                 }
             };
@@ -1786,7 +1809,14 @@
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    layout: { padding: { right: 32, top: 14, bottom: 8, left: 8 } },
+                    layout: { padding: { right: 24, top: 14, bottom: 8, left: 8 } },
+                    onHover: (_, els) => {
+                        const nextIdx = els.length ? els[0].datasetIndex : null;
+                        if (nextIdx !== hoveredQuadIdx) {
+                            hoveredQuadIdx = nextIdx;
+                            quadrantChart.draw();
+                        }
+                    },
                     plugins: {
                         legend: { display: false },
                         tooltip: {
@@ -1874,7 +1904,7 @@
             }
 
             const lensLabel = xptsLens === 'hyb65' ? 'Hybrid xPts' : (xptsLens === 'xg' ? 'Pre-Shot xG' : 'Post-Shot xGOT');
-            if (subEl) subEl.innerText = `${lensLabel} · Comparing actual points vs expected points across ${matchXptsList.length} enriched matches`;
+            if (subEl) subEl.innerText = `${lensLabel} · Comparing actual points vs expected points`;
 
             const items = Object.values(xptsByClub).map(x => {
                 const exp = xptsLens === 'hyb65' ? x.xPts_Hyb65 : (xptsLens === 'xg' ? x.xPts_xG : x.xPts_xGOT);
@@ -1913,6 +1943,7 @@
 
         function setMomentumMode(mode) {
             momentumMode = mode;
+            if (bumpAnimFrame) { cancelAnimationFrame(bumpAnimFrame); bumpAnimFrame = null; }
             const bPts = document.getElementById('btnMomPoints');
             const bRnk = document.getElementById('btnMomRank');
             const title = document.getElementById('momentumTitle');
@@ -1921,29 +1952,199 @@
                 bRnk.className = mode === 'rank' ? 'px-3 py-1 rounded-lg text-[11px] font-bold bg-amber-400 text-slate-950 transition' : 'px-3 py-1 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition';
             }
             if (title) title.innerText = mode === 'points' ? '2026–27 Season Momentum' : '2026–27 Rank Bump Chart';
-            renderMomentumChart();
+            if (mode === 'rank' && !hasAnimatedRankBump) {
+                hasAnimatedRankBump = true;
+                animateRankBump();
+            } else {
+                renderMomentumChart();
+            }
         }
 
-        function renderMomentumChart() {
+        function buildRankPoints(hist, progress) {
+            if (!hist || !hist.length) return [];
+            const lastIdx = hist.length - 1;
+            if (progress === null || progress >= lastIdx) {
+                return hist.map((y, x) => ({ x, y }));
+            }
+            const whole = Math.floor(progress);
+            const frac = progress - whole;
+            const pts = [];
+            for (let i = 0; i <= Math.min(whole, lastIdx); i++) {
+                pts.push({ x: i, y: hist[i] });
+            }
+            if (frac > 0.001 && whole < lastIdx) {
+                const s = frac * frac * (3 - 2 * frac); // smoothstep glide between weeks
+                const yInterp = hist[whole] + (hist[whole + 1] - hist[whole]) * s;
+                pts.push({ x: progress, y: yInterp });
+            }
+            return pts;
+        }
+
+        function animateRankBump() {
+            const maxLen = Math.max(2, ...standingsData.map(t => (t.rankHistory || []).length));
+            const maxStep = maxLen - 1;
+            const durationMs = Math.min(8200, Math.max(3800, maxStep * 780));
+            renderMomentumChart(0, true);
+            if (bumpAnimFrame) cancelAnimationFrame(bumpAnimFrame);
+            const startTime = performance.now();
+            const tick = (now) => {
+                if (!momentumChart || momentumMode !== 'rank') {
+                    bumpAnimFrame = null;
+                    return;
+                }
+                const elapsed = now - startTime;
+                const t = Math.min(1, elapsed / durationMs);
+                // Subtle ease-in/out on overall pacing so start and finish feel natural
+                const eased = t < 0.08
+                    ? (t / 0.08) * (t / 0.08) * 0.08
+                    : (t > 0.92 ? 1 - Math.pow((1 - t) / 0.08, 2) * 0.08 : t);
+                const progress = eased * maxStep;
+                momentumChart.data.datasets.forEach((ds, idx) => {
+                    ds.data = buildRankPoints(standingsData[idx].rankHistory || [], t >= 1 ? null : progress);
+                });
+                momentumChart.update('none');
+                if (t < 1) {
+                    bumpAnimFrame = requestAnimationFrame(tick);
+                } else {
+                    bumpAnimFrame = null;
+                    // After playback finishes, spotlight the biggest rank gainer over the last 3G
+                    if (!userPickedMomentum && momentumMode === 'rank') {
+                        renderMomentumChart(null, false);
+                    }
+                }
+            };
+            bumpAnimFrame = requestAnimationFrame(tick);
+        }
+
+        function findBiggestRankGainerIndex() {
+            if (!standingsData.length) return { idx: 0, gain: 0, span: 0 };
+            let bestIdx = 0;
+            let bestScore = -1e9;
+            let bestGain = 0;
+            let bestSpan = 0;
+            standingsData.forEach((t, idx) => {
+                const rh = t.rankHistory || [];
+                const played = Math.min(rh.length - 1, Math.max(0, (t.history ? t.history.length - 1 : t.p)));
+                if (played < 1) return;
+                const fromIdx = played >= 2 ? Math.max(1, played - 3) : 0;
+                const span = played - fromIdx;
+                const gain = rh[fromIdx] - rh[played]; // positive = climbed up the table
+                const score = gain * 1000 - rh[played] * 10 + (t.pts || 0) * 0.1 + (t.gd || 0) * 0.001;
+                if (score > bestScore) {
+                    bestScore = score;
+                    bestIdx = idx;
+                    bestGain = gain;
+                    bestSpan = span;
+                }
+            });
+            return { idx: bestIdx, gain: bestGain, span: bestSpan };
+        }
+
+        function findMostInFormIndex() {
+            if (!standingsData.length) return 0;
+            let bestIdx = 0;
+            let bestScore = -1;
+            standingsData.forEach((t, idx) => {
+                const h = t.history || [0];
+                const n = h.length - 1;
+                const w3 = Math.min(3, n);
+                const w5 = Math.min(5, n);
+                const pts3 = w3 > 0 ? (h[n] - h[n - w3]) : 0;
+                const pts5 = w5 > 0 ? (h[n] - h[n - w5]) : 0;
+                const slope3 = w3 > 0 ? pts3 / w3 : 0;
+                const slope5 = w5 > 0 ? pts5 / w5 : 0;
+                const score = slope3 * 100 + slope5 * 10 + t.ppg + (t.gd * 0.001);
+                if (score > bestScore) { bestScore = score; bestIdx = idx; }
+            });
+            return bestIdx;
+        }
+
+        function renderMomentumChart(rankProgress = null, isAnimatingRank = false) {
             const ctx = document.getElementById('momentumChart').getContext('2d');
             const isRank = momentumMode === 'rank';
             const maxLen = isRank
-                ? Math.max(1, ...standingsData.map(t => (t.rankHistory || []).length))
+                ? Math.max(2, ...standingsData.map(t => (t.rankHistory || []).length))
                 : Math.max(2, ...standingsData.map(t => (t.history || [0]).length));
             const labels = Array.from({ length: maxLen }, (_, i) => `G${i}`);
 
+            const inFormIdx = findMostInFormIndex();
+            const gainerInfo = findBiggestRankGainerIndex();
+            if (!userPickedMomentum) {
+                if (isRank) {
+                    activeDatasetIndex = isAnimatingRank ? null : gainerInfo.idx;
+                } else {
+                    activeDatasetIndex = inFormIdx;
+                }
+            }
+
+            const badgeEl = document.getElementById('momentumFormBadge');
+            if (badgeEl && standingsData.length) {
+                const cur = activeDatasetIndex !== null ? standingsData[activeDatasetIndex] : null;
+                if (isRank) {
+                    const gt = standingsData[gainerInfo.idx];
+                    const sign = gainerInfo.gain > 0 ? `+${gainerInfo.gain}` : `${gainerInfo.gain}`;
+                    const lead = isAnimatingRank
+                        ? `<span class="text-amber-400 font-semibold">Replaying season rank progression…</span>`
+                        : `<span class="text-emerald-400 font-semibold">Biggest Climber: ${gt.name} (${sign} pos last ${gainerInfo.span}G)</span>`;
+                    badgeEl.innerHTML = cur
+                        ? `${lead} · <span class="text-slate-500">Spotlight: ${cur.name} · Dotted = game in hand</span>`
+                        : `${lead} · <span class="text-slate-500">Click any line to spotlight · Dotted = game in hand</span>`;
+                } else if (standingsData[inFormIdx]) {
+                    const ft = standingsData[inFormIdx];
+                    const fh = ft.history || [0];
+                    const fn = fh.length - 1;
+                    const fw = Math.min(3, fn);
+                    const fPts3 = fw > 0 ? (fh[fn] - fh[fn - fw]) : 0;
+                    badgeEl.innerHTML = cur
+                        ? `<span class="text-emerald-400 font-semibold">Peak Momentum: ${ft.name} (${fPts3}/${fw * 3} last ${fw}G)</span> · <span class="text-slate-500">Spotlight: ${cur.name} (click again to show all)</span>`
+                        : `<span class="text-emerald-400 font-semibold">Peak Momentum: ${ft.name} (${fPts3}/${fw * 3} last ${fw}G)</span> · <span class="text-slate-500">Click any line to spotlight</span>`;
+                }
+            }
+
             const datasets = standingsData.map((t, idx) => {
                 const col = TEAM_META[t.name]?.color || '#38bdf8';
-                const isDim = activeDatasetIndex !== null && activeDatasetIndex !== idx;
+                const isSelected = activeDatasetIndex === idx;
+                const isDim = activeDatasetIndex !== null && !isSelected;
+                const showFill = !isRank && isSelected;
+                const played = Math.max(0, (t.history ? t.history.length - 1 : t.p));
+                let bg = 'transparent';
+                if (showFill) {
+                    const grad = ctx.createLinearGradient(0, 0, 0, 340);
+                    grad.addColorStop(0, `${col}38`);
+                    grad.addColorStop(1, `${col}00`);
+                    bg = grad;
+                }
+                let ptsData = t.history || [0];
+                if (!isRank && ptsData.length < maxLen) {
+                    const lastVal = ptsData[ptsData.length - 1];
+                    ptsData = [...ptsData, ...Array(maxLen - ptsData.length).fill(lastVal)];
+                }
                 return {
                     label: t.name,
-                    data: isRank ? (t.rankHistory || []) : (t.history || [0]),
+                    playedCount: played,
+                    data: isRank
+                        ? buildRankPoints(t.rankHistory || [], rankProgress)
+                        : ptsData,
                     borderColor: isDim ? `${col}22` : col,
-                    borderWidth: activeDatasetIndex === idx ? 3.5 : 2,
-                    tension: isRank ? 0.25 : 0.35,
+                    backgroundColor: bg,
+                    fill: showFill,
+                    borderWidth: isSelected ? 3.5 : (activeDatasetIndex === null && idx < 3 ? 2.4 : 1.6),
+                    cubicInterpolationMode: 'monotone',
+                    tension: isRank ? 0.28 : 0.36,
                     pointRadius: 0,
                     pointHoverRadius: 5,
-                    pointHitRadius: 12
+                    pointHitRadius: 12,
+                    segment: {
+                        borderDash: (sCtx) => {
+                            const xVal = isRank ? sCtx.p1.parsed.x : sCtx.p1DataIndex;
+                            return xVal > played ? [4, 4] : undefined;
+                        },
+                        borderColor: (sCtx) => {
+                            if (isDim) return `${col}22`;
+                            const xVal = isRank ? sCtx.p1.parsed.x : sCtx.p1DataIndex;
+                            return xVal > played ? `${col}88` : col;
+                        }
+                    }
                 };
             });
 
@@ -1957,7 +2158,7 @@
                         const lastPt = meta.data[meta.data.length - 1];
                         const isDim = activeDatasetIndex !== null && activeDatasetIndex !== idx;
                         const size = activeDatasetIndex === idx ? 24 : 18;
-                        if (lastPt) drawChartLogo(c, ds.label, lastPt.x, lastPt.y, size, isDim ? 0.2 : 1);
+                        if (lastPt) drawChartLogo(c, ds.label, lastPt.x, lastPt.y, size, isDim ? 0.18 : 1);
                     });
                 }
             };
@@ -1965,25 +2166,56 @@
             if (momentumChart) momentumChart.destroy();
             momentumChart = new Chart(ctx, {
                 type: 'line',
-                data: { labels, datasets },
+                data: isRank ? { datasets } : { labels, datasets },
                 plugins: [endpointLogoPlugin],
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    layout: { padding: { right: 18, top: 12 } },
+                    animation: rankProgress !== null ? false : { duration: 450, easing: 'easeOutQuart' },
+                    layout: { padding: { right: 20, top: 14, bottom: 4 } },
                     onClick: (_, els) => {
                         if (els.length > 0) {
+                            if (bumpAnimFrame) { cancelAnimationFrame(bumpAnimFrame); bumpAnimFrame = null; }
                             const idx = els[0].datasetIndex;
+                            userPickedMomentum = true;
                             activeDatasetIndex = activeDatasetIndex === idx ? null : idx;
                             renderMomentumChart();
                         }
                     },
-                    plugins: { legend: { display: false }, tooltip: { mode: 'index', intersect: false } },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            mode: 'nearest',
+                            intersect: true,
+                            backgroundColor: 'rgba(7, 11, 18, 0.94)',
+                            borderColor: 'rgba(255,255,255,0.12)',
+                            borderWidth: 1,
+                            titleFont: { family: 'JetBrains Mono', size: 11 },
+                            bodyFont: { family: 'Inter', size: 11 },
+                            padding: 9,
+                            callbacks: {
+                                title: (items) => {
+                                    if (!items.length) return '';
+                                    return isRank ? `G${Math.round(items[0].parsed.x)}` : items[0].label;
+                                },
+                                label: (c) => {
+                                    const played = c.dataset.playedCount ?? 99;
+                                    const xVal = isRank ? Math.round(c.parsed.x) : c.dataIndex;
+                                    const suffix = xVal > played ? ' (game in hand)' : '';
+                                    return isRank
+                                        ? `${c.dataset.label}: #${Math.round(c.parsed.y)}${suffix}`
+                                        : `${c.dataset.label}: ${c.parsed.y} pts${suffix}`;
+                                }
+                            }
+                        }
+                    },
                     scales: {
                         y: isRank
-                            ? { reverse: true, min: 1, max: standingsData.length, grid: { color: 'rgba(255,255,255,0.03)' }, ticks: { stepSize: 1, color: '#64748b', font: { size: 10 }, callback: v => `#${v}` } }
-                            : { min: 0, grid: { color: 'rgba(255,255,255,0.03)' }, ticks: { color: '#64748b', font: { size: 10 } } },
-                        x: { grid: { display: false }, ticks: { color: '#64748b', font: { size: 10 } } }
+                            ? { reverse: true, min: 1, max: standingsData.length, grid: { color: 'rgba(255,255,255,0.035)' }, border: { display: false }, ticks: { stepSize: 1, color: '#64748b', font: { family: 'JetBrains Mono', size: 10 }, callback: v => `#${v}` } }
+                            : { min: 0, grid: { color: 'rgba(255,255,255,0.035)' }, border: { display: false }, ticks: { color: '#64748b', font: { family: 'JetBrains Mono', size: 10 } } },
+                        x: isRank
+                            ? { type: 'linear', min: 0, max: Math.max(1, maxLen - 1), grid: { display: false }, border: { display: false }, ticks: { stepSize: 1, color: '#64748b', font: { family: 'JetBrains Mono', size: 10 }, callback: v => Number.isInteger(v) ? `G${v}` : '' } }
+                            : { grid: { display: false }, border: { display: false }, ticks: { color: '#64748b', font: { family: 'JetBrains Mono', size: 10 } } }
                     }
                 }
             });
@@ -2217,9 +2449,34 @@
                 const p6 = seasons.map(s => historicalBySeason[s].find(r => r.pos === 6)?.ppg || null);
 
                 const labels = [...seasons, '2026-27*'];
+                const histChamps = p1.filter(v => v !== null);
+                const winnerAvg = histChamps.length ? Number((histChamps.reduce((a, b) => a + b, 0) / histChamps.length).toFixed(2)) : 2.16;
                 p1.push(Number(standingsData[0].ppg.toFixed(2)));
                 p4.push(Number((standingsData[3]?.ppg || 0).toFixed(2)));
                 p6.push(Number((standingsData[5]?.ppg || 0).toFixed(2)));
+
+                const winnerAvgPlugin = {
+                    id: 'winnerAvgLine',
+                    afterDatasetsDraw(chart) {
+                        const { ctx: c, chartArea: ca, scales: { y } } = chart;
+                        const yPx = y.getPixelForValue(winnerAvg);
+                        if (yPx < ca.top || yPx > ca.bottom) return;
+                        c.save();
+                        c.strokeStyle = 'rgba(245, 158, 11, 0.42)';
+                        c.lineWidth = 1.25;
+                        c.setLineDash([4, 4]);
+                        c.beginPath();
+                        c.moveTo(ca.left, yPx);
+                        c.lineTo(ca.right, yPx);
+                        c.stroke();
+                        c.setLineDash([]);
+                        c.font = '700 9px "JetBrains Mono", monospace';
+                        c.fillStyle = 'rgba(251, 191, 36, 0.72)';
+                        c.textAlign = 'right';
+                        c.fillText(`7-Yr Winner Avg: ${winnerAvg.toFixed(2)} PPG`, ca.right - 4, yPx - 5);
+                        c.restore();
+                    }
+                };
 
                 const ctx = document.getElementById('historyTrendChart').getContext('2d');
                 if (historyTrendChart) historyTrendChart.destroy();
@@ -2233,6 +2490,7 @@
                             { label: '6th (Playoffs)', data: p6, borderColor: '#8b5cf6', borderWidth: 2, borderDash: [5, 4], tension: 0.3, pointRadius: 3 }
                         ]
                     },
+                    plugins: [winnerAvgPlugin],
                     options: {
                         responsive: true,
                         maintainAspectRatio: false,
@@ -2266,45 +2524,6 @@
             }).join('');
         }
 
-        function setFixtureTab(tab) {
-            fixtureTab = tab;
-            document.getElementById('tabUpcoming').className = tab === 'upcoming' ? 'px-4 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 transition' : 'px-4 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
-            document.getElementById('tabRecent').className = tab === 'recent' ? 'px-4 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 transition' : 'px-4 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
-            renderFixturesGrid();
-        }
-
-        function renderFixturesGrid() {
-            const parsed = Array.from(allEventsMap.values()).map(parseMatch).filter(Boolean);
-            const list = fixtureTab === 'upcoming'
-                ? parsed.filter(m => m.state === 'pre').sort((a, b) => a.dateObj - b.dateObj).slice(0, 12)
-                : parsed.filter(m => m.state === 'post').sort((a, b) => b.dateObj - a.dateObj).slice(0, 12);
-
-            const grid = document.getElementById('fixturesGrid');
-            if (list.length === 0) {
-                grid.innerHTML = `<div class="col-span-full text-center text-xs text-slate-500 py-8">No fixtures available in current feed window.</div>`;
-                return;
-            }
-            grid.innerHTML = list.map(m => `<div class="rounded-2xl p-4 bg-white/[0.03] border border-white/5 hover:border-white/15 transition">
-                <div class="flex items-center justify-between text-[10px] font-mono-num text-slate-500 mb-3">
-                    <span>${m.dateObj.toLocaleDateString([], { month: 'short', day: 'numeric' })} · ${m.dateObj.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
-                    <span class="truncate max-w-[130px]">${m.venue}</span>
-                </div>
-                <div class="flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-2 min-w-0 flex-1">
-                        ${getTeamLogo(m.home, "w-6 h-6")}
-                        <span class="text-xs font-bold text-white truncate">${TEAM_META[m.home]?.code || m.home}</span>
-                    </div>
-                    <span class="font-mono-num text-xs font-bold px-2.5 py-1 rounded-lg bg-black/40 text-white">
-                        ${m.hScore !== null ? `${m.hScore} - ${m.aScore}` : 'VS'}
-                    </span>
-                    <div class="flex items-center justify-end gap-2 min-w-0 flex-1">
-                        <span class="text-xs font-bold text-white truncate">${TEAM_META[m.away]?.code || m.away}</span>
-                        ${getTeamLogo(m.away, "w-6 h-6")}
-                    </div>
-                </div>
-            </div>`).join('');
-        }
-
         function openDeepDive(name) {
             const team = standingsData.find(t => t.name === name);
             if (!team) return;
@@ -2330,7 +2549,7 @@
             const xp = xptsByClub[name];
             if (xp && xpSection) {
                 xpSection.classList.remove('hidden');
-                document.getElementById('modalXptsMeta').innerText = `Through ${xp.mp} Enriched Matches · xRank #${xp.rankHyb65}`;
+                document.getElementById('modalXptsMeta').innerText = `xRank #${xp.rankHyb65}`;
                 const dCol = Math.abs(xp.ptsVsHyb65) <= 0.5 ? 'text-amber-300' : (xp.ptsVsHyb65 > 0 ? 'text-emerald-400' : 'text-rose-400');
                 const attCol = xp.attExec >= 0 ? 'text-emerald-400' : 'text-rose-400';
                 const gkCol = xp.gkPrevented >= 0 ? 'text-emerald-400' : 'text-rose-400';
@@ -2355,84 +2574,45 @@
                         <span class="font-mono-num text-sm font-bold text-white">${xp.xGOT.toFixed(1)} <span class="${attCol}">(${xp.attExec >= 0 ? '+' : ''}${xp.attExec.toFixed(1)})</span></span>
                         <span class="font-mono-num text-[10px] ${gkCol} block">GK: ${xp.gkPrevented >= 0 ? '+' : ''}${xp.gkPrevented.toFixed(2)}</span>
                     </div>`;
-                const bCanvas = document.getElementById('modalBridgeChart');
-                if (bCanvas) {
+
+                const bridgeWrap = document.getElementById('modalBridgeVisual');
+                if (bridgeWrap) {
                     let cur = xp.xPts_xG;
-                    const s1 = [0, Number(cur.toFixed(2))];
-                    const step = (delta) => {
+                    const steps = [
+                        { label: 'Base xPts (xG)', start: 0, end: cur, val: cur, isTotal: true, barCls: 'from-cyan-500 to-cyan-300', txtCls: 'text-cyan-300' }
+                    ];
+                    const addPillar = (label, delta) => {
                         const prev = cur;
                         cur += delta;
-                        return [Number(Math.min(prev, cur).toFixed(2)), Number(Math.max(prev, cur).toFixed(2))];
+                        steps.push({
+                            label,
+                            start: Math.min(prev, cur),
+                            end: Math.max(prev, cur),
+                            val: delta,
+                            isTotal: false,
+                            barCls: delta >= 0 ? 'from-emerald-500 to-emerald-300' : 'from-rose-600 to-rose-400',
+                            txtCls: Math.abs(delta) <= 0.15 ? 'text-amber-300' : (delta >= 0 ? 'text-emerald-400' : 'text-rose-400')
+                        });
                     };
-                    const s2 = step(xp.attExec);
-                    const s3 = step(xp.defExec);
-                    const s4 = step(xp.ourGk);
-                    const s5 = step(xp.oppGk);
-                    const s6 = [0, xp.pts];
-                    const deltas = [xp.xPts_xG, xp.attExec, xp.defExec, xp.ourGk, xp.oppGk, xp.pts];
-                    const colors = [
-                        '#22d3ee',
-                        xp.attExec >= 0 ? '#10b981' : '#f43f5e',
-                        xp.defExec >= 0 ? '#10b981' : '#f43f5e',
-                        xp.ourGk >= 0 ? '#10b981' : '#f43f5e',
-                        xp.oppGk >= 0 ? '#10b981' : '#f43f5e',
-                        '#f59e0b'
-                    ];
-                    const wfLabelsPlugin = {
-                        id: 'wfLabels',
-                        afterDatasetsDraw(chart) {
-                            const { ctx: c } = chart;
-                            const meta = chart.getDatasetMeta(0);
-                            c.save();
-                            c.font = '700 10px "JetBrains Mono", monospace';
-                            c.textAlign = 'center';
-                            meta.data.forEach((bar, i) => {
-                                const v = deltas[i];
-                                const txt = (i === 0 || i === 5) ? v.toFixed(1) : `${v >= 0 ? '+' : ''}${v.toFixed(2)}`;
-                                c.fillStyle = (i === 0) ? '#67e8f9' : (i === 5 ? '#fcd34d' : (v >= 0 ? '#6ee7b7' : '#fda4af'));
-                                c.fillText(txt, bar.x, Math.min(bar.y, bar.base) - 5);
-                            });
-                            c.restore();
-                        }
-                    };
-                    if (modalBridgeChart) modalBridgeChart.destroy();
-                    modalBridgeChart = new Chart(bCanvas.getContext('2d'), {
-                        type: 'bar',
-                        data: {
-                            labels: ['xPts (xG)', 'Shooting For', 'Shooting Agst', 'GK For', 'GK Agst', 'Actual'],
-                            datasets: [{
-                                data: [s1, s2, s3, s4, s5, s6],
-                                backgroundColor: colors,
-                                borderRadius: 6,
-                                borderSkipped: false
-                            }]
-                        },
-                        plugins: [wfLabelsPlugin],
-                        options: {
-                            responsive: true,
-                            maintainAspectRatio: false,
-                            layout: { padding: { top: 18 } },
-                            plugins: {
-                                legend: { display: false },
-                                tooltip: {
-                                    callbacks: {
-                                        title: (items) => {
-                                            const full = ['Base xPts (xG)', '1. Shooting Quality For', '2. Shooting Quality Against', '3. Goalkeeping For', '4. Goalkeeping Against', 'Actual Points'];
-                                            return full[items[0]?.dataIndex] || '';
-                                        },
-                                        label: (ctx) => {
-                                            const v = deltas[ctx.dataIndex];
-                                            return (ctx.dataIndex === 0 || ctx.dataIndex === 5) ? `${v.toFixed(2)} pts` : `${v >= 0 ? '+' : ''}${v.toFixed(2)} pts`;
-                                        }
-                                    }
-                                }
-                            },
-                            scales: {
-                                y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#64748b', font: { size: 10 } } },
-                                x: { grid: { display: false }, ticks: { color: '#cbd5e1', font: { size: 10 } } }
-                            }
-                        }
-                    });
+                    addPillar('1. Shooting Quality For', xp.attExec);
+                    addPillar('2. Shooting Quality Against', xp.defExec);
+                    addPillar('3. Goalkeeping For', xp.ourGk);
+                    addPillar('4. Goalkeeping Against', xp.oppGk);
+                    steps.push({ label: 'Actual Table Points', start: 0, end: xp.pts, val: xp.pts, isTotal: true, barCls: 'from-amber-500 to-amber-300', txtCls: 'text-amber-300' });
+
+                    const maxScale = Math.max(20, ...steps.map(s => s.end)) * 1.06;
+                    bridgeWrap.innerHTML = steps.map(s => {
+                        const leftP = Math.max(0, (s.start / maxScale) * 100);
+                        const widthP = Math.max(1.2, ((s.end - s.start) / maxScale) * 100);
+                        const valStr = s.isTotal ? s.val.toFixed(s.label.includes('Actual') ? 0 : 2) : `${s.val >= 0 ? '+' : ''}${s.val.toFixed(2)}`;
+                        return `<div class="flex items-center gap-3 ${s.isTotal ? 'py-1' : 'py-0.5'}">
+                            <span class="w-40 sm:w-44 text-[10px] ${s.isTotal ? 'font-bold text-white' : 'text-slate-400'} truncate shrink-0">${s.label}</span>
+                            <div class="flex-1 h-3.5 rounded-full bg-white/[0.03] relative overflow-hidden">
+                                <div class="absolute top-0.5 bottom-0.5 rounded-full bg-gradient-to-r ${s.barCls} shadow-sm" style="left:${leftP}%; width:${widthP}%"></div>
+                            </div>
+                            <span class="w-14 text-right font-mono-num text-[11px] font-bold ${s.txtCls} shrink-0">${valStr}</span>
+                        </div>`;
+                    }).join('');
                 }
             } else if (xpSection) {
                 xpSection.classList.add('hidden');
@@ -2524,37 +2704,57 @@
                 histSection.classList.add('hidden');
             }
 
-            const teamMatches = Array.from(allEventsMap.values()).map(parseMatch).filter(m => m && (m.home === name || m.away === name)).sort((a, b) => a.dateObj - b.dateObj);
-            document.getElementById('modalFullSchedule').innerHTML = teamMatches.length > 0 ? teamMatches.map(m => {
-                const isH = m.home === name;
-                const opp = isH ? m.away : m.home;
-                const myS = isH ? m.hScore : m.aScore;
-                const oppS = isH ? m.aScore : m.hScore;
-                let badge = `<span class="text-[9px] font-mono-num text-cyan-400">${m.dateObj.toLocaleDateString([], { month: 'short', day: 'numeric' })}</span>`;
-                if (m.state === 'post') {
-                    const r = myS > oppS ? 'W' : (myS < oppS ? 'L' : 'D');
-                    const bc = r === 'W' ? 'bg-emerald-500 text-slate-950' : (r === 'L' ? 'bg-rose-500 text-white' : 'bg-slate-600 text-white');
-                    badge = `<span class="w-5 h-5 rounded flex items-center justify-center font-mono-num text-[10px] font-bold ${bc}">${r}</span>`;
+            const attrBody = document.getElementById('modalMatchAttrBody');
+            const attrFoot = document.getElementById('modalMatchAttrFoot');
+            if (attrBody && attrFoot) {
+                const clubMx = matchXptsList.filter(m => m.home === name || m.away === name).sort((a, b) => a.date.localeCompare(b.date));
+                const fmtD = v => `<span class="${Math.abs(v) <= 0.15 ? 'text-amber-300' : (v > 0 ? 'text-emerald-400' : 'text-rose-400')}">${v >= 0 ? '+' : ''}${v.toFixed(2)}</span>`;
+                if (clubMx.length > 0) {
+                    let sXg = 0, sXga = 0, sXgot = 0, sXgota = 0, sXp = 0, sAtt = 0, sDef = 0, sOgk = 0, sOppgk = 0, sPts = 0;
+                    attrBody.innerHTML = clubMx.map(m => {
+                        const isH = m.home === name;
+                        const opp = isH ? m.away : m.home;
+                        const gf = isH ? m.hg : m.ag, ga = isH ? m.ag : m.hg;
+                        const xg = isH ? m.hXg : m.aXg, xga = isH ? m.aXg : m.hXg;
+                        const xgot = isH ? m.hXgot : m.aXgot, xgota = isH ? m.aXgot : m.hXgot;
+                        const xpg = isH ? m.hXptsXg : m.aXptsXg;
+                        const att = isH ? m.hAtt : m.aAtt, def = isH ? m.hDef : m.aDef;
+                        const ogk = isH ? m.hOurGk : m.aOurGk, opgk = isH ? m.hOppGk : m.aOppGk;
+                        const pts = isH ? m.hPts : m.aPts;
+                        sXg += xg; sXga += xga; sXgot += xgot; sXgota += xgota;
+                        sXp += xpg; sAtt += att; sDef += def; sOgk += ogk; sOppgk += opgk; sPts += pts;
+                        const r = gf > ga ? 'W' : (gf < ga ? 'L' : 'D');
+                        const rCls = r === 'W' ? 'text-emerald-400' : (r === 'L' ? 'text-rose-400' : 'text-slate-400');
+                        return `<tr class="hover:bg-white/[0.03] transition">
+                            <td class="py-2 pr-2 text-slate-500 text-[10px]">${m.date.slice(5)}</td>
+                            <td class="py-2 px-2 font-sans font-semibold text-white truncate max-w-[140px]">${isH ? 'vs' : '@'} ${TEAM_META[opp]?.code || opp}</td>
+                            <td class="py-2 px-2 text-center font-bold ${rCls}">${gf}-${ga}</td>
+                            <td class="py-2 px-2 text-center text-slate-300">${xg.toFixed(2)}-${xga.toFixed(2)}</td>
+                            <td class="py-2 px-2 text-center text-slate-400 hidden sm:table-cell">${xgot.toFixed(2)}-${xgota.toFixed(2)}</td>
+                            <td class="py-2 px-2 text-right text-cyan-300">${xpg.toFixed(2)}</td>
+                            <td class="py-2 px-2 text-right">${fmtD(att)}</td>
+                            <td class="py-2 px-2 text-right">${fmtD(def)}</td>
+                            <td class="py-2 px-2 text-right">${fmtD(ogk)}</td>
+                            <td class="py-2 px-2 text-right">${fmtD(opgk)}</td>
+                            <td class="py-2 pl-2 text-right font-extrabold text-white">${pts}</td>
+                        </tr>`;
+                    }).join('');
+                    attrFoot.innerHTML = `<tr>
+                        <td class="py-2.5 pr-2 text-slate-400 text-[10px]" colspan="3">TOTAL (${clubMx.length}G)</td>
+                        <td class="py-2.5 px-2 text-center text-white">${sXg.toFixed(1)}-${sXga.toFixed(1)}</td>
+                        <td class="py-2.5 px-2 text-center text-slate-300 hidden sm:table-cell">${sXgot.toFixed(1)}-${sXgota.toFixed(1)}</td>
+                        <td class="py-2.5 px-2 text-right text-cyan-300">${sXp.toFixed(2)}</td>
+                        <td class="py-2.5 px-2 text-right">${fmtD(sAtt)}</td>
+                        <td class="py-2.5 px-2 text-right">${fmtD(sDef)}</td>
+                        <td class="py-2.5 px-2 text-right">${fmtD(sOgk)}</td>
+                        <td class="py-2.5 px-2 text-right">${fmtD(sOppgk)}</td>
+                        <td class="py-2.5 pl-2 text-right text-amber-300">${sPts}</td>
+                    </tr>`;
+                } else {
+                    attrBody.innerHTML = `<tr><td colspan="11" class="py-6 text-center text-xs text-slate-500">No match-by-match attribution rows yet.</td></tr>`;
+                    attrFoot.innerHTML = '';
                 }
-                return `<div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/5 flex items-center justify-between gap-3">
-                    <div class="flex items-center gap-2.5 min-w-0">
-                        ${badge}
-                        ${getTeamLogo(opp, "w-5 h-5")}
-                        <span class="text-xs font-semibold text-white truncate">${isH ? 'vs' : '@'} ${opp}</span>
-                    </div>
-                    <div class="text-right shrink-0">
-                        <div class="font-mono-num text-xs font-bold text-slate-300">${m.hScore !== null ? `${m.hScore}-${m.aScore}` : m.dateObj.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</div>
-                        ${(() => {
-                            const mx = m.state === 'post' ? matchXptsList.find(x => x.home === m.home && x.away === m.away) : null;
-                            if (!mx) return '';
-                            const myXg = isH ? mx.hXg : mx.aXg;
-                            const oppXg = isH ? mx.aXg : mx.hXg;
-                            const myXp = isH ? mx.hXptsHyb : mx.aXptsHyb;
-                            return `<div class="font-mono-num text-[9px] text-cyan-400/90 mt-0.5">xG ${myXg.toFixed(2)}-${oppXg.toFixed(2)} · ${myXp.toFixed(2)} xP</div>`;
-                        })()}
-                    </div>
-                </div>`;
-            }).join('') : `<div class="col-span-full text-xs text-slate-500">Schedule loading or unavailable offline.</div>`;
+            }
 
             lucide.createIcons();
         }
@@ -2580,7 +2780,6 @@
             initH2HSelectors();
             renderH2H();
             renderHistoricalSection();
-            renderFixturesGrid();
 
             const win = getMatchWindowState();
             const badge = document.getElementById('syncSourceBadge');
