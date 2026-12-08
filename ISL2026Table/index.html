@@ -137,10 +137,10 @@
                 <!-- Why We Built It -->
                 <div class="bg-white/[0.025] p-5 rounded-2xl border border-white/5 space-y-2.5">
                     <h3 class="font-display text-sm font-bold text-amber-400 uppercase tracking-wider flex items-center gap-2">
-                        <i data-lucide="cpu" size="15"></i> Why We Built Shot-Level Monte Carlo xPts
+                        <i data-lucide="cpu" size="15"></i> How Shot-Level Monte Carlo xPts Works
                     </h3>
-                    <p>Standard league tables reward outcomes, not repeatability. Rather than comparing raw match xG totals or multiplying season-end ratios by <code class="font-mono-num text-cyan-300">MP × 3</code> (which ignores draws and inflates total league points since only <code class="font-mono-num text-cyan-300">3 − P(Draw) ≈ 2.73</code> points exist per match), this model simulates every match <strong>20,000 times shot-by-shot</strong>.</p>
-                    <p class="text-slate-400">Consecutive rebound shots within <strong>≤ 5 seconds</strong> are grouped into a single possession-chain probability (<code class="font-mono-num text-emerald-300">1 − ∏(1 − xG)</code>) so one scramble cannot unrealistically award multiple goals.</p>
+                    <p>Every completed ISL match is simulated <strong>20,000 times shot-by-shot</strong> using each individual shot's scoring probability to derive exact Win, Draw, and Loss probabilities (<code class="font-mono-num text-cyan-300">xPts = 3 × P(Win) + 1 × P(Draw)</code>).</p>
+                    <p class="text-slate-400">Consecutive rebound shots within <strong>≤ 5 seconds</strong> are grouped into a single possession-chain probability (<code class="font-mono-num text-emerald-300">1 − ∏(1 − xG)</code>) so each attacking sequence resolves to at most one goal.</p>
                 </div>
 
                 <!-- Core Metrics & 3 xPts Variations -->
