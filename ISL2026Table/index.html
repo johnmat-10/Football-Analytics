@@ -1222,14 +1222,10 @@
                     if (clubMatches[m.home]) {
                         clubMatches[m.home].push({ res: hp === 3 ? 'W' : (hp === 1 ? 'D' : 'L'), pts: hp });
                         clubHomeAway[m.home].hp++; clubHomeAway[m.home].hPts += hp;
-                        simPts[m.home] = (simPts[m.home] || 0) + hp;
-                        simGd[m.home] = (simGd[m.home] || 0) + (m.hScore - m.aScore);
                     }
                     if (clubMatches[m.away]) {
                         clubMatches[m.away].push({ res: ap === 3 ? 'W' : (ap === 1 ? 'D' : 'L'), pts: ap });
                         clubHomeAway[m.away].ap++; clubHomeAway[m.away].aPts += ap;
-                        simPts[m.away] = (simPts[m.away] || 0) + ap;
-                        simGd[m.away] = (simGd[m.away] || 0) + (m.aScore - m.hScore);
                     }
                 }
             });
