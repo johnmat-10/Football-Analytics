@@ -675,6 +675,7 @@
         let hasAnimatedPoints = false;
         let pointsObserverSet = false;
         let bumpAnimFrame = null;
+        let pulseAnimFrame = null;
 
         function clubCode(name) { return TEAM_META[name]?.code || name; }
         function responsiveClubName(name) {
@@ -1994,6 +1995,7 @@
         function setMomentumMode(mode) {
             momentumMode = mode;
             if (bumpAnimFrame) { cancelAnimationFrame(bumpAnimFrame); bumpAnimFrame = null; }
+            if (pulseAnimFrame) { cancelAnimationFrame(pulseAnimFrame); pulseAnimFrame = null; }
             const bPts = document.getElementById('btnMomPoints');
             const bRnk = document.getElementById('btnMomRank');
             const title = document.getElementById('momentumTitle');
@@ -2099,12 +2101,15 @@
             let bestSpan = 0;
             standingsData.forEach((t, idx) => {
                 const rh = t.rankHistory || [];
-                const played = Math.min(rh.length - 1, Math.max(0, (t.history ? t.history.length - 1 : t.p)));
+                const h = t.history || [0];
+                const played = Math.min(rh.length - 1, Math.max(0, h.length - 1));
                 if (played < 1) return;
                 const fromIdx = played >= 2 ? Math.max(1, played - 3) : 0;
                 const span = played - fromIdx;
                 const gain = rh[fromIdx] - rh[played]; // positive = climbed up the table
-                const score = gain * 1000 - rh[played] * 10 + (t.pts || 0) * 0.1 + (t.gd || 0) * 0.001;
+                const pts3 = h[played] - h[fromIdx];
+                // Tiebreaker: Rank Gain -> Last-3G Pts -> Live Table Rank (t.rank) -> GD
+                const score = gain * 100000 + pts3 * 1000 - (t.rank || 99) * 10 + (t.gd || 0) * 0.001;
                 if (score > bestScore) {
                     bestScore = score;
                     bestIdx = idx;
@@ -2134,7 +2139,27 @@
             return bestIdx;
         }
 
+        function startMomentumPulse() {
+            if (pulseAnimFrame) { cancelAnimationFrame(pulseAnimFrame); pulseAnimFrame = null; }
+            const tick = () => {
+                if (!momentumChart || bumpAnimFrame || activeDatasetIndex !== null) {
+                    pulseAnimFrame = null;
+                    return;
+                }
+                const sec = document.getElementById('secMomentum');
+                if (sec) {
+                    const rect = sec.getBoundingClientRect();
+                    if (rect.bottom > 0 && rect.top < window.innerHeight) {
+                        momentumChart.draw();
+                    }
+                }
+                pulseAnimFrame = requestAnimationFrame(tick);
+            };
+            pulseAnimFrame = requestAnimationFrame(tick);
+        }
+
         function renderMomentumChart(progressLimit = null, isAnimating = false) {
+            if (pulseAnimFrame) { cancelAnimationFrame(pulseAnimFrame); pulseAnimFrame = null; }
             const ctx = document.getElementById('momentumChart').getContext('2d');
             const isRank = momentumMode === 'rank';
             const maxLen = isRank
@@ -2144,12 +2169,9 @@
 
             const inFormIdx = findMostInFormIndex();
             const gainerInfo = findBiggestRankGainerIndex();
+            const featuredIdx = isRank ? gainerInfo.idx : inFormIdx;
             if (!userPickedMomentum) {
-                if (isRank) {
-                    activeDatasetIndex = isAnimating ? null : gainerInfo.idx;
-                } else {
-                    activeDatasetIndex = isAnimating ? null : inFormIdx;
-                }
+                activeDatasetIndex = null; // keep all 13 clubs visible; nudge featured club with glow
             }
 
             const badgeEl = document.getElementById('momentumFormBadge');
@@ -2162,7 +2184,7 @@
                         ? `<span class="text-amber-400 font-semibold">Replaying season rank progression…</span>`
                         : `<span class="text-emerald-400 font-semibold">Biggest Climber: ${responsiveClubName(gt.name)} (${sign} pos last ${gainerInfo.span}G)</span>`;
                     badgeEl.innerHTML = cur
-                        ? `${lead} · <span class="text-slate-500">Spotlight: ${responsiveClubName(cur.name)} · Dotted = game in hand</span>`
+                        ? `${lead} · <span class="text-slate-500">Spotlight: ${responsiveClubName(cur.name)} (click again to show all)</span>`
                         : `${lead} · <span class="text-slate-500">Click any line to spotlight · Dotted = game in hand</span>`;
                 } else if (standingsData[inFormIdx]) {
                     const ft = standingsData[inFormIdx];
@@ -2182,6 +2204,7 @@
             const datasets = standingsData.map((t, idx) => {
                 const col = TEAM_META[t.name]?.color || '#38bdf8';
                 const isSelected = activeDatasetIndex === idx;
+                const isFeatured = !isAnimating && activeDatasetIndex === null && idx === featuredIdx;
                 const isDim = activeDatasetIndex !== null && !isSelected;
                 const showFill = !isRank && isSelected;
                 const played = Math.max(0, (t.history ? t.history.length - 1 : t.p));
@@ -2201,7 +2224,7 @@
                     borderColor: isDim ? `${col}22` : col,
                     backgroundColor: bg,
                     fill: showFill,
-                    borderWidth: isSelected ? 3.5 : (activeDatasetIndex === null && idx < 3 ? 2.4 : 1.6),
+                    borderWidth: isSelected ? 3.5 : (isFeatured ? 2.8 : (activeDatasetIndex === null && idx < 3 ? 2.2 : 1.6)),
                     cubicInterpolationMode: 'monotone',
                     tension: isRank ? 0.28 : 0.36,
                     pointRadius: 0,
@@ -2219,14 +2242,52 @@
 
             const endpointLogoPlugin = {
                 id: 'endpointLogos',
+                beforeDatasetsDraw(chart) {
+                    if (isAnimating || activeDatasetIndex !== null) return;
+                    const meta = chart.getDatasetMeta(featuredIdx);
+                    if (!meta || !meta.data.length) return;
+                    const pulse = 0.5 + 0.5 * Math.sin(performance.now() / 280);
+                    const col = TEAM_META[standingsData[featuredIdx]?.name]?.color || '#34d399';
+                    const { ctx: c } = chart;
+                    c.save();
+                    c.strokeStyle = col;
+                    c.lineWidth = 5.5 + pulse * 3.5;
+                    c.globalAlpha = 0.16 + pulse * 0.28;
+                    c.shadowColor = col;
+                    c.shadowBlur = 10 + pulse * 10;
+                    c.lineCap = 'round';
+                    c.lineJoin = 'round';
+                    c.beginPath();
+                    meta.data.forEach((pt, i) => {
+                        if (i === 0) c.moveTo(pt.x, pt.y);
+                        else c.lineTo(pt.x, pt.y);
+                    });
+                    c.stroke();
+                    c.restore();
+                },
                 afterDatasetsDraw(chart) {
                     const { ctx: c } = chart;
+                    const pulse = 0.5 + 0.5 * Math.sin(performance.now() / 280);
                     chart.data.datasets.forEach((ds, idx) => {
                         const meta = chart.getDatasetMeta(idx);
                         if (!meta.data.length) return;
                         const lastPt = meta.data[meta.data.length - 1];
                         const isDim = activeDatasetIndex !== null && activeDatasetIndex !== idx;
-                        const size = activeDatasetIndex === idx ? 24 : 18;
+                        const isFeatured = !isAnimating && activeDatasetIndex === null && idx === featuredIdx;
+                        const size = activeDatasetIndex === idx ? 24 : (isFeatured ? 22 : 18);
+                        if (isFeatured && lastPt) {
+                            const col = TEAM_META[ds.label]?.color || '#34d399';
+                            c.save();
+                            c.beginPath();
+                            c.arc(lastPt.x, lastPt.y, (size / 2) + 3 + pulse * 3.5, 0, Math.PI * 2);
+                            c.strokeStyle = col;
+                            c.lineWidth = 1.8;
+                            c.globalAlpha = 0.30 + pulse * 0.55;
+                            c.shadowColor = col;
+                            c.shadowBlur = 8 + pulse * 8;
+                            c.stroke();
+                            c.restore();
+                        }
                         if (lastPt) drawChartLogo(c, ds.label, lastPt.x, lastPt.y, size, isDim ? 0.18 : 1);
                     });
                 }
@@ -2284,6 +2345,7 @@
                 }
             });
             setupPointsScrollAnimation();
+            if (!isAnimating && activeDatasetIndex === null) startMomentumPulse();
         }
 
         function renderSameStageBoard() {
