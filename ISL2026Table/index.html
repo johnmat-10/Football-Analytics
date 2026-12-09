@@ -891,22 +891,36 @@
             renderAllSections(false);
         }
 
+        async function fetchWithTimeout(url, ms = 8000) {
+            const ctrl = new AbortController();
+            const tid = setTimeout(() => ctrl.abort(), ms);
+            try {
+                return await fetch(url, { signal: ctrl.signal });
+            } finally {
+                clearTimeout(tid);
+            }
+        }
+
+        function applySnapshotData(snap) {
+            if (!snap) return false;
+            snapshotMeta = snap.generatedAt ? new Date(snap.generatedAt) : null;
+            if (snap.standings?.length) parseStandingsEntries(snap.standings);
+            if (snap.events?.length) {
+                allEventsMap.clear();
+                snap.events.forEach(ev => { if (ev?.id) allEventsMap.set(ev.id, ev); });
+                liveEvents = snap.events.filter(ev => (ev.state || ev?.status?.type?.state) === 'in');
+                const todayStr = new Date().toISOString().slice(0, 10);
+                todayEvents = snap.events.filter(ev => (ev?.date || '').startsWith(todayStr));
+            }
+            finalizeStandings();
+            return true;
+        }
+
         async function loadSnapshot() {
             try {
-                const res = await fetch(SNAPSHOT_URL + `?_=${Date.now()}`);
+                const res = await fetchWithTimeout(SNAPSHOT_URL + `?_=${Date.now()}`, 8000);
                 if (!res.ok) return false;
-                const snap = await res.json();
-                snapshotMeta = snap.generatedAt ? new Date(snap.generatedAt) : null;
-                if (snap.standings?.length) parseStandingsEntries(snap.standings);
-                if (snap.events?.length) {
-                    allEventsMap.clear();
-                    snap.events.forEach(ev => { if (ev?.id) allEventsMap.set(ev.id, ev); });
-                    liveEvents = snap.events.filter(ev => (ev.state || ev?.status?.type?.state) === 'in');
-                    const todayStr = new Date().toISOString().slice(0, 10);
-                    todayEvents = snap.events.filter(ev => (ev?.date || '').startsWith(todayStr));
-                }
-                finalizeStandings();
-                return true;
+                return applySnapshotData(await res.json());
             } catch (e) {
                 console.warn("Snapshot load failed:", e);
                 return false;
@@ -936,20 +950,24 @@
             return { active, nextWindowStart };
         }
 
+        function applyLivePayload(proxyData) {
+            if (!proxyData) return false;
+            if (proxyData.standings?.length) parseStandingsEntries(proxyData.standings);
+            if (proxyData.events?.length) {
+                todayEvents = proxyData.events;
+                liveEvents = todayEvents.filter(ev => (ev.state || ev?.status?.type?.state) === 'in');
+                todayEvents.forEach(ev => { if (ev?.id) allEventsMap.set(ev.id, ev); });
+            }
+            finalizeStandings();
+            return true;
+        }
+
         async function fetchLiveStandingsAndScoreboard() {
             // 1. Try centralized Cloudflare Pages Function (/api/live) first (edge-cached 60s)
             try {
-                const proxyRes = await fetch(LIVE_PROXY_URL);
+                const proxyRes = await fetchWithTimeout(LIVE_PROXY_URL, 6000);
                 if (proxyRes.ok) {
-                    const proxyData = await proxyRes.json();
-                    if (proxyData.standings?.length) parseStandingsEntries(proxyData.standings);
-                    if (proxyData.events?.length) {
-                        todayEvents = proxyData.events;
-                        liveEvents = todayEvents.filter(ev => (ev.state || ev?.status?.type?.state) === 'in');
-                        todayEvents.forEach(ev => { if (ev?.id) allEventsMap.set(ev.id, ev); });
-                    }
-                    finalizeStandings();
-                    return;
+                    return applyLivePayload(await proxyRes.json());
                 }
             } catch (_) {}
 
@@ -957,8 +975,8 @@
             const cb = `?_=${Date.now()}`;
             try {
                 const [stRes, sbRes] = await Promise.all([
-                    fetch(ESPN_STANDINGS_URL + cb),
-                    fetch(ESPN_SCOREBOARD_URL + cb)
+                    fetchWithTimeout(ESPN_STANDINGS_URL + cb, 6000),
+                    fetchWithTimeout(ESPN_SCOREBOARD_URL + cb, 6000)
                 ]);
                 if (stRes.ok) {
                     const stJson = await stRes.json();
@@ -971,10 +989,13 @@
                     liveEvents = todayEvents.filter(ev => ev?.status?.type?.state === 'in');
                     todayEvents.forEach(ev => { if (ev?.id) allEventsMap.set(ev.id, ev); });
                 }
+                finalizeStandings();
+                return true;
             } catch (err) {
                 console.warn("Using fallback standings:", err);
+                finalizeStandings();
+                return false;
             }
-            finalizeStandings();
         }
 
         async function fetchTeamSchedules() {
@@ -3061,11 +3082,11 @@
                 }
             }
 
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
         }
 
         function closeModal() { document.getElementById('teamModal').classList.add('hidden'); }
-        function openMethodology() { document.getElementById('methodologyModal').classList.remove('hidden'); lucide.createIcons(); }
+        function openMethodology() { document.getElementById('methodologyModal').classList.remove('hidden'); if (window.lucide) lucide.createIcons(); }
         function closeMethodology() { document.getElementById('methodologyModal').classList.add('hidden'); }
 
         function renderAllSections(liveSynced = false) {
@@ -3109,25 +3130,48 @@
                 overlay.style.opacity = '0';
                 setTimeout(() => overlay.style.display = 'none', 450);
             }
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
         }
 
         async function syncAll(forceLive = false) {
             try {
                 const needSnap = allEventsMap.size === 0;
-                const [hadSnap] = await Promise.all([
-                    needSnap ? loadSnapshot() : Promise.resolve(true),
+                const snapPromise = needSnap
+                    ? fetchWithTimeout(SNAPSHOT_URL + `?_=${Date.now()}`, 8000).then(r => r.ok ? r.json() : null).catch(() => null)
+                    : Promise.resolve(null);
+                const livePromise = fetchWithTimeout(LIVE_PROXY_URL, 6000)
+                    .then(r => r.ok ? r.json() : null)
+                    .catch(() => null);
+
+                const [snapJson, liveJson] = await Promise.all([
+                    snapPromise,
+                    livePromise,
                     fetchHistoricalCSV(),
                     fetchHistoricalMatches(),
-                    fetchXptsData(),
-                    fetchLiveStandingsAndScoreboard()
+                    fetchXptsData()
                 ]);
+
+                // Apply deterministically: snapshot baseline first, then live overlay on top
+                const hadSnap = needSnap ? applySnapshotData(snapJson) : true;
+                let liveSynced = false;
+                if (liveJson) {
+                    liveSynced = applyLivePayload(liveJson);
+                } else if (forceLive || !hadSnap || getMatchWindowState().active) {
+                    liveSynced = await fetchLiveStandingsAndScoreboard();
+                }
                 if (!hadSnap) await fetchTeamSchedules();
-                renderAllSections(true);
+
+                if (standingsData.length > 0) {
+                    renderAllSections(liveSynced);
+                }
             } catch (err) {
                 console.error("syncAll error:", err);
+            } finally {
                 const overlay = document.getElementById('loadingOverlay');
-                if (overlay) { overlay.style.opacity = '0'; overlay.style.display = 'none'; }
+                if (overlay && overlay.style.display !== 'none') {
+                    overlay.style.opacity = '0';
+                    setTimeout(() => overlay.style.display = 'none', 350);
+                }
             }
         }
 
