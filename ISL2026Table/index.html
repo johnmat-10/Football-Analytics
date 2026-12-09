@@ -3113,17 +3113,22 @@
         }
 
         async function syncAll(forceLive = false) {
-            const hadSnap = allEventsMap.size > 0 || await loadSnapshot();
-            await Promise.all([fetchHistoricalCSV(), fetchHistoricalMatches(), fetchXptsData()]);
-
-            const win = getMatchWindowState();
-            let liveSynced = false;
-            if (forceLive || win.active || !hadSnap) {
-                await fetchLiveStandingsAndScoreboard();
+            try {
+                const needSnap = allEventsMap.size === 0;
+                const [hadSnap] = await Promise.all([
+                    needSnap ? loadSnapshot() : Promise.resolve(true),
+                    fetchHistoricalCSV(),
+                    fetchHistoricalMatches(),
+                    fetchXptsData(),
+                    fetchLiveStandingsAndScoreboard()
+                ]);
                 if (!hadSnap) await fetchTeamSchedules();
-                liveSynced = true;
+                renderAllSections(true);
+            } catch (err) {
+                console.error("syncAll error:", err);
+                const overlay = document.getElementById('loadingOverlay');
+                if (overlay) { overlay.style.opacity = '0'; overlay.style.display = 'none'; }
             }
-            renderAllSections(liveSynced);
         }
 
         async function manualRefresh() {
@@ -3133,12 +3138,12 @@
             btn.classList.remove('opacity-60');
         }
 
-        window.onload = async () => {
+        document.addEventListener('DOMContentLoaded', async () => {
             await syncAll(false);
             setInterval(() => {
                 if (getMatchWindowState().active) syncAll(false);
             }, SYNC_INTERVAL);
-        };
+        });
     </script>
 </body>
 </html>
