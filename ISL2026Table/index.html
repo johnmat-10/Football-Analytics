@@ -2785,9 +2785,10 @@
                         <span class="font-mono-num text-[10px] ${xp.xGD >= 0 ? 'text-emerald-400' : 'text-rose-400'} block">${xp.xGD >= 0 ? '+' : ''}${xp.xGD.toFixed(2)} xGD</span>
                     </div>
                     <div class="p-3 rounded-xl bg-white/[0.03] border border-white/5">
-                        <span class="text-[9px] text-slate-500 uppercase font-bold block">xGOT · GK Prev</span>
-                        <span class="font-mono-num text-sm font-bold text-white">${xp.xGOT.toFixed(1)} <span class="${attCol}">(${xp.attExec >= 0 ? '+' : ''}${xp.attExec.toFixed(1)})</span></span>
-                        <span class="font-mono-num text-[10px] ${gkCol} block">GK: ${xp.gkPrevented >= 0 ? '+' : ''}${xp.gkPrevented.toFixed(2)}</span>
+                        <span class="text-[9px] text-slate-500 uppercase font-bold block">xGOT &amp; GK Saved</span>
+                        <span class="font-mono-num text-sm font-bold text-white">${xp.xGOT.toFixed(1)} <span class="text-[10px] font-normal text-slate-400">xGOT</span></span>
+                        <span class="font-mono-num text-[10px] ${attCol} block">SQ For: ${xp.attExec >= 0 ? '+' : ''}${xp.attExec.toFixed(2)} pts</span>
+                        <span class="font-mono-num text-[10px] ${gkCol} block">GK Saved: ${xp.gkPrevented >= 0 ? '+' : ''}${xp.gkPrevented.toFixed(2)} goals</span>
                     </div>`;
 
                 const bridgeWrap = document.getElementById('modalBridgeVisual');
