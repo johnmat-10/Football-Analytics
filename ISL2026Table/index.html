@@ -1190,14 +1190,12 @@
             });
             const parsed = Array.from(allEventsMap.values()).map(parseMatch).filter(Boolean).sort((a, b) => a.dateObj - b.dateObj);
 
-            // Track chronological standings per gameweek for Bump Chart
-            const simPts = {};
-            const simGd = {};
-            standingsData.forEach(t => { simPts[t.name] = 0; simGd[t.name] = 0; });
-
+            // Track chronological standings per ISL Matchweek (MW1, MW2, ...) for Rank Bump Chart
+            const finishedMatches = [];
             parsed.forEach(m => {
                 const isDone = m.state === 'post' || (liveTableEnabled && m.state === 'in');
                 if (isDone && m.hScore !== null && m.aScore !== null) {
+                    finishedMatches.push(m);
                     const hp = m.hScore > m.aScore ? 3 : (m.hScore === m.aScore ? 1 : 0);
                     const ap = m.aScore > m.hScore ? 3 : (m.hScore === m.aScore ? 1 : 0);
                     if (clubMatches[m.home]) {
@@ -1215,18 +1213,54 @@
                 }
             });
 
-            const maxG = Math.max(1, ...Object.values(clubMatches).map(arr => arr.length));
+            // Group completed matches into chronological Matchweeks
+            const matchweeks = [];
+            let curMw = [];
+            finishedMatches.forEach(m => {
+                if (curMw.length > 0) {
+                    const prevDt = curMw[curMw.length - 1].dateObj;
+                    const gapHrs = (m.dateObj - prevDt) / 3600000;
+                    if (gapHrs >= 72 || (gapHrs >= 36 && curMw.length >= 6)) {
+                        matchweeks.push(curMw);
+                        curMw = [];
+                    }
+                }
+                curMw.push(m);
+            });
+            if (curMw.length > 0) matchweeks.push(curMw);
+
             const rankByClub = {};
+            const mwPtsByClub = {};
+            const mwPts = {}, mwGd = {}, mwGf = {};
             const alphaOrder = [...standingsData].sort((a, b) => a.name.localeCompare(b.name));
-            alphaOrder.forEach((t, idx) => rankByClub[t.name] = [idx + 1]); // G0: alphabetical before any match
-            for (let g = 1; g <= maxG; g++) {
-                const snap = standingsData.map(t => {
-                    const ms = clubMatches[t.name] || [];
-                    const pts = ms.slice(0, g).reduce((s, x) => s + x.pts, 0);
-                    return { name: t.name, pts };
-                }).sort((a, b) => b.pts - a.pts || a.name.localeCompare(b.name));
-                snap.forEach((item, idx) => rankByClub[item.name].push(idx + 1));
-            }
+            alphaOrder.forEach((t, idx) => {
+                rankByClub[t.name] = [idx + 1]; // MW0: alphabetical pre-season baseline
+                mwPtsByClub[t.name] = [0];
+                mwPts[t.name] = 0; mwGd[t.name] = 0; mwGf[t.name] = 0;
+            });
+
+            matchweeks.forEach(mw => {
+                mw.forEach(m => {
+                    const hp = m.hScore > m.aScore ? 3 : (m.hScore === m.aScore ? 1 : 0);
+                    const ap = m.aScore > m.hScore ? 3 : (m.hScore === m.aScore ? 1 : 0);
+                    if (mwPts[m.home] !== undefined) {
+                        mwPts[m.home] += hp; mwGd[m.home] += (m.hScore - m.aScore); mwGf[m.home] += m.hScore;
+                    }
+                    if (mwPts[m.away] !== undefined) {
+                        mwPts[m.away] += ap; mwGd[m.away] += (m.aScore - m.hScore); mwGf[m.away] += m.aScore;
+                    }
+                });
+                const snap = standingsData.map(t => ({
+                    name: t.name,
+                    pts: mwPts[t.name] || 0,
+                    gd: mwGd[t.name] || 0,
+                    gf: mwGf[t.name] || 0
+                })).sort((a, b) => b.pts - a.pts || b.gd - a.gd || b.gf - a.gf || a.name.localeCompare(b.name));
+                snap.forEach((item, idx) => {
+                    rankByClub[item.name].push(idx + 1);
+                    mwPtsByClub[item.name].push(item.pts);
+                });
+            });
 
             standingsData.forEach(t => {
                 const ms = clubMatches[t.name] || [];
@@ -1234,6 +1268,7 @@
                 let cum = 0;
                 t.history = [0, ...ms.map(x => (cum += x.pts))];
                 t.rankHistory = rankByClub[t.name] || [];
+                t.mwPtsHistory = mwPtsByClub[t.name] || [];
                 const ha = clubHomeAway[t.name];
                 t.homePpg = ha.hp > 0 ? ha.hPts / ha.hp : 0;
                 t.awayPpg = ha.ap > 0 ? ha.aPts / ha.ap : 0;
@@ -2101,14 +2136,14 @@
             let bestSpan = 0;
             standingsData.forEach((t, idx) => {
                 const rh = t.rankHistory || [];
-                const h = t.history || [0];
-                const played = Math.min(rh.length - 1, Math.max(0, h.length - 1));
-                if (played < 1) return;
-                const fromIdx = played >= 2 ? Math.max(1, played - 3) : 0;
-                const span = played - fromIdx;
-                const gain = rh[fromIdx] - rh[played]; // positive = climbed up the table
-                const pts3 = h[played] - h[fromIdx];
-                // Tiebreaker: Rank Gain -> Last-3G Pts -> Live Table Rank (t.rank) -> GD
+                const mwh = t.mwPtsHistory || [0];
+                const lastMw = rh.length - 1;
+                if (lastMw < 1) return;
+                const fromIdx = lastMw >= 2 ? Math.max(1, lastMw - 3) : 0;
+                const span = lastMw - fromIdx;
+                const gain = rh[fromIdx] - rh[lastMw]; // positive = climbed up the table
+                const pts3 = mwh[lastMw] - mwh[fromIdx];
+                // Tiebreaker: Rank Gain -> Last-3MW Pts -> Live Table Rank (t.rank) -> GD
                 const score = gain * 100000 + pts3 * 1000 - (t.rank || 99) * 10 + (t.gd || 0) * 0.001;
                 if (score > bestScore) {
                     bestScore = score;
@@ -2181,11 +2216,11 @@
                     const gt = standingsData[gainerInfo.idx];
                     const sign = gainerInfo.gain > 0 ? `+${gainerInfo.gain}` : `${gainerInfo.gain}`;
                     const lead = isAnimating
-                        ? `<span class="text-amber-400 font-semibold">Replaying season rank progression…</span>`
-                        : `<span class="text-emerald-400 font-semibold">Biggest Climber: ${responsiveClubName(gt.name)} (${sign} pos last ${gainerInfo.span}G)</span>`;
+                        ? `<span class="text-amber-400 font-semibold">Replaying matchweek rank progression…</span>`
+                        : `<span class="text-emerald-400 font-semibold">Biggest Climber: ${responsiveClubName(gt.name)} (${sign} pos last ${gainerInfo.span}MW)</span>`;
                     badgeEl.innerHTML = cur
                         ? `${lead} · <span class="text-slate-500">Spotlight: ${responsiveClubName(cur.name)} (click again to show all)</span>`
-                        : `${lead} · <span class="text-slate-500">Click any line to spotlight · Dotted = game in hand</span>`;
+                        : `${lead} · <span class="text-slate-500">End-of-matchweek standings · Click any line to spotlight</span>`;
                 } else if (standingsData[inFormIdx]) {
                     const ft = standingsData[inFormIdx];
                     const fh = ft.history || [0];
@@ -2231,10 +2266,10 @@
                     pointHoverRadius: 5,
                     pointHitRadius: 12,
                     segment: {
-                        borderDash: (sCtx) => (sCtx.p1.parsed.x > played ? [4, 4] : undefined),
+                        borderDash: (sCtx) => (!isRank && sCtx.p1.parsed.x > played ? [4, 4] : undefined),
                         borderColor: (sCtx) => {
                             if (isDim) return `${col}22`;
-                            return sCtx.p1.parsed.x > played ? `${col}88` : col;
+                            return (!isRank && sCtx.p1.parsed.x > played) ? `${col}88` : col;
                         }
                     }
                 };
@@ -2324,13 +2359,17 @@
                             bodyFont: { family: 'Inter', size: 11 },
                             padding: 9,
                             callbacks: {
-                                title: (items) => items.length ? `G${Math.round(items[0].parsed.x)}` : '',
+                                title: (items) => {
+                                    if (!items.length) return '';
+                                    const x = Math.round(items[0].parsed.x);
+                                    return isRank ? (x === maxLen - 1 ? `MW${x} (Current)` : `MW${x}`) : `G${x}`;
+                                },
                                 label: (c) => {
                                     const played = c.dataset.playedCount ?? 99;
                                     const xVal = Math.round(c.parsed.x);
-                                    const suffix = xVal > played ? ' (game in hand)' : '';
+                                    const suffix = (!isRank && xVal > played) ? ' (game in hand)' : '';
                                     return isRank
-                                        ? `${c.dataset.label}: #${Math.round(c.parsed.y)}${suffix}`
+                                        ? `${c.dataset.label}: #${Math.round(c.parsed.y)}`
                                         : `${c.dataset.label}: ${Math.round(c.parsed.y)} pts${suffix}`;
                                 }
                             }
@@ -2340,7 +2379,7 @@
                         y: isRank
                             ? { reverse: true, min: 1, max: standingsData.length, grid: { color: 'rgba(255,255,255,0.035)' }, border: { display: false }, ticks: { stepSize: 1, color: '#64748b', font: { family: 'JetBrains Mono', size: 10 }, callback: v => `#${v}` } }
                             : { min: 0, max: maxPtsY, grid: { color: 'rgba(255,255,255,0.035)' }, border: { display: false }, ticks: { color: '#64748b', font: { family: 'JetBrains Mono', size: 10 } } },
-                        x: { type: 'linear', min: 0, max: Math.max(1, maxLen - 1), grid: { display: false }, border: { display: false }, ticks: { stepSize: 1, color: '#64748b', font: { family: 'JetBrains Mono', size: 10 }, callback: v => Number.isInteger(v) ? `G${v}` : '' } }
+                        x: { type: 'linear', min: 0, max: Math.max(1, maxLen - 1), grid: { display: false }, border: { display: false }, ticks: { stepSize: 1, color: '#64748b', font: { family: 'JetBrains Mono', size: 10 }, callback: v => Number.isInteger(v) ? (isRank ? `MW${v}` : `G${v}`) : '' } }
                     }
                 }
             });
