@@ -361,8 +361,8 @@
                         <button onclick="setTableMode('expected')" id="btnTblExpected" class="px-3 py-1 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition">Expected (xPts)</button>
                     </div>
                     <button onclick="toggleLiveTable()" id="liveTableToggle" class="status-pill pill-slate cursor-pointer hover:border-emerald-400/50 transition hidden">Live Table: ON</button>
-                    <span class="status-pill pill-gold">1st · Shield</span>
-                    <span class="status-pill pill-cyan">2nd · ACL2</span>
+                    <span class="status-pill pill-gold">1st · Shield / ACL2</span>
+                    <span class="status-pill pill-cyan">2nd · SF Bye</span>
                     <span class="status-pill pill-violet">3rd–6th · Playoffs</span>
                     <span class="status-pill pill-rose">11th–13th · Bottom</span>
                     <span class="font-mono-num text-[9px] text-slate-600 ml-1">@totalf0otball</span>
@@ -1515,8 +1515,8 @@
 
             tbody.innerHTML = standingsData.map((t, i) => {
                 let zoneClass = 'zone-mid', pillClass = 'pill-slate', pillLabel = 'Mid';
-                if (i === 0) { zoneClass = 'zone-1'; pillClass = 'pill-gold'; pillLabel = 'Leader'; }
-                else if (i === 1) { zoneClass = 'zone-2'; pillClass = 'pill-cyan'; pillLabel = 'ACL2'; }
+                if (i === 0) { zoneClass = 'zone-1'; pillClass = 'pill-gold'; pillLabel = 'Shield · ACL2'; }
+                else if (i === 1) { zoneClass = 'zone-2'; pillClass = 'pill-cyan'; pillLabel = 'SF Bye'; }
                 else if (i <= 5) { zoneClass = 'zone-playoff'; pillClass = 'pill-violet'; pillLabel = 'Playoff'; }
                 else if (i >= 10) { zoneClass = 'zone-risk'; pillClass = 'pill-rose'; pillLabel = 'Bottom'; }
 
@@ -1709,7 +1709,7 @@
                     </div>
                     <div class="p-4 rounded-2xl bg-white/[0.02] border border-amber-400/20 space-y-2.5">
                         <div class="flex items-center justify-between text-[10px] font-mono-num text-slate-500">
-                            <span>Semi-Final 1 · Shield + Bye</span>
+                            <span>Semi-Final 1 · Shield + ACL2 + Bye</span>
                             <span class="text-amber-400">Apr 28–29 / May 2–3</span>
                         </div>
                         ${teamSlot(t1, 1, seedStatus(t1, 0))}
@@ -1720,7 +1720,7 @@
                     </div>
                     <div class="p-4 rounded-2xl bg-white/[0.02] border border-cyan-400/20 space-y-2.5">
                         <div class="flex items-center justify-between text-[10px] font-mono-num text-slate-500">
-                            <span>Semi-Final 2 · ACL2 + Bye</span>
+                            <span>Semi-Final 2 · SF Bye</span>
                             <span class="text-cyan-400">Apr 28–29 / May 2–3</span>
                         </div>
                         ${teamSlot(t2, 2, seedStatus(t2, 1))}
