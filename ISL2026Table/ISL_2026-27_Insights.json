@@ -1,17 +1,17 @@
 {
-  "matchesProcessed": 60,
+  "matchesProcessed": 61,
   "gameState": [
     {
       "team": "Bengaluru FC",
       "leadMin": 294.1,
-      "lvlMin": 320.3,
+      "lvlMin": 417.7,
       "trlMin": 173.7,
-      "leadPct": 37.3,
-      "lvlPct": 40.6,
-      "trlPct": 22.0,
-      "lvlXg90": 1.89,
-      "lvlXga90": 0.51,
-      "lvlXgd90": 1.38,
+      "leadPct": 33.2,
+      "lvlPct": 47.2,
+      "trlPct": 19.6,
+      "lvlXg90": 1.87,
+      "lvlXga90": 0.54,
+      "lvlXgd90": 1.33,
       "leadXg90": 1.14,
       "leadXga90": 1.21,
       "leadXgd90": -0.07,
@@ -130,14 +130,14 @@
     {
       "team": "Punjab FC",
       "leadMin": 119.7,
-      "lvlMin": 486.5,
+      "lvlMin": 583.8,
       "trlMin": 185.9,
-      "leadPct": 15.1,
-      "lvlPct": 61.4,
-      "trlPct": 23.5,
-      "lvlXg90": 0.97,
-      "lvlXga90": 0.7,
-      "lvlXgd90": 0.27,
+      "leadPct": 13.5,
+      "lvlPct": 65.6,
+      "trlPct": 20.9,
+      "lvlXg90": 0.92,
+      "lvlXga90": 0.89,
+      "lvlXgd90": 0.03,
       "leadXg90": 1.09,
       "leadXga90": 1.9,
       "leadXgd90": -0.81,
@@ -239,14 +239,14 @@
   "chanceSources": [
     {
       "team": "Bengaluru FC",
-      "mp": 8,
-      "openPlayFor": 10.01,
-      "setPieceFor": 1.84,
-      "counterFor": 1.2,
+      "mp": 9,
+      "openPlayFor": 11.25,
+      "setPieceFor": 2.12,
+      "counterFor": 1.64,
       "penaltyFor": 0.79,
-      "openPlayAgst": 6.06,
-      "setPieceAgst": 1.57,
-      "counterAgst": 0.52,
+      "openPlayAgst": 6.69,
+      "setPieceAgst": 1.64,
+      "counterAgst": 0.54,
       "penaltyAgst": 0.0
     },
     {
@@ -323,14 +323,14 @@
     },
     {
       "team": "Punjab FC",
-      "mp": 8,
-      "openPlayFor": 6.03,
-      "setPieceFor": 1.94,
-      "counterFor": 0.14,
+      "mp": 9,
+      "openPlayFor": 6.66,
+      "setPieceFor": 2.0,
+      "counterFor": 0.16,
       "penaltyFor": 0.79,
-      "openPlayAgst": 5.83,
-      "setPieceAgst": 1.61,
-      "counterAgst": 0.61,
+      "openPlayAgst": 7.07,
+      "setPieceAgst": 1.89,
+      "counterAgst": 1.04,
       "penaltyAgst": 0.79
     },
     {
@@ -397,16 +397,16 @@
   "shotProfile": [
     {
       "team": "Bengaluru FC",
-      "mp": 8,
-      "npShotsPg": 14.8,
-      "npxgPerShot": 0.111,
-      "npxgotPerShot": 0.097,
-      "bigChances": 14,
+      "mp": 9,
+      "npShotsPg": 15.2,
+      "npxgPerShot": 0.11,
+      "npxgotPerShot": 0.089,
+      "bigChances": 17,
       "bigChancesScored": 7,
-      "bigChancesMissed": 7,
-      "npShotsAgstPg": 11.6,
-      "npxgaPerShot": 0.088,
-      "bigChancesAgst": 5
+      "bigChancesMissed": 10,
+      "npShotsAgstPg": 11.4,
+      "npxgaPerShot": 0.086,
+      "bigChancesAgst": 6
     },
     {
       "team": "Mohun Bagan Super Giant",
@@ -488,16 +488,16 @@
     },
     {
       "team": "Punjab FC",
-      "mp": 8,
-      "npShotsPg": 13.1,
+      "mp": 9,
+      "npShotsPg": 12.8,
       "npxgPerShot": 0.077,
-      "npxgotPerShot": 0.086,
-      "bigChances": 10,
+      "npxgotPerShot": 0.081,
+      "bigChances": 11,
       "bigChancesScored": 5,
-      "bigChancesMissed": 5,
-      "npShotsAgstPg": 11.5,
-      "npxgaPerShot": 0.088,
-      "bigChancesAgst": 11
+      "bigChancesMissed": 6,
+      "npShotsAgstPg": 12.3,
+      "npxgaPerShot": 0.09,
+      "bigChancesAgst": 14
     },
     {
       "team": "East Bengal FC",
@@ -568,13 +568,13 @@
   "remainingSos": [
     {
       "team": "Bengaluru FC",
-      "rem": 16,
-      "remHome": 8,
+      "rem": 15,
+      "remHome": 7,
       "remAway": 8,
       "remTop6": 6,
       "remBot4": 6,
-      "avgOppXptsPg": 1.274,
-      "avgOppLvlXgd90": -0.17,
+      "avgOppXptsPg": 1.258,
+      "avgOppLvlXgd90": -0.22,
       "sosRank": 1
     },
     {
@@ -584,19 +584,19 @@
       "remAway": 8,
       "remTop6": 5,
       "remBot4": 5,
-      "avgOppXptsPg": 1.304,
-      "avgOppLvlXgd90": -0.12,
+      "avgOppXptsPg": 1.299,
+      "avgOppLvlXgd90": -0.14,
       "sosRank": 2
     },
     {
       "team": "Punjab FC",
-      "rem": 16,
+      "rem": 15,
       "remHome": 10,
-      "remAway": 6,
-      "remTop6": 8,
+      "remAway": 5,
+      "remTop6": 7,
       "remBot4": 5,
-      "avgOppXptsPg": 1.352,
-      "avgOppLvlXgd90": -0.04,
+      "avgOppXptsPg": 1.322,
+      "avgOppLvlXgd90": -0.14,
       "sosRank": 3
     },
     {
@@ -606,8 +606,8 @@
       "remAway": 6,
       "remTop6": 7,
       "remBot4": 4,
-      "avgOppXptsPg": 1.356,
-      "avgOppLvlXgd90": -0.05,
+      "avgOppXptsPg": 1.352,
+      "avgOppLvlXgd90": -0.07,
       "sosRank": 4
     },
     {
@@ -617,8 +617,8 @@
       "remAway": 9,
       "remTop6": 5,
       "remBot4": 5,
-      "avgOppXptsPg": 1.356,
-      "avgOppLvlXgd90": -0.07,
+      "avgOppXptsPg": 1.352,
+      "avgOppLvlXgd90": -0.09,
       "sosRank": 5
     },
     {
@@ -628,8 +628,8 @@
       "remAway": 7,
       "remTop6": 9,
       "remBot4": 5,
-      "avgOppXptsPg": 1.36,
-      "avgOppLvlXgd90": -0.01,
+      "avgOppXptsPg": 1.356,
+      "avgOppLvlXgd90": -0.02,
       "sosRank": 6
     },
     {
@@ -639,20 +639,9 @@
       "remAway": 6,
       "remTop6": 7,
       "remBot4": 4,
-      "avgOppXptsPg": 1.387,
-      "avgOppLvlXgd90": -0.04,
+      "avgOppXptsPg": 1.382,
+      "avgOppLvlXgd90": -0.06,
       "sosRank": 7
-    },
-    {
-      "team": "Churchill Brothers FC Goa",
-      "rem": 14,
-      "remHome": 6,
-      "remAway": 8,
-      "remTop6": 7,
-      "remBot4": 4,
-      "avgOppXptsPg": 1.4,
-      "avgOppLvlXgd90": 0.08,
-      "sosRank": 8
     },
     {
       "team": "FC Goa",
@@ -661,8 +650,19 @@
       "remAway": 8,
       "remTop6": 6,
       "remBot4": 4,
-      "avgOppXptsPg": 1.404,
-      "avgOppLvlXgd90": 0.02,
+      "avgOppXptsPg": 1.394,
+      "avgOppLvlXgd90": -0.02,
+      "sosRank": 8
+    },
+    {
+      "team": "Churchill Brothers FC Goa",
+      "rem": 14,
+      "remHome": 6,
+      "remAway": 8,
+      "remTop6": 7,
+      "remBot4": 4,
+      "avgOppXptsPg": 1.398,
+      "avgOppLvlXgd90": 0.05,
       "sosRank": 9
     },
     {
@@ -672,8 +672,8 @@
       "remAway": 9,
       "remTop6": 7,
       "remBot4": 5,
-      "avgOppXptsPg": 1.415,
-      "avgOppLvlXgd90": -0.01,
+      "avgOppXptsPg": 1.412,
+      "avgOppLvlXgd90": -0.03,
       "sosRank": 10
     },
     {
@@ -683,8 +683,8 @@
       "remAway": 4,
       "remTop6": 7,
       "remBot4": 4,
-      "avgOppXptsPg": 1.427,
-      "avgOppLvlXgd90": 0.06,
+      "avgOppXptsPg": 1.416,
+      "avgOppLvlXgd90": 0.03,
       "sosRank": 11
     },
     {
@@ -694,8 +694,8 @@
       "remAway": 7,
       "remTop6": 7,
       "remBot4": 4,
-      "avgOppXptsPg": 1.456,
-      "avgOppLvlXgd90": 0.08,
+      "avgOppXptsPg": 1.454,
+      "avgOppLvlXgd90": 0.05,
       "sosRank": 12
     },
     {
@@ -705,8 +705,8 @@
       "remAway": 10,
       "remTop6": 7,
       "remBot4": 3,
-      "avgOppXptsPg": 1.475,
-      "avgOppLvlXgd90": 0.17,
+      "avgOppXptsPg": 1.467,
+      "avgOppLvlXgd90": 0.13,
       "sosRank": 13
     }
   ],
@@ -732,6 +732,17 @@
       "npxgPerShot": 0.172,
       "npDelta": 2.71,
       "shotQual": 0.73
+    },
+    {
+      "player": "Borja Mart\u00ednez",
+      "team": "Bengaluru FC",
+      "npShots": 28,
+      "npGoals": 3,
+      "npxG": 4.03,
+      "npxGOT": 3.18,
+      "npxgPerShot": 0.144,
+      "npDelta": -1.03,
+      "shotQual": -0.85
     },
     {
       "player": "Ethyan Gonz\u00e1lez",
@@ -800,17 +811,6 @@
       "shotQual": 0.26
     },
     {
-      "player": "Borja Mart\u00ednez",
-      "team": "Bengaluru FC",
-      "npShots": 23,
-      "npGoals": 3,
-      "npxG": 2.89,
-      "npxGOT": 2.55,
-      "npxgPerShot": 0.126,
-      "npDelta": 0.11,
-      "shotQual": -0.34
-    },
-    {
       "player": "S. Guti\u00e9rrez",
       "team": "Churchill Brothers FC Goa",
       "npShots": 38,
@@ -833,6 +833,17 @@
       "shotQual": 1.78
     },
     {
+      "player": "M. Perovi\u0107",
+      "team": "Bengaluru FC",
+      "npShots": 16,
+      "npGoals": 3,
+      "npxG": 2.41,
+      "npxGOT": 2.55,
+      "npxgPerShot": 0.15,
+      "npDelta": 0.59,
+      "shotQual": 0.14
+    },
+    {
       "player": "Carlos Fortes",
       "team": "Sporting Club Delhi",
       "npShots": 10,
@@ -844,15 +855,15 @@
       "shotQual": -0.58
     },
     {
-      "player": "M. Perovi\u0107",
-      "team": "Bengaluru FC",
-      "npShots": 14,
-      "npGoals": 3,
-      "npxG": 2.26,
-      "npxGOT": 2.45,
-      "npxgPerShot": 0.161,
-      "npDelta": 0.74,
-      "shotQual": 0.19
+      "player": "Alfred Planas",
+      "team": "Punjab FC",
+      "npShots": 24,
+      "npGoals": 2,
+      "npxG": 2.36,
+      "npxGOT": 1.78,
+      "npxgPerShot": 0.098,
+      "npDelta": -0.36,
+      "shotQual": -0.58
     },
     {
       "player": "M. Nemil",
@@ -868,13 +879,13 @@
     {
       "player": "M. Bouli",
       "team": "Punjab FC",
-      "npShots": 19,
+      "npShots": 20,
       "npGoals": 4,
-      "npxG": 2.12,
+      "npxG": 2.15,
       "npxGOT": 3.34,
-      "npxgPerShot": 0.111,
-      "npDelta": 1.88,
-      "shotQual": 1.22
+      "npxgPerShot": 0.108,
+      "npDelta": 1.85,
+      "shotQual": 1.18
     },
     {
       "player": "Zothanpuia",
@@ -897,17 +908,6 @@
       "npxgPerShot": 0.105,
       "npDelta": 1.9,
       "shotQual": 0.93
-    },
-    {
-      "player": "Alfred Planas",
-      "team": "Punjab FC",
-      "npShots": 21,
-      "npGoals": 2,
-      "npxG": 2.08,
-      "npxGOT": 1.55,
-      "npxgPerShot": 0.099,
-      "npDelta": -0.08,
-      "shotQual": -0.53
     },
     {
       "player": "Ramon Tanque",
@@ -1075,6 +1075,17 @@
       "shotQual": -0.33
     },
     {
+      "player": "S. Varshneya",
+      "team": "Bengaluru FC",
+      "npShots": 16,
+      "npGoals": 1,
+      "npxG": 1.26,
+      "npxGOT": 1.38,
+      "npxgPerShot": 0.079,
+      "npDelta": -0.26,
+      "shotQual": 0.11
+    },
+    {
       "player": "\u00c1lex Vallejo",
       "team": "FC Goa",
       "npShots": 10,
@@ -1183,17 +1194,6 @@
       "npxgPerShot": 0.111,
       "npDelta": -1.0,
       "shotQual": -0.32
-    },
-    {
-      "player": "S. Varshneya",
-      "team": "Bengaluru FC",
-      "npShots": 12,
-      "npGoals": 1,
-      "npxG": 0.97,
-      "npxGOT": 1.38,
-      "npxgPerShot": 0.081,
-      "npDelta": 0.03,
-      "shotQual": 0.4
     },
     {
       "player": "L. Chhangte",
@@ -1361,6 +1361,17 @@
       "shotQual": 1.31
     },
     {
+      "player": "G. Singh",
+      "team": "Punjab FC",
+      "npShots": 7,
+      "npGoals": 1,
+      "npxG": 0.73,
+      "npxGOT": 0.93,
+      "npxgPerShot": 0.104,
+      "npDelta": 0.27,
+      "shotQual": 0.2
+    },
+    {
       "player": "F. Lallawmawma",
       "team": "Kerala Blasters FC",
       "npShots": 18,
@@ -1416,17 +1427,6 @@
       "shotQual": -0.32
     },
     {
-      "player": "G. Singh",
-      "team": "Punjab FC",
-      "npShots": 5,
-      "npGoals": 1,
-      "npxG": 0.69,
-      "npxGOT": 0.93,
-      "npxgPerShot": 0.138,
-      "npDelta": 0.31,
-      "shotQual": 0.24
-    },
-    {
       "player": "H. Jain",
       "team": "Mumbai City FC",
       "npShots": 6,
@@ -1436,6 +1436,17 @@
       "npxgPerShot": 0.116,
       "npDelta": -0.69,
       "shotQual": -0.27
+    },
+    {
+      "player": "K. Singh",
+      "team": "Punjab FC",
+      "npShots": 10,
+      "npGoals": 1,
+      "npxG": 0.68,
+      "npxGOT": 0.55,
+      "npxgPerShot": 0.068,
+      "npDelta": 0.32,
+      "shotQual": -0.13
     },
     {
       "player": "T. Dias",
@@ -1469,6 +1480,17 @@
       "npxgPerShot": 0.074,
       "npDelta": 1.33,
       "shotQual": 0.43
+    },
+    {
+      "player": "V. Venkatesh",
+      "team": "Bengaluru FC",
+      "npShots": 8,
+      "npGoals": 2,
+      "npxG": 0.66,
+      "npxGOT": 1.28,
+      "npxgPerShot": 0.083,
+      "npDelta": 1.34,
+      "shotQual": 0.62
     },
     {
       "player": "M. Yansane",
@@ -1592,6 +1614,17 @@
       "shotQual": 0.2
     },
     {
+      "player": "M. Koch",
+      "team": "Bengaluru FC",
+      "npShots": 3,
+      "npGoals": 1,
+      "npxG": 0.53,
+      "npxGOT": 0.46,
+      "npxgPerShot": 0.176,
+      "npDelta": 0.47,
+      "shotQual": -0.07
+    },
+    {
       "player": "S. Carvalho",
       "team": "FC Goa",
       "npShots": 3,
@@ -1623,17 +1656,6 @@
       "npxgPerShot": 0.042,
       "npDelta": -0.51,
       "shotQual": -0.43
-    },
-    {
-      "player": "V. Venkatesh",
-      "team": "Bengaluru FC",
-      "npShots": 6,
-      "npGoals": 2,
-      "npxG": 0.5,
-      "npxGOT": 1.28,
-      "npxgPerShot": 0.084,
-      "npDelta": 1.5,
-      "shotQual": 0.77
     },
     {
       "player": "S. Jhingan",
@@ -1689,17 +1711,6 @@
       "npxgPerShot": 0.039,
       "npDelta": -0.43,
       "shotQual": -0.13
-    },
-    {
-      "player": "M. Koch",
-      "team": "Bengaluru FC",
-      "npShots": 2,
-      "npGoals": 1,
-      "npxG": 0.42,
-      "npxGOT": 0.46,
-      "npxgPerShot": 0.209,
-      "npDelta": 0.58,
-      "shotQual": 0.04
     },
     {
       "player": "Prakadeswaran S",
@@ -1854,17 +1865,6 @@
       "npxgPerShot": 0.087,
       "npDelta": -0.35,
       "shotQual": -0.35
-    },
-    {
-      "player": "K. Singh",
-      "team": "Punjab FC",
-      "npShots": 7,
-      "npGoals": 1,
-      "npxG": 0.34,
-      "npxGOT": 0.5,
-      "npxgPerShot": 0.048,
-      "npDelta": 0.66,
-      "shotQual": 0.17
     },
     {
       "player": "T. Singh",
@@ -2252,6 +2252,17 @@
       "shotQual": -0.06
     },
     {
+      "player": "Shivaldo Singh",
+      "team": "Bengaluru FC",
+      "npShots": 4,
+      "npGoals": 0,
+      "npxG": 0.1,
+      "npxGOT": 0.0,
+      "npxgPerShot": 0.024,
+      "npDelta": -0.1,
+      "shotQual": -0.1
+    },
+    {
       "player": "W. Vaz",
       "team": "Inter Kashi FC",
       "npShots": 5,
@@ -2298,11 +2309,11 @@
     {
       "keeper": "Gurpreet Singh Sandhu",
       "team": "Bengaluru FC",
-      "shotsFaced": 32,
-      "xgotFaced": 8.99,
+      "shotsFaced": 34,
+      "xgotFaced": 9.27,
       "goalsConceded": 7,
-      "goalsPrevented": 1.99,
-      "savePct": 78.1
+      "goalsPrevented": 2.27,
+      "savePct": 79.4
     },
     {
       "keeper": "Gurmeet Singh",
