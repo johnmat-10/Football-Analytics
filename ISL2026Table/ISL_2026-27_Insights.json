@@ -1,5 +1,5 @@
 {
-  "matchesProcessed": 59,
+  "matchesProcessed": 60,
   "gameState": [
     {
       "team": "Bengaluru FC",
@@ -182,6 +182,24 @@
       "trlXgd90": 0.39
     },
     {
+      "team": "Mumbai City FC",
+      "leadMin": 210.1,
+      "lvlMin": 498.8,
+      "trlMin": 276.0,
+      "leadPct": 21.3,
+      "lvlPct": 50.6,
+      "trlPct": 28.0,
+      "lvlXg90": 1.14,
+      "lvlXga90": 1.22,
+      "lvlXgd90": -0.08,
+      "leadXg90": 0.87,
+      "leadXga90": 1.4,
+      "leadXgd90": -0.53,
+      "trlXg90": 0.95,
+      "trlXga90": 1.36,
+      "trlXgd90": -0.41
+    },
+    {
       "team": "Odisha FC",
       "leadMin": 40.0,
       "lvlMin": 494.5,
@@ -200,40 +218,22 @@
       "trlXgd90": 0.27
     },
     {
-      "team": "Mumbai City FC",
-      "leadMin": 151.6,
-      "lvlMin": 460.9,
-      "trlMin": 276.0,
-      "leadPct": 17.1,
-      "lvlPct": 51.9,
-      "trlPct": 31.1,
-      "lvlXg90": 1.16,
-      "lvlXga90": 1.13,
-      "lvlXgd90": 0.03,
-      "leadXg90": 1.04,
-      "leadXga90": 1.76,
-      "leadXgd90": -0.72,
-      "trlXg90": 0.95,
-      "trlXga90": 1.36,
-      "trlXgd90": -0.41
-    },
-    {
       "team": "Inter Kashi FC",
       "leadMin": 0.0,
-      "lvlMin": 340.2,
-      "trlMin": 551.1,
+      "lvlMin": 378.1,
+      "trlMin": 609.6,
       "leadPct": 0.0,
-      "lvlPct": 38.2,
-      "trlPct": 61.8,
-      "lvlXg90": 0.13,
-      "lvlXga90": 1.37,
-      "lvlXgd90": -1.24,
+      "lvlPct": 38.3,
+      "trlPct": 61.7,
+      "lvlXg90": 0.34,
+      "lvlXga90": 1.32,
+      "lvlXgd90": -0.98,
       "leadXg90": null,
       "leadXga90": null,
       "leadXgd90": null,
-      "trlXg90": 0.41,
-      "trlXga90": 1.94,
-      "trlXgd90": -1.53
+      "trlXg90": 0.42,
+      "trlXga90": 1.79,
+      "trlXgd90": -1.37
     }
   ],
   "chanceSources": [
@@ -358,6 +358,18 @@
       "penaltyAgst": 1.58
     },
     {
+      "team": "Mumbai City FC",
+      "mp": 10,
+      "openPlayFor": 6.68,
+      "setPieceFor": 2.96,
+      "counterFor": 0.07,
+      "penaltyFor": 1.58,
+      "openPlayAgst": 8.87,
+      "setPieceAgst": 2.2,
+      "counterAgst": 2.32,
+      "penaltyAgst": 0.79
+    },
+    {
       "team": "Odisha FC",
       "mp": 8,
       "openPlayFor": 6.01,
@@ -370,26 +382,14 @@
       "penaltyAgst": 0.79
     },
     {
-      "team": "Mumbai City FC",
-      "mp": 9,
-      "openPlayFor": 6.36,
-      "setPieceFor": 2.61,
-      "counterFor": 0.07,
-      "penaltyFor": 1.58,
-      "openPlayAgst": 7.74,
-      "setPieceAgst": 2.09,
-      "counterAgst": 2.32,
-      "penaltyAgst": 0.79
-    },
-    {
       "team": "Inter Kashi FC",
-      "mp": 9,
-      "openPlayFor": 2.49,
-      "setPieceFor": 0.45,
+      "mp": 10,
+      "openPlayFor": 3.62,
+      "setPieceFor": 0.56,
       "counterFor": 0.07,
       "penaltyFor": 0.0,
-      "openPlayAgst": 12.57,
-      "setPieceAgst": 1.84,
+      "openPlayAgst": 12.88,
+      "setPieceAgst": 2.19,
       "counterAgst": 1.05,
       "penaltyAgst": 1.58
     }
@@ -526,6 +526,19 @@
       "bigChancesAgst": 22
     },
     {
+      "team": "Mumbai City FC",
+      "mp": 10,
+      "npShotsPg": 13.5,
+      "npxgPerShot": 0.072,
+      "npxgotPerShot": 0.042,
+      "bigChances": 9,
+      "bigChancesScored": 2,
+      "bigChancesMissed": 7,
+      "npShotsAgstPg": 15.1,
+      "npxgaPerShot": 0.089,
+      "bigChancesAgst": 15
+    },
+    {
       "team": "Odisha FC",
       "mp": 8,
       "npShotsPg": 14.0,
@@ -539,29 +552,16 @@
       "bigChancesAgst": 16
     },
     {
-      "team": "Mumbai City FC",
-      "mp": 9,
-      "npShotsPg": 13.7,
-      "npxgPerShot": 0.074,
-      "npxgotPerShot": 0.042,
-      "bigChances": 9,
-      "bigChancesScored": 2,
-      "bigChancesMissed": 7,
-      "npShotsAgstPg": 16.2,
-      "npxgaPerShot": 0.083,
-      "bigChancesAgst": 14
-    },
-    {
       "team": "Inter Kashi FC",
-      "mp": 9,
-      "npShotsPg": 6.6,
-      "npxgPerShot": 0.051,
-      "npxgotPerShot": 0.054,
-      "bigChances": 3,
+      "mp": 10,
+      "npShotsPg": 6.4,
+      "npxgPerShot": 0.066,
+      "npxgotPerShot": 0.05,
+      "bigChances": 4,
       "bigChancesScored": 1,
-      "bigChancesMissed": 2,
-      "npShotsAgstPg": 17.7,
-      "npxgaPerShot": 0.097,
+      "bigChancesMissed": 3,
+      "npShotsAgstPg": 17.1,
+      "npxgaPerShot": 0.094,
       "bigChancesAgst": 15
     }
   ],
@@ -573,8 +573,8 @@
       "remAway": 8,
       "remTop6": 6,
       "remBot4": 6,
-      "avgOppXptsPg": 1.26,
-      "avgOppLvlXgd90": -0.2,
+      "avgOppXptsPg": 1.274,
+      "avgOppLvlXgd90": -0.17,
       "sosRank": 1
     },
     {
@@ -584,20 +584,9 @@
       "remAway": 8,
       "remTop6": 5,
       "remBot4": 5,
-      "avgOppXptsPg": 1.296,
-      "avgOppLvlXgd90": -0.13,
+      "avgOppXptsPg": 1.304,
+      "avgOppLvlXgd90": -0.12,
       "sosRank": 2
-    },
-    {
-      "team": "Mumbai City FC",
-      "rem": 15,
-      "remHome": 9,
-      "remAway": 6,
-      "remTop6": 7,
-      "remBot4": 5,
-      "avgOppXptsPg": 1.313,
-      "avgOppLvlXgd90": -0.13,
-      "sosRank": 3
     },
     {
       "team": "Punjab FC",
@@ -606,9 +595,9 @@
       "remAway": 6,
       "remTop6": 8,
       "remBot4": 5,
-      "avgOppXptsPg": 1.338,
-      "avgOppLvlXgd90": -0.06,
-      "sosRank": 4
+      "avgOppXptsPg": 1.352,
+      "avgOppLvlXgd90": -0.04,
+      "sosRank": 3
     },
     {
       "team": "Mohun Bagan Super Giant",
@@ -617,9 +606,9 @@
       "remAway": 6,
       "remTop6": 7,
       "remBot4": 4,
-      "avgOppXptsPg": 1.348,
-      "avgOppLvlXgd90": -0.06,
-      "sosRank": 5
+      "avgOppXptsPg": 1.356,
+      "avgOppLvlXgd90": -0.05,
+      "sosRank": 4
     },
     {
       "team": "NorthEast United FC",
@@ -628,9 +617,9 @@
       "remAway": 9,
       "remTop6": 5,
       "remBot4": 5,
-      "avgOppXptsPg": 1.349,
+      "avgOppXptsPg": 1.356,
       "avgOppLvlXgd90": -0.07,
-      "sosRank": 6
+      "sosRank": 5
     },
     {
       "team": "East Bengal FC",
@@ -639,8 +628,19 @@
       "remAway": 7,
       "remTop6": 9,
       "remBot4": 5,
-      "avgOppXptsPg": 1.353,
+      "avgOppXptsPg": 1.36,
       "avgOppLvlXgd90": -0.01,
+      "sosRank": 6
+    },
+    {
+      "team": "Mumbai City FC",
+      "rem": 14,
+      "remHome": 8,
+      "remAway": 6,
+      "remTop6": 7,
+      "remBot4": 4,
+      "avgOppXptsPg": 1.387,
+      "avgOppLvlXgd90": -0.04,
       "sosRank": 7
     },
     {
@@ -650,8 +650,8 @@
       "remAway": 8,
       "remTop6": 7,
       "remBot4": 4,
-      "avgOppXptsPg": 1.392,
-      "avgOppLvlXgd90": 0.07,
+      "avgOppXptsPg": 1.4,
+      "avgOppLvlXgd90": 0.08,
       "sosRank": 8
     },
     {
@@ -661,8 +661,8 @@
       "remAway": 8,
       "remTop6": 6,
       "remBot4": 4,
-      "avgOppXptsPg": 1.397,
-      "avgOppLvlXgd90": 0.01,
+      "avgOppXptsPg": 1.404,
+      "avgOppLvlXgd90": 0.02,
       "sosRank": 9
     },
     {
@@ -672,8 +672,8 @@
       "remAway": 9,
       "remTop6": 7,
       "remBot4": 5,
-      "avgOppXptsPg": 1.409,
-      "avgOppLvlXgd90": -0.02,
+      "avgOppXptsPg": 1.415,
+      "avgOppLvlXgd90": -0.01,
       "sosRank": 10
     },
     {
@@ -683,8 +683,8 @@
       "remAway": 4,
       "remTop6": 7,
       "remBot4": 4,
-      "avgOppXptsPg": 1.42,
-      "avgOppLvlXgd90": 0.05,
+      "avgOppXptsPg": 1.427,
+      "avgOppLvlXgd90": 0.06,
       "sosRank": 11
     },
     {
@@ -694,18 +694,18 @@
       "remAway": 7,
       "remTop6": 7,
       "remBot4": 4,
-      "avgOppXptsPg": 1.449,
-      "avgOppLvlXgd90": 0.07,
+      "avgOppXptsPg": 1.456,
+      "avgOppLvlXgd90": 0.08,
       "sosRank": 12
     },
     {
       "team": "Inter Kashi FC",
-      "rem": 15,
+      "rem": 14,
       "remHome": 4,
-      "remAway": 11,
+      "remAway": 10,
       "remTop6": 7,
-      "remBot4": 4,
-      "avgOppXptsPg": 1.454,
+      "remBot4": 3,
+      "avgOppXptsPg": 1.475,
       "avgOppLvlXgd90": 0.17,
       "sosRank": 13
     }
@@ -877,6 +877,17 @@
       "shotQual": 1.22
     },
     {
+      "player": "Zothanpuia",
+      "team": "Mumbai City FC",
+      "npShots": 28,
+      "npGoals": 1,
+      "npxG": 2.11,
+      "npxGOT": 0.8,
+      "npxgPerShot": 0.075,
+      "npDelta": -1.11,
+      "shotQual": -1.3
+    },
+    {
       "player": "Dani Ram\u00edrez",
       "team": "East Bengal FC",
       "npShots": 20,
@@ -886,17 +897,6 @@
       "npxgPerShot": 0.105,
       "npDelta": 1.9,
       "shotQual": 0.93
-    },
-    {
-      "player": "Zothanpuia",
-      "team": "Mumbai City FC",
-      "npShots": 27,
-      "npGoals": 1,
-      "npxG": 2.09,
-      "npxGOT": 0.8,
-      "npxgPerShot": 0.077,
-      "npDelta": -1.09,
-      "shotQual": -1.29
     },
     {
       "player": "Alfred Planas",
@@ -954,6 +954,17 @@
       "shotQual": 0.59
     },
     {
+      "player": "W. Jord\u00e1n",
+      "team": "Mumbai City FC",
+      "npShots": 19,
+      "npGoals": 1,
+      "npxG": 1.65,
+      "npxGOT": 0.96,
+      "npxgPerShot": 0.087,
+      "npDelta": -0.65,
+      "shotQual": -0.69
+    },
+    {
       "player": "Antonio Moyano",
       "team": "NorthEast United FC",
       "npShots": 18,
@@ -1009,6 +1020,17 @@
       "shotQual": -0.14
     },
     {
+      "player": "A. Chhikara",
+      "team": "Inter Kashi FC",
+      "npShots": 10,
+      "npGoals": 0,
+      "npxG": 1.47,
+      "npxGOT": 0.43,
+      "npxgPerShot": 0.147,
+      "npDelta": -1.47,
+      "shotQual": -1.04
+    },
+    {
       "player": "A. Mehta",
       "team": "Sporting Club Delhi",
       "npShots": 5,
@@ -1062,17 +1084,6 @@
       "npxgPerShot": 0.126,
       "npDelta": -0.26,
       "shotQual": -0.47
-    },
-    {
-      "player": "W. Jord\u00e1n",
-      "team": "Mumbai City FC",
-      "npShots": 14,
-      "npGoals": 1,
-      "npxG": 1.23,
-      "npxGOT": 0.83,
-      "npxgPerShot": 0.088,
-      "npDelta": -0.23,
-      "shotQual": -0.4
     },
     {
       "player": "N. Stojanovi\u0107",
@@ -1317,6 +1328,17 @@
       "shotQual": -0.12
     },
     {
+      "player": "B. Fernandes",
+      "team": "Mumbai City FC",
+      "npShots": 10,
+      "npGoals": 0,
+      "npxG": 0.77,
+      "npxGOT": 1.16,
+      "npxgPerShot": 0.077,
+      "npDelta": -0.77,
+      "shotQual": 0.39
+    },
+    {
       "player": "D. Salou",
       "team": "Churchill Brothers FC Goa",
       "npShots": 9,
@@ -1359,17 +1381,6 @@
       "npxgPerShot": 0.081,
       "npDelta": 0.27,
       "shotQual": 0.28
-    },
-    {
-      "player": "B. Fernandes",
-      "team": "Mumbai City FC",
-      "npShots": 9,
-      "npGoals": 0,
-      "npxG": 0.73,
-      "npxGOT": 1.08,
-      "npxgPerShot": 0.081,
-      "npDelta": -0.73,
-      "shotQual": 0.35
     },
     {
       "player": "R. Shabong",
@@ -1493,6 +1504,17 @@
       "shotQual": -0.51
     },
     {
+      "player": "F. Choudhary",
+      "team": "Mumbai City FC",
+      "npShots": 11,
+      "npGoals": 0,
+      "npxG": 0.6,
+      "npxGOT": 0.15,
+      "npxgPerShot": 0.055,
+      "npDelta": -0.6,
+      "shotQual": -0.45
+    },
+    {
       "player": "A. Loba",
       "team": "East Bengal FC",
       "npShots": 4,
@@ -1524,17 +1546,6 @@
       "npxgPerShot": 0.096,
       "npDelta": -0.58,
       "shotQual": -0.58
-    },
-    {
-      "player": "F. Choudhary",
-      "team": "Mumbai City FC",
-      "npShots": 10,
-      "npGoals": 0,
-      "npxG": 0.57,
-      "npxGOT": 0.08,
-      "npxgPerShot": 0.057,
-      "npDelta": -0.57,
-      "shotQual": -0.49
     },
     {
       "player": "F. Feuillassier",
@@ -1570,17 +1581,6 @@
       "shotQual": -0.48
     },
     {
-      "player": "A. Chhikara",
-      "team": "Inter Kashi FC",
-      "npShots": 8,
-      "npGoals": 0,
-      "npxG": 0.54,
-      "npxGOT": 0.43,
-      "npxgPerShot": 0.067,
-      "npDelta": -0.54,
-      "shotQual": -0.11
-    },
-    {
       "player": "L. Khawlhring",
       "team": "Odisha FC",
       "npShots": 9,
@@ -1601,6 +1601,17 @@
       "npxgPerShot": 0.174,
       "npDelta": -0.52,
       "shotQual": -0.52
+    },
+    {
+      "player": "J. Singh",
+      "team": "Inter Kashi FC",
+      "npShots": 7,
+      "npGoals": 1,
+      "npxG": 0.51,
+      "npxGOT": 0.59,
+      "npxgPerShot": 0.073,
+      "npDelta": 0.49,
+      "shotQual": 0.08
     },
     {
       "player": "I. Vanlalruatfela",
@@ -1649,13 +1660,24 @@
     {
       "player": "A. Singh",
       "team": "Inter Kashi FC",
-      "npShots": 1,
+      "npShots": 2,
       "npGoals": 0,
-      "npxG": 0.44,
-      "npxGOT": 0.0,
-      "npxgPerShot": 0.444,
-      "npDelta": -0.44,
-      "shotQual": -0.44
+      "npxG": 0.46,
+      "npxGOT": 0.01,
+      "npxgPerShot": 0.229,
+      "npDelta": -0.46,
+      "shotQual": -0.45
+    },
+    {
+      "player": "A. Mishra",
+      "team": "Mumbai City FC",
+      "npShots": 8,
+      "npGoals": 0,
+      "npxG": 0.43,
+      "npxGOT": 0.16,
+      "npxgPerShot": 0.054,
+      "npDelta": -0.43,
+      "shotQual": -0.28
     },
     {
       "player": "N. Ninkovi\u0107",
@@ -1691,17 +1713,6 @@
       "shotQual": -0.21
     },
     {
-      "player": "A. Mishra",
-      "team": "Mumbai City FC",
-      "npShots": 7,
-      "npGoals": 0,
-      "npxG": 0.41,
-      "npxGOT": 0.16,
-      "npxgPerShot": 0.059,
-      "npDelta": -0.41,
-      "shotQual": -0.26
-    },
-    {
       "player": "L. Chawngthu",
       "team": "Chennaiyin FC",
       "npShots": 5,
@@ -1722,6 +1733,17 @@
       "npxgPerShot": 0.04,
       "npDelta": -0.4,
       "shotQual": -0.4
+    },
+    {
+      "player": "Noufal PN",
+      "team": "Mumbai City FC",
+      "npShots": 10,
+      "npGoals": 1,
+      "npxG": 0.38,
+      "npxGOT": 0.54,
+      "npxgPerShot": 0.038,
+      "npDelta": 0.62,
+      "shotQual": 0.17
     },
     {
       "player": "J. Okoro",
@@ -1812,6 +1834,17 @@
       "shotQual": 1.3
     },
     {
+      "player": "S. Passi",
+      "team": "Inter Kashi FC",
+      "npShots": 6,
+      "npGoals": 1,
+      "npxG": 0.35,
+      "npxGOT": 1.01,
+      "npxgPerShot": 0.058,
+      "npDelta": 0.65,
+      "shotQual": 0.66
+    },
+    {
       "player": "S. Abdul Samad",
       "team": "Mohun Bagan Super Giant",
       "npShots": 4,
@@ -1843,28 +1876,6 @@
       "npxgPerShot": 0.037,
       "npDelta": 0.66,
       "shotQual": 0.15
-    },
-    {
-      "player": "Noufal PN",
-      "team": "Mumbai City FC",
-      "npShots": 9,
-      "npGoals": 0,
-      "npxG": 0.34,
-      "npxGOT": 0.29,
-      "npxgPerShot": 0.038,
-      "npDelta": -0.34,
-      "shotQual": -0.05
-    },
-    {
-      "player": "J. Singh",
-      "team": "Inter Kashi FC",
-      "npShots": 6,
-      "npGoals": 1,
-      "npxG": 0.33,
-      "npxGOT": 0.59,
-      "npxgPerShot": 0.055,
-      "npDelta": 0.67,
-      "shotQual": 0.26
     },
     {
       "player": "L. Fanai",
@@ -2032,17 +2043,6 @@
       "shotQual": 0.29
     },
     {
-      "player": "S. Passi",
-      "team": "Inter Kashi FC",
-      "npShots": 5,
-      "npGoals": 1,
-      "npxG": 0.24,
-      "npxGOT": 1.01,
-      "npxgPerShot": 0.048,
-      "npDelta": 0.76,
-      "shotQual": 0.77
-    },
-    {
       "player": "M. Nickson",
       "team": "NorthEast United FC",
       "npShots": 4,
@@ -2107,6 +2107,17 @@
       "npxgPerShot": 0.039,
       "npDelta": -0.2,
       "shotQual": -0.11
+    },
+    {
+      "player": "Sergio Llamas",
+      "team": "Mumbai City FC",
+      "npShots": 5,
+      "npGoals": 0,
+      "npxG": 0.19,
+      "npxGOT": 0.03,
+      "npxgPerShot": 0.038,
+      "npDelta": -0.19,
+      "shotQual": -0.16
     },
     {
       "player": "L. Chungnunga",
@@ -2206,17 +2217,6 @@
       "npxgPerShot": 0.036,
       "npDelta": -0.14,
       "shotQual": -0.14
-    },
-    {
-      "player": "Sergio Llamas",
-      "team": "Mumbai City FC",
-      "npShots": 4,
-      "npGoals": 0,
-      "npxG": 0.13,
-      "npxGOT": 0.03,
-      "npxgPerShot": 0.033,
-      "npDelta": -0.13,
-      "shotQual": -0.1
     },
     {
       "player": "K. Fernandes",
@@ -2370,11 +2370,11 @@
     {
       "keeper": "Ashish Sibi",
       "team": "Mumbai City FC",
-      "shotsFaced": 26,
-      "xgotFaced": 8.78,
+      "shotsFaced": 27,
+      "xgotFaced": 8.79,
       "goalsConceded": 10,
-      "goalsPrevented": -1.22,
-      "savePct": 61.5
+      "goalsPrevented": -1.21,
+      "savePct": 63.0
     },
     {
       "keeper": "Prabhsukhan Singh Gill",
@@ -2413,15 +2413,6 @@
       "savePct": 58.3
     },
     {
-      "keeper": "Albino Gomes",
-      "team": "Inter Kashi FC",
-      "shotsFaced": 45,
-      "xgotFaced": 14.23,
-      "goalsConceded": 18,
-      "goalsPrevented": -3.77,
-      "savePct": 60.0
-    },
-    {
       "keeper": "Sayad Kadir",
       "team": "Churchill Brothers FC Goa",
       "shotsFaced": 36,
@@ -2429,6 +2420,15 @@
       "goalsConceded": 13,
       "goalsPrevented": -3.89,
       "savePct": 63.9
+    },
+    {
+      "keeper": "Albino Gomes",
+      "team": "Inter Kashi FC",
+      "shotsFaced": 49,
+      "xgotFaced": 14.77,
+      "goalsConceded": 19,
+      "goalsPrevented": -4.23,
+      "savePct": 61.2
     },
     {
       "keeper": "Bob Raj",
