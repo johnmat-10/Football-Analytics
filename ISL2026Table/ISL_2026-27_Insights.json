@@ -1,5 +1,5 @@
 {
-  "matchesProcessed": 61,
+  "matchesProcessed": 62,
   "gameState": [
     {
       "team": "Bengaluru FC",
@@ -22,20 +22,20 @@
     {
       "team": "Mohun Bagan Super Giant",
       "leadMin": 288.4,
-      "lvlMin": 555.2,
-      "trlMin": 154.6,
-      "leadPct": 28.9,
-      "lvlPct": 55.6,
-      "trlPct": 15.5,
-      "lvlXg90": 1.49,
-      "lvlXga90": 0.92,
-      "lvlXgd90": 0.57,
+      "lvlMin": 561.4,
+      "trlMin": 253.7,
+      "leadPct": 26.1,
+      "lvlPct": 50.9,
+      "trlPct": 23.0,
+      "lvlXg90": 1.47,
+      "lvlXga90": 0.95,
+      "lvlXgd90": 0.52,
       "leadXg90": 1.0,
       "leadXga90": 1.15,
       "leadXgd90": -0.15,
-      "trlXg90": 1.1,
-      "trlXga90": 0.45,
-      "trlXgd90": 0.65
+      "trlXg90": 1.28,
+      "trlXga90": 0.67,
+      "trlXgd90": 0.61
     },
     {
       "team": "NorthEast United FC",
@@ -75,18 +75,18 @@
     },
     {
       "team": "FC Goa",
-      "leadMin": 246.2,
-      "lvlMin": 456.3,
+      "leadMin": 345.2,
+      "lvlMin": 462.5,
       "trlMin": 199.6,
-      "leadPct": 27.3,
-      "lvlPct": 50.6,
-      "trlPct": 22.1,
-      "lvlXg90": 0.82,
-      "lvlXga90": 0.88,
-      "lvlXgd90": -0.06,
-      "leadXg90": 1.19,
-      "leadXga90": 1.64,
-      "leadXgd90": -0.45,
+      "leadPct": 34.3,
+      "lvlPct": 45.9,
+      "trlPct": 19.8,
+      "lvlXg90": 0.86,
+      "lvlXga90": 0.87,
+      "lvlXgd90": -0.01,
+      "leadXg90": 1.14,
+      "leadXga90": 1.61,
+      "leadXgd90": -0.47,
       "trlXg90": 1.69,
       "trlXga90": 0.48,
       "trlXgd90": 1.21
@@ -251,14 +251,14 @@
     },
     {
       "team": "Mohun Bagan Super Giant",
-      "mp": 10,
-      "openPlayFor": 10.5,
-      "setPieceFor": 2.71,
-      "counterFor": 1.06,
+      "mp": 11,
+      "openPlayFor": 11.98,
+      "setPieceFor": 2.9,
+      "counterFor": 1.1,
       "penaltyFor": 0.0,
-      "openPlayAgst": 7.25,
-      "setPieceAgst": 1.75,
-      "counterAgst": 0.37,
+      "openPlayAgst": 8.28,
+      "setPieceAgst": 1.93,
+      "counterAgst": 0.53,
       "penaltyAgst": 0.79
     },
     {
@@ -287,14 +287,14 @@
     },
     {
       "team": "FC Goa",
-      "mp": 9,
-      "openPlayFor": 7.62,
-      "setPieceFor": 1.82,
-      "counterFor": 1.75,
+      "mp": 10,
+      "openPlayFor": 8.65,
+      "setPieceFor": 2.0,
+      "counterFor": 1.9,
       "penaltyFor": 0.0,
-      "openPlayAgst": 6.67,
-      "setPieceAgst": 1.3,
-      "counterAgst": 0.47,
+      "openPlayAgst": 8.14,
+      "setPieceAgst": 1.49,
+      "counterAgst": 0.51,
       "penaltyAgst": 1.58
     },
     {
@@ -410,16 +410,16 @@
     },
     {
       "team": "Mohun Bagan Super Giant",
-      "mp": 10,
-      "npShotsPg": 19.1,
+      "mp": 11,
+      "npShotsPg": 19.3,
       "npxgPerShot": 0.075,
-      "npxgotPerShot": 0.087,
-      "bigChances": 16,
-      "bigChancesScored": 8,
-      "bigChancesMissed": 8,
-      "npShotsAgstPg": 15.2,
-      "npxgaPerShot": 0.062,
-      "bigChancesAgst": 11
+      "npxgotPerShot": 0.083,
+      "bigChances": 19,
+      "bigChancesScored": 9,
+      "bigChancesMissed": 10,
+      "npShotsAgstPg": 15.3,
+      "npxgaPerShot": 0.064,
+      "bigChancesAgst": 14
     },
     {
       "team": "NorthEast United FC",
@@ -449,16 +449,16 @@
     },
     {
       "team": "FC Goa",
-      "mp": 9,
-      "npShotsPg": 14.8,
+      "mp": 10,
+      "npShotsPg": 14.9,
       "npxgPerShot": 0.084,
-      "npxgotPerShot": 0.087,
-      "bigChances": 22,
-      "bigChancesScored": 12,
-      "bigChancesMissed": 10,
-      "npShotsAgstPg": 11.9,
+      "npxgotPerShot": 0.089,
+      "bigChances": 25,
+      "bigChancesScored": 13,
+      "bigChancesMissed": 12,
+      "npShotsAgstPg": 12.8,
       "npxgaPerShot": 0.079,
-      "bigChancesAgst": 7
+      "bigChancesAgst": 10
     },
     {
       "team": "Kerala Blasters FC",
@@ -573,7 +573,7 @@
       "remAway": 8,
       "remTop6": 6,
       "remBot4": 6,
-      "avgOppXptsPg": 1.258,
+      "avgOppXptsPg": 1.254,
       "avgOppLvlXgd90": -0.22,
       "sosRank": 1
     },
@@ -584,7 +584,7 @@
       "remAway": 8,
       "remTop6": 5,
       "remBot4": 5,
-      "avgOppXptsPg": 1.299,
+      "avgOppXptsPg": 1.296,
       "avgOppLvlXgd90": -0.14,
       "sosRank": 2
     },
@@ -595,18 +595,18 @@
       "remAway": 5,
       "remTop6": 7,
       "remBot4": 5,
-      "avgOppXptsPg": 1.322,
-      "avgOppLvlXgd90": -0.14,
+      "avgOppXptsPg": 1.317,
+      "avgOppLvlXgd90": -0.13,
       "sosRank": 3
     },
     {
       "team": "Mohun Bagan Super Giant",
-      "rem": 14,
+      "rem": 13,
       "remHome": 8,
-      "remAway": 6,
-      "remTop6": 7,
+      "remAway": 5,
+      "remTop6": 6,
       "remBot4": 4,
-      "avgOppXptsPg": 1.352,
+      "avgOppXptsPg": 1.333,
       "avgOppLvlXgd90": -0.07,
       "sosRank": 4
     },
@@ -617,7 +617,7 @@
       "remAway": 9,
       "remTop6": 5,
       "remBot4": 5,
-      "avgOppXptsPg": 1.352,
+      "avgOppXptsPg": 1.348,
       "avgOppLvlXgd90": -0.09,
       "sosRank": 5
     },
@@ -628,9 +628,20 @@
       "remAway": 7,
       "remTop6": 9,
       "remBot4": 5,
-      "avgOppXptsPg": 1.356,
+      "avgOppXptsPg": 1.352,
       "avgOppLvlXgd90": -0.02,
       "sosRank": 6
+    },
+    {
+      "team": "FC Goa",
+      "rem": 14,
+      "remHome": 6,
+      "remAway": 8,
+      "remTop6": 5,
+      "remBot4": 4,
+      "avgOppXptsPg": 1.368,
+      "avgOppLvlXgd90": -0.06,
+      "sosRank": 7
     },
     {
       "team": "Mumbai City FC",
@@ -639,19 +650,8 @@
       "remAway": 6,
       "remTop6": 7,
       "remBot4": 4,
-      "avgOppXptsPg": 1.382,
+      "avgOppXptsPg": 1.379,
       "avgOppLvlXgd90": -0.06,
-      "sosRank": 7
-    },
-    {
-      "team": "FC Goa",
-      "rem": 15,
-      "remHome": 7,
-      "remAway": 8,
-      "remTop6": 6,
-      "remBot4": 4,
-      "avgOppXptsPg": 1.394,
-      "avgOppLvlXgd90": -0.02,
       "sosRank": 8
     },
     {
@@ -661,7 +661,7 @@
       "remAway": 8,
       "remTop6": 7,
       "remBot4": 4,
-      "avgOppXptsPg": 1.398,
+      "avgOppXptsPg": 1.394,
       "avgOppLvlXgd90": 0.05,
       "sosRank": 9
     },
@@ -672,7 +672,7 @@
       "remAway": 9,
       "remTop6": 7,
       "remBot4": 5,
-      "avgOppXptsPg": 1.412,
+      "avgOppXptsPg": 1.409,
       "avgOppLvlXgd90": -0.03,
       "sosRank": 10
     },
@@ -683,7 +683,7 @@
       "remAway": 4,
       "remTop6": 7,
       "remBot4": 4,
-      "avgOppXptsPg": 1.416,
+      "avgOppXptsPg": 1.413,
       "avgOppLvlXgd90": 0.03,
       "sosRank": 11
     },
@@ -694,7 +694,7 @@
       "remAway": 7,
       "remTop6": 7,
       "remBot4": 4,
-      "avgOppXptsPg": 1.454,
+      "avgOppXptsPg": 1.449,
       "avgOppLvlXgd90": 0.05,
       "sosRank": 12
     },
@@ -705,7 +705,7 @@
       "remAway": 10,
       "remTop6": 7,
       "remBot4": 3,
-      "avgOppXptsPg": 1.467,
+      "avgOppXptsPg": 1.463,
       "avgOppLvlXgd90": 0.13,
       "sosRank": 13
     }
@@ -725,13 +725,13 @@
     {
       "player": "Chiki",
       "team": "FC Goa",
-      "npShots": 25,
-      "npGoals": 7,
-      "npxG": 4.29,
-      "npxGOT": 5.02,
-      "npxgPerShot": 0.172,
-      "npDelta": 2.71,
-      "shotQual": 0.73
+      "npShots": 29,
+      "npGoals": 8,
+      "npxG": 4.95,
+      "npxGOT": 6.09,
+      "npxgPerShot": 0.171,
+      "npDelta": 3.05,
+      "shotQual": 1.14
     },
     {
       "player": "Borja Mart\u00ednez",
@@ -811,6 +811,17 @@
       "shotQual": 0.26
     },
     {
+      "player": "L. Erwin",
+      "team": "Mohun Bagan Super Giant",
+      "npShots": 40,
+      "npGoals": 3,
+      "npxG": 2.94,
+      "npxGOT": 4.69,
+      "npxgPerShot": 0.073,
+      "npDelta": 0.06,
+      "shotQual": 1.75
+    },
+    {
       "player": "S. Guti\u00e9rrez",
       "team": "Churchill Brothers FC Goa",
       "npShots": 38,
@@ -820,17 +831,6 @@
       "npxgPerShot": 0.075,
       "npDelta": 1.14,
       "shotQual": -0.09
-    },
-    {
-      "player": "L. Erwin",
-      "team": "Mohun Bagan Super Giant",
-      "npShots": 35,
-      "npGoals": 3,
-      "npxG": 2.8,
-      "npxGOT": 4.58,
-      "npxgPerShot": 0.08,
-      "npDelta": 0.2,
-      "shotQual": 1.78
     },
     {
       "player": "M. Perovi\u0107",
@@ -868,13 +868,13 @@
     {
       "player": "M. Nemil",
       "team": "FC Goa",
-      "npShots": 28,
-      "npGoals": 4,
-      "npxG": 2.23,
-      "npxGOT": 3.79,
+      "npShots": 29,
+      "npGoals": 5,
+      "npxG": 2.28,
+      "npxGOT": 4.01,
       "npxgPerShot": 0.079,
-      "npDelta": 1.77,
-      "shotQual": 1.56
+      "npDelta": 2.72,
+      "shotQual": 1.73
     },
     {
       "player": "M. Bouli",
@@ -921,6 +921,17 @@
       "shotQual": -0.17
     },
     {
+      "player": "D. Dra\u017ei\u0107",
+      "team": "Mohun Bagan Super Giant",
+      "npShots": 20,
+      "npGoals": 4,
+      "npxG": 2.0,
+      "npxGOT": 3.0,
+      "npxgPerShot": 0.1,
+      "npDelta": 2.0,
+      "shotQual": 1.0
+    },
+    {
       "player": "Manvir Singh",
       "team": "Mohun Bagan Super Giant",
       "npShots": 14,
@@ -943,15 +954,15 @@
       "shotQual": -0.24
     },
     {
-      "player": "D. Dra\u017ei\u0107",
+      "player": "L. Cola\u00e7o",
       "team": "Mohun Bagan Super Giant",
-      "npShots": 18,
-      "npGoals": 3,
-      "npxG": 1.73,
-      "npxGOT": 2.32,
-      "npxgPerShot": 0.096,
-      "npDelta": 1.27,
-      "shotQual": 0.59
+      "npShots": 28,
+      "npGoals": 1,
+      "npxG": 1.68,
+      "npxGOT": 1.07,
+      "npxgPerShot": 0.06,
+      "npDelta": -0.68,
+      "shotQual": -0.61
     },
     {
       "player": "W. Jord\u00e1n",
@@ -1053,15 +1064,26 @@
       "shotQual": 0.69
     },
     {
-      "player": "L. Cola\u00e7o",
-      "team": "Mohun Bagan Super Giant",
-      "npShots": 26,
+      "player": "\u00c1lex Vallejo",
+      "team": "FC Goa",
+      "npShots": 13,
       "npGoals": 1,
       "npxG": 1.41,
-      "npxGOT": 1.04,
-      "npxgPerShot": 0.054,
+      "npxGOT": 0.79,
+      "npxgPerShot": 0.108,
       "npDelta": -0.41,
-      "shotQual": -0.37
+      "shotQual": -0.62
+    },
+    {
+      "player": "Miguel Figueira",
+      "team": "Mohun Bagan Super Giant",
+      "npShots": 17,
+      "npGoals": 2,
+      "npxG": 1.31,
+      "npxGOT": 1.23,
+      "npxgPerShot": 0.077,
+      "npDelta": 0.69,
+      "shotQual": -0.08
     },
     {
       "player": "A. Thapa",
@@ -1086,17 +1108,6 @@
       "shotQual": 0.11
     },
     {
-      "player": "\u00c1lex Vallejo",
-      "team": "FC Goa",
-      "npShots": 10,
-      "npGoals": 1,
-      "npxG": 1.26,
-      "npxGOT": 0.79,
-      "npxgPerShot": 0.126,
-      "npDelta": -0.26,
-      "shotQual": -0.47
-    },
-    {
       "player": "N. Stojanovi\u0107",
       "team": "Chennaiyin FC",
       "npShots": 24,
@@ -1106,6 +1117,17 @@
       "npxgPerShot": 0.05,
       "npDelta": -0.2,
       "shotQual": -0.4
+    },
+    {
+      "player": "J. Maclaren",
+      "team": "Mohun Bagan Super Giant",
+      "npShots": 11,
+      "npGoals": 2,
+      "npxG": 1.17,
+      "npxGOT": 2.36,
+      "npxgPerShot": 0.107,
+      "npDelta": 0.83,
+      "shotQual": 1.19
     },
     {
       "player": "Mahmoud Eid",
@@ -1262,17 +1284,6 @@
       "shotQual": 0.58
     },
     {
-      "player": "J. Maclaren",
-      "team": "Mohun Bagan Super Giant",
-      "npShots": 9,
-      "npGoals": 2,
-      "npxG": 0.88,
-      "npxGOT": 2.36,
-      "npxgPerShot": 0.098,
-      "npDelta": 1.12,
-      "shotQual": 1.48
-    },
-    {
       "player": "Mohammed Rashid",
       "team": "East Bengal FC",
       "npShots": 15,
@@ -1304,6 +1315,17 @@
       "npxgPerShot": 0.073,
       "npDelta": -0.81,
       "shotQual": -0.69
+    },
+    {
+      "player": "F. Feuillassier",
+      "team": "FC Goa",
+      "npShots": 12,
+      "npGoals": 2,
+      "npxG": 0.79,
+      "npxGOT": 1.02,
+      "npxgPerShot": 0.066,
+      "npDelta": 1.21,
+      "shotQual": 0.23
     },
     {
       "player": "M. Sanan",
@@ -1471,17 +1493,6 @@
       "shotQual": 0.23
     },
     {
-      "player": "Miguel Figueira",
-      "team": "Mohun Bagan Super Giant",
-      "npShots": 9,
-      "npGoals": 2,
-      "npxG": 0.67,
-      "npxGOT": 1.1,
-      "npxgPerShot": 0.074,
-      "npDelta": 1.33,
-      "shotQual": 0.43
-    },
-    {
       "player": "V. Venkatesh",
       "team": "Bengaluru FC",
       "npShots": 8,
@@ -1559,6 +1570,17 @@
       "shotQual": -0.58
     },
     {
+      "player": "S. Carvalho",
+      "team": "FC Goa",
+      "npShots": 4,
+      "npGoals": 0,
+      "npxG": 0.58,
+      "npxGOT": 0.0,
+      "npxgPerShot": 0.146,
+      "npDelta": -0.58,
+      "shotQual": -0.58
+    },
+    {
       "player": "L. Khiangte",
       "team": "Odisha FC",
       "npShots": 6,
@@ -1570,15 +1592,15 @@
       "shotQual": -0.58
     },
     {
-      "player": "F. Feuillassier",
+      "player": "I. Vanlalruatfela",
       "team": "FC Goa",
-      "npShots": 10,
-      "npGoals": 2,
-      "npxG": 0.56,
-      "npxGOT": 0.71,
-      "npxgPerShot": 0.056,
-      "npDelta": 1.44,
-      "shotQual": 0.15
+      "npShots": 14,
+      "npGoals": 0,
+      "npxG": 0.57,
+      "npxGOT": 0.14,
+      "npxgPerShot": 0.041,
+      "npDelta": -0.57,
+      "shotQual": -0.43
     },
     {
       "player": "Sandro Sakho",
@@ -1625,17 +1647,6 @@
       "shotQual": -0.07
     },
     {
-      "player": "S. Carvalho",
-      "team": "FC Goa",
-      "npShots": 3,
-      "npGoals": 0,
-      "npxG": 0.52,
-      "npxGOT": 0.0,
-      "npxgPerShot": 0.174,
-      "npDelta": -0.52,
-      "shotQual": -0.52
-    },
-    {
       "player": "J. Singh",
       "team": "Inter Kashi FC",
       "npShots": 7,
@@ -1645,17 +1656,6 @@
       "npxgPerShot": 0.073,
       "npDelta": 0.49,
       "shotQual": 0.08
-    },
-    {
-      "player": "I. Vanlalruatfela",
-      "team": "FC Goa",
-      "npShots": 12,
-      "npGoals": 0,
-      "npxG": 0.51,
-      "npxGOT": 0.08,
-      "npxgPerShot": 0.042,
-      "npDelta": -0.51,
-      "shotQual": -0.43
     },
     {
       "player": "S. Jhingan",
@@ -1722,6 +1722,17 @@
       "npxgPerShot": 0.07,
       "npDelta": -0.42,
       "shotQual": -0.21
+    },
+    {
+      "player": "Malsawmsanga KC",
+      "team": "FC Goa",
+      "npShots": 6,
+      "npGoals": 0,
+      "npxG": 0.41,
+      "npxGOT": 0.02,
+      "npxgPerShot": 0.069,
+      "npDelta": -0.41,
+      "shotQual": -0.39
     },
     {
       "player": "L. Chawngthu",
@@ -1988,17 +1999,6 @@
       "shotQual": -0.28
     },
     {
-      "player": "Malsawmsanga KC",
-      "team": "FC Goa",
-      "npShots": 5,
-      "npGoals": 0,
-      "npxG": 0.28,
-      "npxGOT": 0.02,
-      "npxgPerShot": 0.056,
-      "npDelta": -0.28,
-      "shotQual": -0.26
-    },
-    {
       "player": "K. Singh",
       "team": "Kerala Blasters FC",
       "npShots": 7,
@@ -2043,6 +2043,17 @@
       "shotQual": 0.29
     },
     {
+      "player": "Mehtab Singh",
+      "team": "Mohun Bagan Super Giant",
+      "npShots": 7,
+      "npGoals": 1,
+      "npxG": 0.24,
+      "npxGOT": 0.61,
+      "npxgPerShot": 0.034,
+      "npDelta": 0.76,
+      "shotQual": 0.37
+    },
+    {
       "player": "M. Nickson",
       "team": "NorthEast United FC",
       "npShots": 4,
@@ -2054,6 +2065,17 @@
       "shotQual": -0.24
     },
     {
+      "player": "R. Kharbudon",
+      "team": "FC Goa",
+      "npShots": 6,
+      "npGoals": 1,
+      "npxG": 0.22,
+      "npxGOT": 0.07,
+      "npxgPerShot": 0.037,
+      "npDelta": 0.78,
+      "shotQual": -0.15
+    },
+    {
       "player": "R. Bheke",
       "team": "Mohun Bagan Super Giant",
       "npShots": 4,
@@ -2063,17 +2085,6 @@
       "npxgPerShot": 0.054,
       "npDelta": -0.22,
       "shotQual": -0.06
-    },
-    {
-      "player": "R. Kharbudon",
-      "team": "FC Goa",
-      "npShots": 5,
-      "npGoals": 1,
-      "npxG": 0.21,
-      "npxGOT": 0.07,
-      "npxgPerShot": 0.041,
-      "npDelta": 0.79,
-      "shotQual": -0.13
     },
     {
       "player": "M. Suhail",
@@ -2142,6 +2153,17 @@
       "shotQual": -0.13
     },
     {
+      "player": "D. Tangri",
+      "team": "Mohun Bagan Super Giant",
+      "npShots": 7,
+      "npGoals": 0,
+      "npxG": 0.18,
+      "npxGOT": 0.12,
+      "npxgPerShot": 0.025,
+      "npDelta": -0.18,
+      "shotQual": -0.05
+    },
+    {
       "player": "Suhair VP",
       "team": "Odisha FC",
       "npShots": 4,
@@ -2153,17 +2175,6 @@
       "shotQual": -0.18
     },
     {
-      "player": "Mehtab Singh",
-      "team": "Mohun Bagan Super Giant",
-      "npShots": 6,
-      "npGoals": 1,
-      "npxG": 0.17,
-      "npxGOT": 0.61,
-      "npxgPerShot": 0.028,
-      "npDelta": 0.83,
-      "shotQual": 0.44
-    },
-    {
       "player": "\u00c1lex Zalaya",
       "team": "FC Goa",
       "npShots": 5,
@@ -2173,17 +2184,6 @@
       "npxgPerShot": 0.033,
       "npDelta": -0.16,
       "shotQual": -0.06
-    },
-    {
-      "player": "D. Tangri",
-      "team": "Mohun Bagan Super Giant",
-      "npShots": 6,
-      "npGoals": 0,
-      "npxG": 0.15,
-      "npxGOT": 0.12,
-      "npxgPerShot": 0.026,
-      "npDelta": -0.15,
-      "shotQual": -0.03
     },
     {
       "player": "T. Singh",
@@ -2250,6 +2250,17 @@
       "npxgPerShot": 0.021,
       "npDelta": -0.11,
       "shotQual": -0.06
+    },
+    {
+      "player": "P. Vishwas",
+      "team": "FC Goa",
+      "npShots": 4,
+      "npGoals": 0,
+      "npxG": 0.11,
+      "npxGOT": 0.0,
+      "npxgPerShot": 0.027,
+      "npDelta": -0.11,
+      "shotQual": -0.11
     },
     {
       "player": "Shivaldo Singh",
@@ -2327,11 +2338,11 @@
     {
       "keeper": "Vishal Kaith",
       "team": "Mohun Bagan Super Giant",
-      "shotsFaced": 43,
-      "xgotFaced": 9.16,
-      "goalsConceded": 8,
-      "goalsPrevented": 1.16,
-      "savePct": 81.4
+      "shotsFaced": 49,
+      "xgotFaced": 10.82,
+      "goalsConceded": 10,
+      "goalsPrevented": 0.82,
+      "savePct": 79.6
     },
     {
       "keeper": "Phurba Lachenpa",
@@ -2444,11 +2455,11 @@
     {
       "keeper": "Bob Raj",
       "team": "FC Goa",
-      "shotsFaced": 41,
-      "xgotFaced": 6.94,
-      "goalsConceded": 13,
-      "goalsPrevented": -6.06,
-      "savePct": 68.3
+      "shotsFaced": 46,
+      "xgotFaced": 7.88,
+      "goalsConceded": 14,
+      "goalsPrevented": -6.12,
+      "savePct": 69.6
     }
   ]
 }
