@@ -88,7 +88,7 @@
         if (state.loaded || state.loading) return;
         state.loading = true;
         try {
-            const res = await fetch("./isl_archetypes.json?v=20261231h");
+            const res = await fetch("./isl_archetypes.json?v=20261231i");
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             state.data = await res.json();
             state.loaded = true;
@@ -909,7 +909,7 @@
         `;
     }
 
-    // 4. Style Evolution Across Seasons (Proportional Role DNA Flow + Role Shifts)
+    // 4. Style Evolution Across Seasons (Ranked Role Cards + Internal Swaps + Multi-Role Breadth)
     function renderStyleTimeline() {
         const p1 = getRowById(state.p1Id) || getPoolRows(state.pool)[0];
         const wrap = document.getElementById("archStyleTimeline");
@@ -922,7 +922,7 @@
             .filter((r) => r.id === p1.id)
             .sort((a, b) => a.season.localeCompare(b.season));
 
-        titleEl.textContent = `${p1.name} · Style Evolution Across Seasons`;
+        titleEl.textContent = `${p1.name} · Multi-Season Role Evolution & Breadth`;
 
         if (!recs.length) {
             legendEl.innerHTML = "";
@@ -932,61 +932,81 @@
         }
 
         const poolArchs = state.data.meta.pools[recs[recs.length - 1].pool] || Object.keys(recs[0].scores || {});
-        // Pick top 4 archetypes by peak across the player's career for a crisp, readable proportional bar
-        const topArchs = [...poolArchs]
+        // Track up to top 5 archetypes by career peak so internal swaps & multi-role breadth are visible
+        const trackedArchs = [...poolArchs]
             .sort((a, b) => Math.max(...recs.map((r) => r.scores[b] ?? 0)) - Math.max(...recs.map((r) => r.scores[a] ?? 0)))
-            .slice(0, 4);
+            .slice(0, 5);
 
         const colorMap = {};
-        topArchs.forEach((a, i) => { colorMap[a] = ROLE_COLORS[i % ROLE_COLORS.length]; });
+        trackedArchs.forEach((a, i) => { colorMap[a] = ROLE_COLORS[i % ROLE_COLORS.length]; });
 
         const peakSeason = recs.reduce((best, r) => ((r.score ?? 0) > (best.score ?? 0) ? r : best), recs[0]).season;
-        subEl.textContent = `${recs.length} ISL season${recs.length > 1 ? "s" : ""} (${recs[0].season} → ${recs[recs.length - 1].season}) · Proportional style mix & primary role shifts`;
+        subEl.textContent = `${recs.length} ISL season${recs.length > 1 ? "s" : ""} (${recs[0].season} → ${recs[recs.length - 1].season}) · Roles ranked #1→#5 per season to expose primary shifts, internal swaps & multi-role depth (≥75)`;
 
-        legendEl.innerHTML = topArchs.map((a) => `
+        legendEl.innerHTML = trackedArchs.map((a) => `
             <span class="inline-flex items-center gap-1.5 text-slate-300">
                 <span class="w-2.5 h-2.5 rounded-sm" style="background:${colorMap[a]}"></span>
                 ${fmtArch(a)}
             </span>
         `).join("");
 
-        wrap.innerHTML = recs.map((r, idx) => {
+        const colsCls = recs.length <= 2
+            ? "grid grid-cols-1 md:grid-cols-2 gap-3.5"
+            : recs.length === 3
+                ? "grid grid-cols-1 md:grid-cols-3 gap-3.5"
+                : recs.length === 4
+                    ? "grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5"
+                    : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5";
+
+        wrap.innerHTML = `<div class="${colsCls}">` + recs.map((r, idx) => {
             const prev = idx > 0 ? recs[idx - 1] : null;
-            const shifted = prev && prev.primary !== r.primary;
+            const rankedRoles = [...trackedArchs].sort((a, b) => (r.scores[b] ?? 0) - (r.scores[a] ?? 0));
+            const prevRanked = prev ? [...trackedArchs].sort((a, b) => (prev.scores[b] ?? 0) - (prev.scores[a] ?? 0)) : null;
+
+            const primShift = prev && prev.primary !== r.primary;
+            const secSwap = prevRanked && !primShift && (prevRanked[1] !== rankedRoles[1] || prevRanked[2] !== rankedRoles[2]);
             const isPeak = r.season === peakSeason && recs.length > 1;
-            const sumTop = topArchs.reduce((s, a) => s + Math.max(0, r.scores[a] ?? 0), 0) || 1;
+            const eliteCount = poolArchs.filter((a) => (r.scores[a] ?? 0) >= 75).length;
 
             return `
-                <div class="bg-white/[0.025] border border-white/[0.07] rounded-2xl p-3.5 md:p-4 flex flex-col md:flex-row md:items-center gap-3.5">
-                    <div class="md:w-64 shrink-0">
-                        <div class="flex items-center gap-2">
+                <div class="bg-white/[0.025] border ${isPeak ? "border-emerald-500/40" : "border-white/[0.08]"} rounded-2xl p-3.5 flex flex-col justify-between gap-3">
+                    <div>
+                        <div class="flex items-center justify-between gap-1.5">
                             <span class="font-mono-num text-xs font-bold text-white">${r.season}</span>
-                            <span class="text-xs text-slate-400 truncate">${r.team}</span>
-                            <span class="font-mono-num text-[10px] text-slate-500">(${r.mins.toLocaleString()}m)</span>
+                            <span class="font-mono-num text-[10px] px-2 py-0.5 rounded-full ${eliteCount >= 3 ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30" : "bg-white/[0.05] text-slate-300"}">${eliteCount} Role${eliteCount === 1 ? "" : "s"} ≥75</span>
                         </div>
-                        <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
-                            <span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
-                                ${fmtArch(r.primary)} · ${(r.score ?? 0).toFixed(1)}
+                        <div class="text-[11px] text-slate-400 truncate mt-0.5">${r.team} · ${r.mins.toLocaleString()}m</div>
+                        <div class="flex flex-wrap items-center gap-1 mt-2">
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+                                #1 ${fmtArch(r.primary)}
                             </span>
-                            ${shifted ? `<span class="font-mono-num text-[9px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/35">Role Shift</span>` : ""}
-                            ${isPeak ? `<span class="font-mono-num text-[9px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">Peak</span>` : ""}
+                            ${primShift ? `<span class="font-mono-num text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/35">Primary Shift</span>` : ""}
+                            ${secSwap ? `<span class="font-mono-num text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-violet-500/15 text-violet-300 border border-violet-500/35">Role Swap</span>` : ""}
+                            ${isPeak ? `<span class="font-mono-num text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">Peak</span>` : ""}
                         </div>
                     </div>
-                    <div class="flex-1 space-y-1.5">
-                        <div class="h-6 rounded-xl overflow-hidden flex bg-white/[0.04] border border-white/5">
-                            ${topArchs.map((a) => {
-                                const val = r.scores[a] ?? 0;
-                                const share = (val / sumTop) * 100;
-                                return `
-                                    <div title="${fmtArch(a)}: ${val.toFixed(1)}" style="width:${share.toFixed(1)}%; background:${colorMap[a]}cc" class="h-full flex items-center justify-center text-[10px] font-mono-num font-bold text-slate-950 border-r border-[#070b12]/40 last:border-r-0">
-                                        ${share >= 14 ? val.toFixed(0) : ""}
+
+                    <div class="space-y-2 pt-2 border-t border-white/[0.06]">
+                        ${rankedRoles.map((a, rankIdx) => {
+                            const val = r.scores[a] ?? 0;
+                            const prevVal = prev ? (prev.scores[a] ?? null) : null;
+                            const diff = prevVal !== null ? val - prevVal : null;
+                            const diffTxt = diff === null ? "" : (diff >= 0 ? `<span class="text-emerald-400">+${diff.toFixed(1)}</span>` : `<span class="text-rose-400">${diff.toFixed(1)}</span>`);
+                            return `
+                                <div class="space-y-0.5">
+                                    <div class="flex items-center justify-between text-[10px] gap-1">
+                                        <span class="text-slate-200 truncate"><span class="font-mono-num text-slate-500 mr-1">#${rankIdx + 1}</span>${fmtArch(a)}</span>
+                                        <span class="font-mono-num font-bold text-white shrink-0">${val.toFixed(1)} ${diffTxt}</span>
                                     </div>
-                                `;
-                            }).join("")}
-                        </div>
+                                    <div class="h-1.5 rounded-full bg-white/[0.05] overflow-hidden">
+                                        <div class="h-full rounded-full" style="width:${Math.min(100, val)}%; background:${colorMap[a]}"></div>
+                                    </div>
+                                </div>
+                            `;
+                        }).join("")}
                     </div>
                 </div>
             `;
-        }).join("");
+        }).join("") + `</div>`;
     }
 })();
