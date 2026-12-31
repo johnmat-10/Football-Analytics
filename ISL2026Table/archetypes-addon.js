@@ -87,7 +87,7 @@
         if (state.loaded || state.loading) return;
         state.loading = true;
         try {
-            const res = await fetch("./isl_archetypes.json?v=20261231c");
+            const res = await fetch("./isl_archetypes.json?v=20261231d");
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             state.data = await res.json();
             state.loaded = true;
@@ -250,12 +250,17 @@
             .map((r) => ({ row: r, ssnOnly: false }));
 
         const seenIds = new Set(activeMatches.map((m) => m.row.id));
-        const seasonFallbacks = state.scope === "alltime"
-            ? state.data.bySeason
-                .filter((r) => !seenIds.has(r.id) && `${r.name} ${r.team || ""}`.toLowerCase().includes(query))
-                .slice(0, 6)
-                .map((r) => ({ row: r, ssnOnly: true }))
-            : [];
+        const seasonFallbacks = [];
+        if (state.scope === "alltime") {
+            for (const r of state.data.bySeason) {
+                if (seenIds.has(r.id)) continue;
+                if (`${r.name} ${r.team || ""}`.toLowerCase().includes(query)) {
+                    seenIds.add(r.id);
+                    seasonFallbacks.push({ row: r, ssnOnly: true });
+                    if (seasonFallbacks.length >= 6) break;
+                }
+            }
+        }
 
         const matches = [...activeMatches, ...seasonFallbacks];
         if (!matches.length) {
@@ -476,10 +481,18 @@
             ? `Searching across all 7 ISL seasons (${poolCandidates.length} ${p1.pool} campaigns) · Pearson role-shape + score proximity`
             : `Searching within ${state.scope === "alltime" ? "All-Time Legends" : state.season} (${poolCandidates.length} ${p1.pool} players) · Click to compare 1v1`;
 
-        const ranked = poolCandidates
+        const rankedAll = poolCandidates
             .map((c) => ({ row: c, sim: doppelSimilarity(p1.scores, c.scores, keys) }))
-            .sort((a, b) => b.sim - a.sim)
-            .slice(0, 5);
+            .sort((a, b) => b.sim - a.sim);
+
+        const seenDoppel = new Set();
+        const ranked = [];
+        for (const item of rankedAll) {
+            if (seenDoppel.has(item.row.id)) continue;
+            seenDoppel.add(item.row.id);
+            ranked.push(item);
+            if (ranked.length >= 5) break;
+        }
 
         if (!ranked.length) {
             grid.innerHTML = `<div class="col-span-full p-4 text-xs text-slate-500">No doppelgänger candidates available in this pool.</div>`;
