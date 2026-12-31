@@ -88,7 +88,7 @@
         if (state.loaded || state.loading) return;
         state.loading = true;
         try {
-            const res = await fetch("./isl_archetypes.json?v=20261231g");
+            const res = await fetch("./isl_archetypes.json?v=20261231h");
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             state.data = await res.json();
             state.loaded = true;
@@ -468,9 +468,9 @@
         }
         const pearson = (magA > 0 && magB > 0) ? Math.max(0, dot / (Math.sqrt(magA) * Math.sqrt(magB))) : 0;
         const avgGap = absDiff / keys.length;
-        const prox = Math.max(0, 1 - avgGap / 99);
+        const prox = Math.max(0, 1 - avgGap / 50);
         return {
-            overall: Math.round((0.65 * pearson + 0.35 * prox) * 1000) / 10,
+            overall: Math.round((0.55 * pearson + 0.45 * prox) * 1000) / 10,
             shape: Math.round(pearson * 100),
             avgGap: Math.round(avgGap * 10) / 10,
             closestRole: bestRole,
