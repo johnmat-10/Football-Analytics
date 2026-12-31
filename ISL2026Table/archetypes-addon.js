@@ -15,6 +15,7 @@
         doppelMode: "scope", // 'scope' | 'allseasons'
         p1Id: null,
         p2Id: null,
+        p2Override: null, // { id, season } for cross-season doppelganger comparison
         radarChart: null,
     };
 
@@ -87,7 +88,7 @@
         if (state.loaded || state.loading) return;
         state.loading = true;
         try {
-            const res = await fetch("./isl_archetypes.json?v=20261231d");
+            const res = await fetch("./isl_archetypes.json?v=20261231e");
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             state.data = await res.json();
             state.loaded = true;
@@ -167,6 +168,7 @@
 
     window.setArchScope = function (scope) {
         state.scope = scope;
+        state.p2Override = null;
         const btnAll = document.getElementById("btnArchAlltime");
         const btnSsn = document.getElementById("btnArchSeason");
         const ssnSel = document.getElementById("archSeasonSelect");
@@ -196,6 +198,7 @@
 
     window.setArchPool = function (pool) {
         state.pool = pool;
+        state.p2Override = null;
         syncPoolPills();
         ensureDefaultDuelForPool();
         renderAllArchetypes();
@@ -365,6 +368,7 @@
             if (state.p2Id === row.id) state.p2Id = null;
         } else {
             state.p2Id = row.id;
+            state.p2Override = null;
             if (state.p1Id === row.id) state.p1Id = null;
         }
         ensureDefaultDuelForPool();
@@ -373,6 +377,7 @@
 
     window.clearDuelB = function () {
         state.p2Id = null;
+        state.p2Override = null;
         renderAllArchetypes();
     };
 
@@ -474,8 +479,8 @@
 
         const useAllSeasons = state.doppelMode === "allseasons" && p1.pool !== "GK";
         const poolCandidates = useAllSeasons
-            ? state.data.bySeason.filter((r) => r.pool === p1.pool && r.id !== p1.id)
-            : getActiveRows(true).filter((r) => r.pool === p1.pool && r.id !== p1.id);
+            ? state.data.bySeason.filter((r) => r.pool === p1.pool && r.id !== p1.id && r.name !== p1.name)
+            : getActiveRows(true).filter((r) => r.pool === p1.pool && r.id !== p1.id && r.name !== p1.name);
 
         subEl.textContent = useAllSeasons
             ? `Searching across all 7 ISL seasons (${poolCandidates.length} ${p1.pool} campaigns) · Pearson role-shape + score proximity`
@@ -533,30 +538,11 @@
     }
 
     window.compareCrossSeasonDoppel = function (id, season) {
-        const p1 = getRowById(state.p1Id);
-        if (!p1) return;
-        // Switch to By Season and set Twin as B while keeping P1 if present in that season, or spotlight Twin
-        state.scope = "season";
-        state.season = season;
-        state.club = "ALL";
-        const btnAll = document.getElementById("btnArchAlltime");
-        const btnSsn = document.getElementById("btnArchSeason");
-        const ssnSel = document.getElementById("archSeasonSelect");
-        btnSsn.className = "px-3 py-1.5 rounded-lg text-[11px] font-bold bg-cyan-500 text-slate-950 transition";
-        btnAll.className = "px-3 py-1.5 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition";
-        ssnSel.classList.remove("hidden");
-        ssnSel.value = season;
-        populateClubFilter();
-        syncPoolPills();
-        if (getPoolRows(state.pool).some((r) => r.id === p1.id)) {
-            state.p1Id = p1.id;
-            state.p2Id = id;
-        } else {
-            state.p1Id = id;
-            state.p2Id = null;
-        }
-        ensureDefaultDuelForPool();
-        renderAllArchetypes();
+        state.p2Override = { id, season };
+        state.p2Id = null;
+        syncDuelInputs();
+        renderArchDuel();
+        if (window.lucide) lucide.createIcons();
     };
 
     function renderAllArchetypes() {
@@ -647,12 +633,14 @@
     function syncDuelInputs() {
         const rows = getPoolRows(state.pool);
         const p1 = rows.find((r) => r.id === state.p1Id) || rows[0];
-        const p2 = state.p2Id ? rows.find((r) => r.id === state.p2Id && r.id !== (p1 && p1.id)) : null;
+        const p2 = state.p2Override
+            ? state.data.bySeason.find((r) => r.id === state.p2Override.id && r.season === state.p2Override.season)
+            : (state.p2Id ? rows.find((r) => r.id === state.p2Id && r.id !== (p1 && p1.id)) : null);
         const inpA = document.getElementById("archFindA");
         const inpB = document.getElementById("archFindB");
         const clrB = document.getElementById("btnClearDuelB");
         if (inpA) inpA.value = p1 ? p1.name : "";
-        if (inpB) inpB.value = p2 ? p2.name : "";
+        if (inpB) inpB.value = p2 ? (state.p2Override ? `${p2.name} (${p2.season})` : p2.name) : "";
         if (clrB) clrB.classList.toggle("hidden", !p2);
     }
 
@@ -676,7 +664,9 @@
         if (!p1) return;
         state.p1Id = p1.id;
 
-        const p2 = state.p2Id ? rows.find((r) => r.id === state.p2Id && r.id !== p1.id) : null;
+        const p2 = state.p2Override
+            ? state.data.bySeason.find((r) => r.id === state.p2Override.id && r.season === state.p2Override.season)
+            : (state.p2Id ? rows.find((r) => r.id === state.p2Id && r.id !== p1.id) : null);
         const archKeys = state.data.meta.pools[state.pool] || [];
 
         const titleEl = document.getElementById("archProfileTitle");
@@ -684,14 +674,15 @@
         const simBadge = document.getElementById("archSimBadge");
 
         const p1Info = state.scope === "alltime"
-            ? `${p1.name}: ${p1.teams} · ${p1.mins.toLocaleString()}m · Primary: ${fmtArch(p1.primary)} (${(p1.primaryScore ?? 0).toFixed(1)}) · Avg Rating: ${getMainScore(p1).toFixed(1)} · Season Avg: ${(p1.seasonAvg ?? getMainScore(p1)).toFixed(1)}`
-            : `${p1.name}: ${p1.team} (${p1.season}) · ${p1.mins.toLocaleString()}m · Primary: ${fmtArch(p1.primary)} (${(p1.primaryScore ?? 0).toFixed(1)}) · Avg Rating: ${getMainScore(p1).toFixed(1)}`;
+            ? `${p1.name}: ${p1.teams} · ${p1.mins.toLocaleString()}m · Primary: ${fmtArch(p1.primary)} (${(p1.primaryScore ?? 0).toFixed(1)}) · Top-3 Avg: ${getMainScore(p1).toFixed(1)} · Season Avg: ${(p1.seasonAvg ?? getMainScore(p1)).toFixed(1)}`
+            : `${p1.name}: ${p1.team} (${p1.season}) · ${p1.mins.toLocaleString()}m · Primary: ${fmtArch(p1.primary)} (${(p1.primaryScore ?? 0).toFixed(1)}) · Top-3 Avg: ${getMainScore(p1).toFixed(1)}`;
 
         if (p2) {
-            titleEl.innerHTML = `<span class="text-cyan-300">${p1.name}</span> <span class="text-slate-500 text-sm mx-1">vs</span> <span class="text-amber-300">${p2.name}</span>`;
-            const p2Info = state.scope === "alltime"
-                ? `${p2.name}: ${p2.teams} · ${p2.mins.toLocaleString()}m · Primary: ${fmtArch(p2.primary)} (${(p2.primaryScore ?? 0).toFixed(1)}) · Avg Rating: ${getMainScore(p2).toFixed(1)} · Season Avg: ${(p2.seasonAvg ?? getMainScore(p2)).toFixed(1)}`
-                : `${p2.name}: ${p2.team} (${p2.season}) · ${p2.mins.toLocaleString()}m · Primary: ${fmtArch(p2.primary)} (${(p2.primaryScore ?? 0).toFixed(1)}) · Avg Rating: ${getMainScore(p2).toFixed(1)}`;
+            const p2Tag = state.p2Override ? `${p2.name} (${p2.season})` : p2.name;
+            titleEl.innerHTML = `<span class="text-cyan-300">${p1.name}</span> <span class="text-slate-500 text-sm mx-1">vs</span> <span class="text-amber-300">${p2Tag}</span>`;
+            const p2Info = (state.scope === "alltime" && !state.p2Override)
+                ? `${p2.name}: ${p2.teams} · ${p2.mins.toLocaleString()}m · Primary: ${fmtArch(p2.primary)} (${(p2.primaryScore ?? 0).toFixed(1)}) · Top-3 Avg: ${getMainScore(p2).toFixed(1)} · Season Avg: ${(p2.seasonAvg ?? getMainScore(p2)).toFixed(1)}`
+                : `${p2.name}: ${p2.team} (${p2.season}) · ${p2.mins.toLocaleString()}m · Primary: ${fmtArch(p2.primary)} (${(p2.primaryScore ?? 0).toFixed(1)}) · Top-3 Avg: ${(p2.score ?? 0).toFixed(1)}`;
             subEl.innerHTML = `<div>${p1Info}</div><div class="text-amber-300/90 mt-0.5">${p2Info}</div>`;
             const sim = cosineSimilarity(p1.scores, p2.scores, archKeys);
             if (sim !== null) {
