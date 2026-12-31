@@ -194,6 +194,28 @@
                     </div>
                 </div>
 
+                <div>
+                    <h3 class="font-display text-sm font-bold text-white uppercase tracking-wider mb-2">Tactical, Schedule &amp; Player Intelligence</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                        <div class="p-3.5 rounded-xl bg-white/[0.025] border border-white/10">
+                            <span class="font-mono-num text-[10px] font-bold text-emerald-400">Game-State xG</span>
+                            <p class="mt-1 text-slate-400">Splits match minutes and shots by live scoreline (<code class="font-mono-num">Leading / Level / Trailing</code>). Per-90 rates are normalized by exact minutes spent in that state (<code class="font-mono-num">*</code> = &lt;60m sample).</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-white/[0.025] border border-white/10">
+                            <span class="font-mono-num text-[10px] font-bold text-cyan-300">Chance &amp; Shot Quality</span>
+                            <p class="mt-1 text-slate-400">Breaks xG into <code class="font-mono-num">Open Play</code>, <code class="font-mono-num">Set Piece</code>, <code class="font-mono-num">Counter</code>, and <code class="font-mono-num">Penalty</code>, alongside non-penalty <code class="font-mono-num">npxG/Shot</code>, <code class="font-mono-num">npxGOT/Shot</code>, and Big Chances.</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-white/[0.025] border border-white/10">
+                            <span class="font-mono-num text-[10px] font-bold text-amber-300">Remaining SoS</span>
+                            <p class="mt-1 text-slate-400">Ranks remaining unplayed double round-robin fixtures from <code class="font-mono-num">#1</code> (easiest) to <code class="font-mono-num">#13</code> (toughest) by average opponent <code class="font-mono-num">xPts (Hyb)/G</code> and <code class="font-mono-num">Level xGD/90</code>.</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-white/[0.025] border border-white/10">
+                            <span class="font-mono-num text-[10px] font-bold text-rose-300">Finishing &amp; GK Shot-Stopping</span>
+                            <p class="mt-1 text-slate-400">Player <code class="font-mono-num">npG − npxG</code> measures non-penalty finishing over/under-performance; <code class="font-mono-num">GK Goals Prevented</code> equals <code class="font-mono-num">xGOT Faced − Goals Conceded</code> (min 8 SoT).</p>
+                        </div>
+                    </div>
+                </div>
+
             </div>
             <div class="p-4 bg-black/40 border-t border-white/5 flex items-center justify-between">
                 <span class="font-mono-num text-[10px] text-slate-500">ISL 2026–27 Points Matrix · @totalf0otball</span>
@@ -311,9 +333,8 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-3">
-                <a href="https://x.com/totalf0otball" target="_blank" rel="noopener noreferrer" class="panel rounded-2xl px-4 py-2.5 flex items-center gap-2.5 hover:border-cyan-400/40 transition group">
-                    <span class="w-2 h-2 rounded-full bg-cyan-400 group-hover:scale-125 transition-transform"></span>
-                    <span class="font-display text-xs font-bold tracking-wider uppercase text-white">Total Football</span>
+                <a href="https://x.com/totalf0otball" target="_blank" rel="noopener noreferrer" class="panel rounded-2xl px-4 py-2 flex items-center gap-2.5 hover:border-cyan-400/40 transition group">
+                    <img src="./logos/brand/totalfootball.svg" alt="Total Football" class="h-5 w-auto opacity-95 group-hover:opacity-100 transition">
                     <span class="font-mono-num text-[10px] text-cyan-400 group-hover:text-cyan-300">@totalf0otball</span>
                 </a>
                 <div class="panel rounded-2xl px-4 py-2.5 flex items-center gap-3">
@@ -342,6 +363,31 @@
             </div>
             <div id="liveTickerGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
         </section>
+
+        <!-- Primary View Navigation Tabs (Mobile-First, Hash-Routed) -->
+        <nav id="mainViewNav" class="sticky top-2 z-40 panel rounded-2xl p-1.5 border border-white/10 backdrop-blur-xl bg-[#070b12]/90">
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
+                <button onclick="setMainTab('overview')" id="tabBtn-overview" class="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 transition flex items-center justify-center gap-1.5">
+                    <span>Overview</span>
+                </button>
+                <button onclick="setMainTab('tactics')" id="tabBtn-tactics" class="px-3 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white hover:bg-white/[0.04] transition flex items-center justify-center gap-1.5">
+                    <span>xPts &amp; Tactics</span>
+                </button>
+                <button onclick="setMainTab('players')" id="tabBtn-players" class="px-3 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white hover:bg-white/[0.04] transition flex items-center justify-center gap-1.5">
+                    <span>Matchups &amp; Players</span>
+                </button>
+                <button onclick="setMainTab('history')" id="tabBtn-history" class="px-3 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white hover:bg-white/[0.04] transition flex items-center justify-center gap-1.5">
+                    <span>History</span>
+                </button>
+                <button onclick="setMainTab('archetypes')" id="tabBtn-archetypes" class="px-3 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white hover:bg-white/[0.04] transition flex items-center justify-center gap-1.5 col-span-2 sm:col-span-1">
+                    <span>Archetypes</span>
+                    <span class="font-mono-num text-[9px] px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">20–27</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- VIEW 1: OVERVIEW (Hero KPIs, Standings, Points Ceiling, Bracket, Season Momentum) -->
+        <div id="view-overview" class="space-y-6">
 
         <!-- Hero Visual KPI Strip -->
         <section id="heroKpiStrip" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4"></section>
@@ -460,49 +506,31 @@
             <div id="knockoutBracket" class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch"></div>
         </section>
 
-        <!-- Two-Column Graphical Analytics: Attack vs Defense Quadrant + Season Momentum -->
-        <section class="grid grid-cols-1 xl:grid-cols-12 gap-6">
-            <div class="xl:col-span-6 panel rounded-[28px] p-5 sm:p-6 md:p-8 flex flex-col">
-                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-4">
-                    <div>
-                        <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-emerald-400 block mb-1">Tactical Efficiency</span>
-                        <h2 id="quadrantTitle" class="font-display text-lg md:text-xl font-bold text-white">Attack vs Defense Quadrant</h2>
-                        <p id="quadrantSub" class="text-xs text-slate-400 mt-1">Hover a club to highlight its xG → Actual shift</p>
-                    </div>
-                    <div class="flex items-center sm:flex-col sm:items-end justify-between gap-1.5 shrink-0">
-                        <div class="inline-flex p-0.5 rounded-lg bg-white/[0.04] border border-white/5">
-                            <button onclick="setQuadMode('vector')" id="btnQuadVector" class="px-2.5 py-1 rounded-md text-[10px] font-bold bg-emerald-500 text-slate-950 transition">xG → Actual</button>
-                            <button onclick="setQuadMode('actual')" id="btnQuadActual" class="px-2.5 py-1 rounded-md text-[10px] font-bold text-slate-400 hover:text-white transition">Actual</button>
-                            <button onclick="setQuadMode('xg')" id="btnQuadXg" class="px-2.5 py-1 rounded-md text-[10px] font-bold text-slate-400 hover:text-white transition">xG</button>
-                        </div>
-                        <span class="font-mono-num text-[9px] text-slate-600">@totalf0otball</span>
-                    </div>
+        <!-- Season Momentum / Rank Bump (Overview) -->
+        <section id="secMomentum" class="panel rounded-[28px] p-6 md:p-8 flex flex-col">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-amber-400 block mb-1">Season Progression</span>
+                    <h2 id="momentumTitle" class="font-display text-lg md:text-xl font-bold text-white">2026–27 Season Momentum</h2>
+                    <p id="momentumFormBadge" class="text-[11px] text-slate-400 mt-0.5">Click any trajectory to spotlight a club</p>
                 </div>
-                <div class="flex-1 min-h-[360px] relative">
-                    <canvas id="quadrantChart"></canvas>
+                <div class="flex items-center gap-3">
+                    <div class="inline-flex p-1 rounded-xl bg-white/[0.04] border border-white/5">
+                        <button onclick="setMomentumMode('points')" id="btnMomPoints" class="px-3 py-1 rounded-lg text-[11px] font-bold bg-amber-400 text-slate-950 transition">Points</button>
+                        <button onclick="setMomentumMode('rank')" id="btnMomRank" class="px-3 py-1 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition">Rank Bump</button>
+                    </div>
+                    <span class="font-mono-num text-[9px] text-slate-600 hidden sm:inline">@totalf0otball</span>
                 </div>
             </div>
-
-            <div id="secMomentum" class="xl:col-span-6 panel rounded-[28px] p-6 md:p-8 flex flex-col">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-                    <div>
-                        <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-amber-400 block mb-1">Season Progression</span>
-                        <h2 id="momentumTitle" class="font-display text-lg md:text-xl font-bold text-white">2026–27 Season Momentum</h2>
-                        <p id="momentumFormBadge" class="text-[11px] text-slate-400 mt-0.5">Click any trajectory to spotlight a club</p>
-                    </div>
-                    <div class="flex items-center gap-3">
-                        <div class="inline-flex p-1 rounded-xl bg-white/[0.04] border border-white/5">
-                            <button onclick="setMomentumMode('points')" id="btnMomPoints" class="px-3 py-1 rounded-lg text-[11px] font-bold bg-amber-400 text-slate-950 transition">Points</button>
-                            <button onclick="setMomentumMode('rank')" id="btnMomRank" class="px-3 py-1 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition">Rank Bump</button>
-                        </div>
-                        <span class="font-mono-num text-[9px] text-slate-600 hidden sm:inline">@totalf0otball</span>
-                    </div>
-                </div>
-                <div class="flex-1 min-h-[360px] relative">
-                    <canvas id="momentumChart"></canvas>
-                </div>
+            <div class="flex-1 min-h-[360px] relative">
+                <canvas id="momentumChart"></canvas>
             </div>
         </section>
+
+        </div><!-- /#view-overview -->
+
+        <!-- VIEW 2: xPTS & TACTICS (Actual vs xPts, Attack vs Defense Quadrant, Game-State xG & Chance Quality) -->
+        <div id="view-tactics" class="space-y-6 hidden">
 
         <!-- Actual Pts vs Expected Points (xPts Dumbbell Plot) -->
         <section id="secXptsDelta" class="panel rounded-[28px] p-6 md:p-8 hidden">
@@ -530,16 +558,69 @@
             <div id="xptsDumbbellRows" class="space-y-3"></div>
         </section>
 
-        <!-- Same-Stage League-Wide Comparison -->
-        <section class="panel rounded-[28px] p-5 sm:p-6 md:p-8">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+        <!-- Attack vs Defense Quadrant (Full-Width in xPts & Tactics) -->
+        <section class="panel rounded-[28px] p-5 sm:p-6 md:p-8 flex flex-col">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-4">
                 <div>
-                    <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-cyan-400 block mb-1">Exact Same-Game Benchmark</span>
-                    <h2 class="font-display text-lg md:text-xl font-bold text-white">Start Comparison vs 7-Yr History</h2>
+                    <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-emerald-400 block mb-1">Tactical Efficiency</span>
+                    <h2 id="quadrantTitle" class="font-display text-lg md:text-xl font-bold text-white">Attack vs Defense Quadrant</h2>
+                    <p id="quadrantSub" class="text-xs text-slate-400 mt-1">Hover a club to highlight its xG → Actual shift</p>
                 </div>
-                <span class="font-mono-num text-[10px] text-slate-500">Actual Pts at Current P · @totalf0otball</span>
+                <div class="flex items-center sm:flex-col sm:items-end justify-between gap-1.5 shrink-0">
+                    <div class="inline-flex p-0.5 rounded-lg bg-white/[0.04] border border-white/5">
+                        <button onclick="setQuadMode('vector')" id="btnQuadVector" class="px-2.5 py-1 rounded-md text-[10px] font-bold bg-emerald-500 text-slate-950 transition">xG → Actual</button>
+                        <button onclick="setQuadMode('actual')" id="btnQuadActual" class="px-2.5 py-1 rounded-md text-[10px] font-bold text-slate-400 hover:text-white transition">Actual</button>
+                        <button onclick="setQuadMode('xg')" id="btnQuadXg" class="px-2.5 py-1 rounded-md text-[10px] font-bold text-slate-400 hover:text-white transition">xG</button>
+                    </div>
+                    <span class="font-mono-num text-[9px] text-slate-600">@totalf0otball</span>
+                </div>
             </div>
-            <div id="sameStageBoard" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+            <div class="flex-1 min-h-[380px] relative">
+                <canvas id="quadrantChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Shot-Level Tactical Splits (Game-State xG + Chance & Shot Quality) -->
+        <section id="secTacticsInsights" class="panel rounded-[28px] p-5 sm:p-6 md:p-8 hidden">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-[0.28em] text-cyan-400 block mb-1">Shot-Level Tactical Splits</span>
+                    <h2 class="font-display text-xl md:text-2xl font-bold text-white">Game-State xG &amp; Chance Profile</h2>
+                    <p id="tacticsInsightsSub" class="text-xs text-slate-400 mt-1">Computed from Opta event streams + FotMob shot-level xG/xGOT</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <div class="flex items-center gap-1.5 p-1 rounded-xl bg-white/[0.04] border border-white/10">
+                        <button onclick="setTacticsInsightsTab('gamestate')" id="btnInsGamestate" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-cyan-400 text-slate-950 transition whitespace-nowrap">Game-State xG</button>
+                        <button onclick="setTacticsInsightsTab('chances')" id="btnInsChances" class="px-3 py-1.5 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition whitespace-nowrap">Chance &amp; Shot Quality</button>
+                    </div>
+                    <button onclick="openMethodology()" class="text-[10px] font-mono-num text-cyan-400 hover:text-cyan-300 underline underline-offset-2">Definitions →</button>
+                </div>
+            </div>
+            <div id="tacticsInsightsBody"></div>
+        </section>
+
+        </div><!-- /#view-tactics -->
+
+        <!-- VIEW 3: MATCHUPS & PLAYERS (Remaining SoS, Players & Keepers, Home/Away, H2H) -->
+        <div id="view-players" class="space-y-6 hidden">
+
+        <!-- Schedule & Player Leaders -->
+        <section id="secPlayersInsights" class="panel rounded-[28px] p-5 sm:p-6 md:p-8 hidden">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-[0.28em] text-cyan-400 block mb-1">Run-In &amp; Individual Leaders</span>
+                    <h2 class="font-display text-xl md:text-2xl font-bold text-white">Remaining Schedule &amp; Player Finishing</h2>
+                    <p id="playersInsightsSub" class="text-xs text-slate-400 mt-1">Remaining double round-robin difficulty &amp; non-penalty finishing leaders</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <div class="flex items-center gap-1.5 p-1 rounded-xl bg-white/[0.04] border border-white/10">
+                        <button onclick="setPlayersInsightsTab('players')" id="btnInsPlayers" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-cyan-400 text-slate-950 transition whitespace-nowrap">Players &amp; Keepers</button>
+                        <button onclick="setPlayersInsightsTab('sos')" id="btnInsSos" class="px-3 py-1.5 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition whitespace-nowrap">Remaining SoS</button>
+                    </div>
+                    <button onclick="openMethodology()" class="text-[10px] font-mono-num text-cyan-400 hover:text-cyan-300 underline underline-offset-2">Definitions →</button>
+                </div>
+            </div>
+            <div id="playersInsightsBody"></div>
         </section>
 
         <!-- Home vs Away Splits & Head-to-Head Explorer -->
@@ -571,23 +652,33 @@
             </div>
         </section>
 
-        <!-- Historical Benchmarks (2019-2026) Visualized -->
-        <section class="panel rounded-[28px] p-6 md:p-8 space-y-6">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        </div><!-- /#view-players -->
+
+        <!-- VIEW 4: HISTORY (Merged 7-Season Benchmarks + Same-Stage Comparison) -->
+        <div id="view-history" class="space-y-6 hidden">
+
+        <section id="secHistoryHub" class="panel rounded-[28px] p-5 sm:p-6 md:p-8 space-y-6">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div>
                     <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-cyan-400 block mb-1">Historical Context (2019–2026)</span>
-                    <h2 class="font-display text-xl md:text-2xl font-bold text-white">7-Season ISL Benchmarks vs 2026–27 Pace</h2>
+                    <h2 id="historyHubTitle" class="font-display text-xl md:text-2xl font-bold text-white">7-Season ISL Benchmarks vs 2026–27 Pace</h2>
                 </div>
-                <span class="font-mono-num text-[10px] text-slate-400 bg-white/[0.04] px-3.5 py-1.5 rounded-full border border-white/5">7 Seasons · 82 Club Campaigns</span>
+                <div class="flex flex-wrap items-center gap-3 shrink-0">
+                    <div class="inline-flex p-1 rounded-xl bg-white/[0.04] border border-white/10">
+                        <button onclick="setHistoryTab('benchmarks')" id="btnHistBenchmarks" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-cyan-400 text-slate-950 transition whitespace-nowrap">7-Season Benchmarks</button>
+                        <button onclick="setHistoryTab('samestage')" id="btnHistSameStage" class="px-3 py-1.5 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition whitespace-nowrap">Same-Stage Start</button>
+                    </div>
+                    <span class="font-mono-num text-[10px] text-slate-400 bg-white/[0.04] px-3 py-1.5 rounded-full border border-white/5">7 Seasons · 82 Campaigns</span>
+                </div>
             </div>
 
-            <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+            <div id="histPanelBenchmarks" class="grid grid-cols-1 xl:grid-cols-12 gap-6">
                 <div class="xl:col-span-7 bg-white/[0.02] rounded-2xl border border-white/5 p-5 flex flex-col">
                     <div class="flex items-center justify-between mb-3">
                         <span class="text-xs font-bold text-white">Title, Top-4 &amp; Top-6 PPG Thresholds (2019–2026)</span>
                         <span class="text-[10px] font-mono-num text-slate-500">All Champions ≥ 2.00 PPG</span>
                     </div>
-                    <div class="flex-1 min-h-[270px] relative">
+                    <div class="flex-1 min-h-[280px] relative">
                         <canvas id="historyTrendChart"></canvas>
                     </div>
                 </div>
@@ -600,7 +691,139 @@
                     <div id="histClubPaceList" class="space-y-2.5 max-h-[290px] overflow-y-auto custom-scrollbar pr-1"></div>
                 </div>
             </div>
+
+            <div id="histPanelSameStage" class="hidden space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs text-slate-400">2026–27 actual points compared against every club's exact same-game count across the last 7 seasons</span>
+                    <span class="font-mono-num text-[10px] text-slate-500 hidden sm:inline">Actual Pts at Current P · @totalf0otball</span>
+                </div>
+                <div id="sameStageBoard" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+            </div>
         </section>
+
+        </div><!-- /#view-history -->
+
+        <!-- VIEW 5: ISL PLAYER ARCHETYPES (2020-27) -->
+        <div id="view-archetypes" class="space-y-8 hidden">
+            <section class="panel rounded-[28px] p-5 md:p-7 space-y-5">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                        <img src="./logos/brand/archetypes-totalfootball.svg" alt="Archetypes Total Football" class="h-10 w-auto self-start sm:self-center">
+                        <div>
+                            <span class="font-mono-num text-[10px] font-bold uppercase tracking-[0.25em] text-cyan-400 block mb-0.5">ISL 2020–27 · 1–99 Role Ratings</span>
+                            <h2 class="font-display text-xl md:text-2xl font-bold text-white">Who Rules Each Role Across ISL Seasons?</h2>
+                            <p class="text-xs text-slate-400 mt-0.5">Pure archetype scoring (no raw stats) — browse role leaders, compare 1v1, and trace how a player's style evolved.</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <div class="inline-flex bg-white/[0.04] p-1 rounded-xl border border-white/10">
+                            <button onclick="setArchScope('alltime')" id="btnArchAlltime" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-cyan-500 text-slate-950 transition">All-Time Legends</button>
+                            <button onclick="setArchScope('season')" id="btnArchSeason" class="px-3 py-1.5 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition">By Season</button>
+                        </div>
+                        <select id="archSeasonSelect" onchange="onArchSeasonChange()" class="hidden bg-[#0d131f] border border-white/15 rounded-xl px-3 py-1.5 text-xs font-mono-num text-white focus:outline-none focus:border-cyan-400"></select>
+                    </div>
+                </div>
+
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-3 border-t border-white/5">
+                    <div class="flex flex-wrap items-center gap-1.5" id="archPoolPills">
+                        <button onclick="setArchPool('ST')" data-pool="ST" class="arch-pool-pill px-3.5 py-1.5 rounded-xl text-[11px] font-bold bg-white/[0.04] text-slate-300 hover:text-white border border-white/10 transition">Strikers (ST)</button>
+                        <button onclick="setArchPool('WING')" data-pool="WING" class="arch-pool-pill px-3.5 py-1.5 rounded-xl text-[11px] font-bold bg-white/[0.04] text-slate-300 hover:text-white border border-white/10 transition">Wingers (WING)</button>
+                        <button onclick="setArchPool('MID')" data-pool="MID" class="arch-pool-pill px-3.5 py-1.5 rounded-xl text-[11px] font-bold bg-emerald-500 text-slate-950 transition">Midfielders (MID)</button>
+                        <button onclick="setArchPool('FB')" data-pool="FB" class="arch-pool-pill px-3.5 py-1.5 rounded-xl text-[11px] font-bold bg-white/[0.04] text-slate-300 hover:text-white border border-white/10 transition">Fullbacks (FB)</button>
+                        <button onclick="setArchPool('CB')" data-pool="CB" class="arch-pool-pill px-3.5 py-1.5 rounded-xl text-[11px] font-bold bg-white/[0.04] text-slate-300 hover:text-white border border-white/10 transition">Center-Backs (CB)</button>
+                        <button onclick="setArchPool('GK')" data-pool="GK" class="arch-pool-pill px-3.5 py-1.5 rounded-xl text-[11px] font-bold bg-white/[0.04] text-slate-300 hover:text-white border border-white/10 transition">Goalkeepers (GK)</button>
+                    </div>
+                    <div class="relative w-full lg:w-72">
+                        <input id="archQuickFind" type="text" oninput="onArchQuickFind(this.value)" onfocus="onArchQuickFind(this.value)" placeholder="Jump to any ISL player..." class="w-full bg-white/[0.04] border border-white/10 rounded-xl pl-3.5 pr-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400">
+                        <div id="archQuickResults" class="hidden absolute left-0 right-0 top-full mt-1.5 bg-[#0d131f] border border-white/15 rounded-2xl shadow-2xl z-30 max-h-64 overflow-y-auto custom-scrollbar divide-y divide-white/[0.05]"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel rounded-[28px] p-5 md:p-7 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <h3 class="font-display text-base md:text-lg font-bold text-white flex items-center gap-2">
+                            <i data-lucide="crown" class="text-amber-400" size="17"></i> <span id="archCrownsTitle">Best of Each Archetype · MID</span>
+                        </h3>
+                        <p id="archCrownsSub" class="text-[11px] text-slate-400">Top 3 players per role in the selected pool · Click any player to spotlight</p>
+                    </div>
+                    <span id="archPoolCountBadge" class="font-mono-num text-[10px] text-slate-400 bg-white/[0.04] px-3 py-1 rounded-full border border-white/5"></span>
+                </div>
+                <div id="archRoleLeadersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+            </section>
+
+            <section class="panel rounded-[28px] p-5 md:p-7 space-y-5">
+                <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pb-4 border-b border-white/5">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <h3 id="archProfileTitle" class="font-display text-lg md:text-xl font-bold text-white">Player Archetype Duel</h3>
+                            <span id="archSimBadge" class="hidden font-mono-num text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"></span>
+                        </div>
+                        <p id="archProfileSub" class="text-xs text-slate-400 mt-1"></p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="relative">
+                            <input id="archFindA" type="text" oninput="onDuelSlotSearch('A', this.value)" onfocus="onDuelSlotSearch('A', this.value)" placeholder="Set Player A..." class="w-44 bg-[#0d131f] border border-cyan-500/40 rounded-xl px-3 py-1.5 text-xs font-semibold text-cyan-300 placeholder-cyan-500/50 focus:outline-none focus:border-cyan-400">
+                            <div id="archSlotResultsA" class="hidden absolute left-0 right-0 top-full mt-1 bg-[#0d131f] border border-cyan-500/30 rounded-xl shadow-2xl z-30 max-h-56 overflow-y-auto custom-scrollbar divide-y divide-white/[0.05]"></div>
+                        </div>
+                        <span class="font-mono-num text-[10px] font-bold text-slate-500 px-1">VS</span>
+                        <div class="relative">
+                            <input id="archFindB" type="text" oninput="onDuelSlotSearch('B', this.value)" onfocus="onDuelSlotSearch('B', this.value)" placeholder="Set Player B..." class="w-44 bg-[#0d131f] border border-amber-500/40 rounded-xl px-3 py-1.5 text-xs font-semibold text-amber-300 placeholder-amber-500/50 focus:outline-none focus:border-amber-400">
+                            <div id="archSlotResultsB" class="hidden absolute left-0 right-0 top-full mt-1 bg-[#0d131f] border border-amber-500/30 rounded-xl shadow-2xl z-30 max-h-56 overflow-y-auto custom-scrollbar divide-y divide-white/[0.05]"></div>
+                        </div>
+                        <button id="btnClearDuelB" onclick="clearDuelB()" class="hidden px-2.5 py-1.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-[10px] font-bold text-slate-300 transition">Solo</button>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 text-[11px]">
+                    <span class="font-mono-num text-[10px] uppercase tracking-wider text-slate-500 mr-1">Classic Duels:</span>
+                    <button onclick="loadPresetDuel('A. Jahouh','Edu Bedia','MID')" class="px-2.5 py-1 rounded-lg bg-white/[0.04] hover:bg-cyan-500/15 border border-white/10 text-slate-300 hover:text-cyan-300 transition">Jahouh vs Edu Bedia</button>
+                    <button onclick="loadPresetDuel('G. Stewart','Alberto Noguera','MID')" class="px-2.5 py-1 rounded-lg bg-white/[0.04] hover:bg-cyan-500/15 border border-white/10 text-slate-300 hover:text-cyan-300 transition">Stewart vs Noguera</button>
+                    <button onclick="loadPresetDuel('Roy Krishna','A. Luna','ST')" class="px-2.5 py-1 rounded-lg bg-white/[0.04] hover:bg-cyan-500/15 border border-white/10 text-slate-300 hover:text-cyan-300 transition">Krishna vs Luna</button>
+                    <button onclick="loadPresetDuel('N. Sadaoui','A. Ajaraie','WING')" class="px-2.5 py-1 rounded-lg bg-white/[0.04] hover:bg-cyan-500/15 border border-white/10 text-slate-300 hover:text-cyan-300 transition">Sadaoui vs Ajaraie</button>
+                    <button onclick="loadPresetDuel('R. Bheke','S. Jhingan','CB')" class="px-2.5 py-1 rounded-lg bg-white/[0.04] hover:bg-cyan-500/15 border border-white/10 text-slate-300 hover:text-cyan-300 transition">Bheke vs Jhingan</button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-6 h-[350px] relative bg-white/[0.015] rounded-2xl border border-white/5 p-3">
+                        <canvas id="archRadarChart"></canvas>
+                    </div>
+                    <div class="lg:col-span-6 space-y-2.5" id="archDuelEdges"></div>
+                </div>
+            </section>
+
+            <section class="panel rounded-[28px] p-5 md:p-7 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <h3 class="font-display text-base md:text-lg font-bold text-white flex items-center gap-2">
+                            <i data-lucide="grid-3x3" class="text-emerald-400" size="17"></i> <span id="archMatrixTitle">Full Role DNA Matrix · MID (All Archetypes at Once)</span>
+                        </h3>
+                        <p class="text-[11px] text-slate-400">Every archetype in the pool side-by-side (Top 15 players) · Spot pure specialists vs complete hybrids · Click A/B to duel</p>
+                    </div>
+                    <div class="flex items-center gap-2 text-[10px] font-mono-num text-slate-400">
+                        <span class="px-2 py-0.5 rounded bg-cyan-500/25 text-cyan-200 border border-cyan-400/40">90+ Elite</span>
+                        <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-200">75–89 Strong</span>
+                        <span class="px-2 py-0.5 rounded bg-white/[0.05] text-slate-400">&lt;60 Low</span>
+                    </div>
+                </div>
+                <div id="archPoolHeatmap" class="overflow-x-auto custom-scrollbar"></div>
+            </section>
+
+            <section class="panel rounded-[28px] p-5 md:p-7 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <h3 class="font-display text-base md:text-lg font-bold text-white flex items-center gap-2">
+                            <i data-lucide="git-commit-horizontal" class="text-amber-400" size="17"></i> <span id="archStyleTitle">Style Evolution Across Seasons</span>
+                        </h3>
+                        <p id="archStyleSub" class="text-[11px] text-slate-400">How the spotlighted player's tactical identity and role mix shifted season by season (2020–27)</p>
+                    </div>
+                    <div id="archStyleLegend" class="flex flex-wrap items-center gap-2.5 text-[11px]"></div>
+                </div>
+                <div id="archStyleTimeline" class="space-y-3"></div>
+            </section>
+        </div><!-- /#view-archetypes -->
 
         <!-- Footer -->
         <footer class="panel rounded-[28px] px-6 py-6 md:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/10">
@@ -636,6 +859,7 @@
         const HIST_MATCHES_URL = "./isl_historical_matches_2019_20_to_2025_26.json";
         const XPTS_TABLE_URL = "./ISL_2026-27_Season_xPts_Table.csv";
         const XPTS_MATCH_URL = "./ISL_2026-27_Match_xPts.csv";
+        const INSIGHTS_JSON_URL = "./ISL_2026-27_Insights.json";
         const SNAPSHOT_URL = "./isl_2026_27_snapshot.json";
         const LIVE_PROXY_URL = "./api/live";
         const USE_LOCAL_LOGOS = true; // Using local ./logos/<code>.png assets
@@ -661,6 +885,13 @@
         let historicalMatchesBySeason = {};
         let xptsByClub = {};
         let matchXptsList = [];
+        let islInsights = null;
+        let activeMainTab = 'overview';
+        let tacticsInsightsTab = 'gamestate';
+        let playersInsightsTab = 'players';
+        let historySubTab = 'benchmarks';
+        let chanceLens = 'for';
+        let playersClubFilter = 'ALL';
         let baseStandingsData = [];
         let fixtureTab = 'upcoming';
 
@@ -1057,10 +1288,14 @@
 
         async function fetchXptsData() {
             try {
-                const [tRes, mRes] = await Promise.all([
+                const [tRes, mRes, iRes] = await Promise.all([
                     fetch(XPTS_TABLE_URL + `?_=${Date.now()}`),
-                    fetch(XPTS_MATCH_URL + `?_=${Date.now()}`)
+                    fetch(XPTS_MATCH_URL + `?_=${Date.now()}`),
+                    fetch(INSIGHTS_JSON_URL + `?_=${Date.now()}`).catch(() => null)
                 ]);
+                if (iRes && iRes.ok) {
+                    islInsights = await iRes.json();
+                }
                 if (tRes.ok) {
                     const txt = await tRes.text();
                     const lines = txt.replace(/\r/g, '').split('\n').filter(l => l.trim() !== '');
@@ -1955,6 +2190,361 @@
                     : 'px-3 py-1 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition';
             });
             renderXptsDumbbell();
+            renderInsightsSection();
+        }
+
+        function setMainTab(tab, updateHash = true) {
+            const valid = ['overview', 'tactics', 'players', 'history', 'archetypes'];
+            const next = valid.includes(tab) ? tab : 'overview';
+            activeMainTab = next;
+            valid.forEach(t => {
+                const view = document.getElementById(`view-${t}`);
+                const btn = document.getElementById(`tabBtn-${t}`);
+                if (view) view.classList.toggle('hidden', t !== next);
+                if (btn) {
+                    const colSpan = t === 'archetypes' ? ' col-span-2 sm:col-span-1' : '';
+                    btn.className = t === next
+                        ? `px-3 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 transition flex items-center justify-center gap-1.5${colSpan}`
+                        : `px-3 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white hover:bg-white/[0.04] transition flex items-center justify-center gap-1.5${colSpan}`;
+                }
+            });
+            if (updateHash && window.location.hash !== `#${next}`) {
+                history.replaceState(null, '', `#${next}`);
+            }
+            requestAnimationFrame(() => {
+                if (next === 'overview' && momentumChart) momentumChart.resize();
+                if (next === 'tactics' && quadrantChart) quadrantChart.resize();
+                if (next === 'history' && historyTrendChart) historyTrendChart.resize();
+                if (next === 'archetypes' && window.ensureArchLoaded) window.ensureArchLoaded();
+            });
+        }
+
+        function setHistoryTab(tab) {
+            historySubTab = tab === 'samestage' ? 'samestage' : 'benchmarks';
+            const bPanel = document.getElementById('histPanelBenchmarks');
+            const sPanel = document.getElementById('histPanelSameStage');
+            const bBtn = document.getElementById('btnHistBenchmarks');
+            const sBtn = document.getElementById('btnHistSameStage');
+            const title = document.getElementById('historyHubTitle');
+            if (bPanel) bPanel.classList.toggle('hidden', historySubTab !== 'benchmarks');
+            if (sPanel) sPanel.classList.toggle('hidden', historySubTab !== 'samestage');
+            if (bBtn) bBtn.className = historySubTab === 'benchmarks'
+                ? 'px-3 py-1.5 rounded-lg text-[11px] font-bold bg-cyan-400 text-slate-950 transition whitespace-nowrap'
+                : 'px-3 py-1.5 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition whitespace-nowrap';
+            if (sBtn) sBtn.className = historySubTab === 'samestage'
+                ? 'px-3 py-1.5 rounded-lg text-[11px] font-bold bg-cyan-400 text-slate-950 transition whitespace-nowrap'
+                : 'px-3 py-1.5 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition whitespace-nowrap';
+            if (title) {
+                title.innerText = historySubTab === 'benchmarks'
+                    ? '7-Season ISL Benchmarks vs 2026–27 Pace'
+                    : 'Exact Same-Game Start Comparison vs 7-Yr History';
+            }
+            if (historySubTab === 'benchmarks' && historyTrendChart) {
+                requestAnimationFrame(() => historyTrendChart.resize());
+            }
+        }
+
+        function setTacticsInsightsTab(tab) {
+            tacticsInsightsTab = tab === 'chances' ? 'chances' : 'gamestate';
+            const map = { gamestate: 'btnInsGamestate', chances: 'btnInsChances' };
+            Object.entries(map).forEach(([k, id]) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.className = k === tacticsInsightsTab
+                    ? 'px-3 py-1.5 rounded-lg text-[11px] font-bold bg-cyan-400 text-slate-950 transition whitespace-nowrap'
+                    : 'px-3 py-1.5 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition whitespace-nowrap';
+            });
+            renderTacticsInsights();
+        }
+
+        function setPlayersInsightsTab(tab) {
+            playersInsightsTab = tab === 'sos' ? 'sos' : 'players';
+            const map = { players: 'btnInsPlayers', sos: 'btnInsSos' };
+            Object.entries(map).forEach(([k, id]) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.className = k === playersInsightsTab
+                    ? 'px-3 py-1.5 rounded-lg text-[11px] font-bold bg-cyan-400 text-slate-950 transition whitespace-nowrap'
+                    : 'px-3 py-1.5 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition whitespace-nowrap';
+            });
+            renderPlayersInsights();
+        }
+
+        function setChanceLens(lens) {
+            chanceLens = lens === 'agst' ? 'agst' : 'for';
+            renderTacticsInsights();
+        }
+
+        function setPlayersClubFilter(val) {
+            playersClubFilter = val || 'ALL';
+            renderPlayersInsights();
+        }
+
+        function _insightLogoBadge(team) {
+            const nName = typeof normName === 'function' ? normName(team) : team;
+            const meta = TEAM_META[nName] || TEAM_META[team] || { code: team.slice(0, 4).toUpperCase(), logo: '' };
+            const img = meta.logo ? `<img src="${meta.logo}" alt="${meta.code}" class="w-5 h-5 object-contain shrink-0">` : '';
+            return `<div class="flex items-center gap-2 min-w-0">${img}<span class="font-bold text-xs text-white truncate">${meta.code}</span></div>`;
+        }
+
+        function renderInsightsSection() {
+            renderTacticsInsights();
+            renderPlayersInsights();
+        }
+
+        function renderTacticsInsights() {
+            const sec = document.getElementById('secTacticsInsights');
+            const body = document.getElementById('tacticsInsightsBody');
+            const sub = document.getElementById('tacticsInsightsSub');
+            if (!sec || !body || !islInsights) return;
+            sec.classList.remove('hidden');
+            const logoBadge = _insightLogoBadge;
+
+            if (tacticsInsightsTab === 'gamestate') {
+                if (sub) sub.innerText = `Leading / Level / Trailing splits across ${islInsights.matchesProcessed} matches · Rates per 90m in state (* = <60m sample)`;
+                const rows = [...(islInsights.gameState || [])].sort((a, b) => (b.lvlXgd90 ?? 0) - (a.lvlXgd90 ?? 0));
+                const fmtXgd = (val, mins) => {
+                    if (val === null || val === undefined) return '<span class="text-slate-600">—</span>';
+                    const low = (mins || 0) < 60;
+                    const col = low ? 'text-slate-500' : (val >= 0.25 ? 'text-emerald-400' : (val <= -0.25 ? 'text-rose-400' : 'text-slate-300'));
+                    return `<span class="${col}">${val >= 0 ? '+' : ''}${val.toFixed(2)}${low ? '*' : ''}</span>`;
+                };
+                body.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3 text-[10px] font-mono-num text-slate-400">
+                        <div class="flex items-center gap-4">
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-400/90 inline-block"></span> Leading</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-slate-400/60 inline-block"></span> Level (Tied)</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500/85 inline-block"></span> Trailing</span>
+                        </div>
+                        <span class="text-slate-500">* &lt; 60 mins in state (small sample)</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="border-b border-white/10 text-[10px] font-mono-num uppercase text-slate-400">
+                                    <th class="py-2 pr-3">Club</th>
+                                    <th class="py-2 px-2 min-w-[175px]">Minutes Split (Lead / Lvl / Trl)</th>
+                                    <th class="py-2 px-2 text-right">Lvl xG/90</th>
+                                    <th class="py-2 px-2 text-right">Lvl xGA/90</th>
+                                    <th class="py-2 px-2 text-right">Lvl xGD/90</th>
+                                    <th class="py-2 px-2 text-right">Lead xGD/90</th>
+                                    <th class="py-2 pl-2 text-right">Trl xGD/90</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-white/[0.05] font-mono-num">
+                                ${rows.map(r => {
+                                    const xgdCol = r.lvlXgd90 >= 0.25 ? 'text-emerald-400' : (r.lvlXgd90 <= -0.25 ? 'text-rose-400' : 'text-slate-300');
+                                    const leadTip = r.leadXg90 !== null ? `Lead: ${r.leadXg90} xG/90 vs ${r.leadXga90} xGA/90 (${Math.round(r.leadMin || 0)}m)` : 'No minutes leading';
+                                    const trlTip = r.trlXg90 !== null ? `Trail: ${r.trlXg90} xG/90 vs ${r.trlXga90} xGA/90 (${Math.round(r.trlMin || 0)}m)` : 'No minutes trailing';
+                                    return `
+                                    <tr class="hover:bg-white/[0.02]">
+                                        <td class="py-2.5 pr-3">${logoBadge(r.team)}</td>
+                                        <td class="py-2.5 px-2" title="Lead ${Math.round(r.leadMin||0)}m · Lvl ${Math.round(r.lvlMin||0)}m · Trail ${Math.round(r.trlMin||0)}m">
+                                            <div class="flex h-2.5 w-full rounded-full overflow-hidden bg-slate-800/80">
+                                                <div style="width:${r.leadPct}%" class="bg-emerald-400/90"></div>
+                                                <div style="width:${r.lvlPct}%" class="bg-slate-400/60"></div>
+                                                <div style="width:${r.trlPct}%" class="bg-rose-500/85"></div>
+                                            </div>
+                                            <div class="flex justify-between text-[9px] text-slate-400 mt-0.5">
+                                                <span class="text-emerald-400">${r.leadPct}% <span class="text-slate-600">(${Math.round(r.leadMin||0)}m)</span></span>
+                                                <span>${r.lvlPct}%</span>
+                                                <span class="text-rose-400">${r.trlPct}% <span class="text-slate-600">(${Math.round(r.trlMin||0)}m)</span></span>
+                                            </div>
+                                        </td>
+                                        <td class="py-2.5 px-2 text-right text-slate-200">${r.lvlXg90.toFixed(2)}</td>
+                                        <td class="py-2.5 px-2 text-right text-slate-300">${r.lvlXga90.toFixed(2)}</td>
+                                        <td class="py-2.5 px-2 text-right font-bold ${xgdCol}">${r.lvlXgd90 >= 0 ? '+' : ''}${r.lvlXgd90.toFixed(2)}</td>
+                                        <td class="py-2.5 px-2 text-right" title="${leadTip}">${fmtXgd(r.leadXgd90, r.leadMin)}</td>
+                                        <td class="py-2.5 pl-2 text-right" title="${trlTip}">${fmtXgd(r.trlXgd90, r.trlMin)}</td>
+                                    </tr>`;
+                                }).join('')}
+                            </tbody>
+                        </table>
+                    </div>`;
+            } else if (tacticsInsightsTab === 'chances') {
+                const isFor = chanceLens === 'for';
+                if (sub) sub.innerText = isFor
+                    ? `Attacking xG source breakdown (Open Play, Set Piece, Counter, Penalty) & non-penalty shot quality`
+                    : `Defensive xGA source breakdown (how opponents create xG against each club) & shot quality conceded`;
+                const csMap = Object.fromEntries((islInsights.chanceSources || []).map(x => [x.team, x]));
+                const spRows = [...(islInsights.shotProfile || [])].sort((a, b) => isFor ? (b.npxgPerShot - a.npxgPerShot) : (a.npxgaPerShot - b.npxgaPerShot));
+                body.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                        <div class="flex flex-wrap items-center gap-3 text-[10px] font-mono-num text-slate-400">
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-cyan-400 inline-block"></span> Open Play</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400 inline-block"></span> Set Piece</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-400 inline-block"></span> Counter</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-purple-400 inline-block"></span> Penalty</span>
+                        </div>
+                        <div class="inline-flex p-0.5 rounded-lg bg-white/[0.04] border border-white/10 text-[10px] font-bold">
+                            <button onclick="setChanceLens('for')" class="px-2.5 py-1 rounded-md transition ${isFor ? 'bg-cyan-400 text-slate-950' : 'text-slate-400 hover:text-white'}">For (Attack)</button>
+                            <button onclick="setChanceLens('agst')" class="px-2.5 py-1 rounded-md transition ${!isFor ? 'bg-rose-500 text-white' : 'text-slate-400 hover:text-white'}">Against (Defense)</button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="border-b border-white/10 text-[10px] font-mono-num uppercase text-slate-400">
+                                    <th class="py-2 pr-3">Club</th>
+                                    <th class="py-2 px-2 min-w-[185px]">${isFor ? 'xG Created' : 'xG Conceded'} by Source</th>
+                                    <th class="py-2 px-2 text-right">${isFor ? 'npSh/G' : 'npShA/G'}</th>
+                                    <th class="py-2 px-2 text-right">${isFor ? 'npxG/Sh' : 'npxGA/Sh'}</th>
+                                    <th class="py-2 px-2 text-right">${isFor ? 'npxGOT/Sh' : 'Big Ch Agst'}</th>
+                                    <th class="py-2 pl-2 text-right">${isFor ? 'Big Ch (Scored)' : 'Total xGA/G'}</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-white/[0.05] font-mono-num">
+                                ${spRows.map(sp => {
+                                    const c = csMap[sp.team] || {};
+                                    const vOp = isFor ? (c.openPlayFor || 0) : (c.openPlayAgst || 0);
+                                    const vSp = isFor ? (c.setPieceFor || 0) : (c.setPieceAgst || 0);
+                                    const vCt = isFor ? (c.counterFor || 0) : (c.counterAgst || 0);
+                                    const vPn = isFor ? (c.penaltyFor || 0) : (c.penaltyAgst || 0);
+                                    const tot = Math.max(0.01, vOp + vSp + vCt + vPn);
+                                    return `
+                                    <tr class="hover:bg-white/[0.02]">
+                                        <td class="py-2.5 pr-3">${logoBadge(sp.team)}</td>
+                                        <td class="py-2.5 px-2">
+                                            <div class="flex h-2.5 w-full rounded-full overflow-hidden bg-slate-800/80" title="OP ${vOp.toFixed(2)} · SP ${vSp.toFixed(2)} · Cnt ${vCt.toFixed(2)} · Pen ${vPn.toFixed(2)}">
+                                                <div style="width:${(vOp/tot*100).toFixed(1)}%" class="bg-cyan-400"></div>
+                                                <div style="width:${(vSp/tot*100).toFixed(1)}%" class="bg-amber-400"></div>
+                                                <div style="width:${(vCt/tot*100).toFixed(1)}%" class="bg-emerald-400"></div>
+                                                <div style="width:${(vPn/tot*100).toFixed(1)}%" class="bg-purple-400"></div>
+                                            </div>
+                                            <div class="text-[9px] text-slate-400 mt-0.5">OP ${vOp.toFixed(1)} · SP ${vSp.toFixed(1)} · Cnt ${vCt.toFixed(1)}${vPn > 0 ? ` · Pen ${vPn.toFixed(1)}` : ''}</div>
+                                        </td>
+                                        <td class="py-2.5 px-2 text-right text-slate-200">${(isFor ? sp.npShotsPg : sp.npShotsAgstPg).toFixed(1)}</td>
+                                        <td class="py-2.5 px-2 text-right font-bold ${isFor ? 'text-cyan-300' : 'text-amber-300'}">${(isFor ? sp.npxgPerShot : sp.npxgaPerShot).toFixed(3)}</td>
+                                        <td class="py-2.5 px-2 text-right text-slate-300">${isFor ? (sp.npxgotPerShot || 0).toFixed(3) : sp.bigChancesAgst}</td>
+                                        <td class="py-2.5 pl-2 text-right text-slate-300">${isFor ? `${sp.bigChances} <span class="text-emerald-400">(${sp.bigChancesScored || 0}G)</span>` : (tot / sp.mp).toFixed(2)}</td>
+                                    </tr>`;
+                                }).join('')}
+                            </tbody>
+                        </table>
+                    </div>`;
+            }
+        }
+
+        function renderPlayersInsights() {
+            const sec = document.getElementById('secPlayersInsights');
+            const body = document.getElementById('playersInsightsBody');
+            const sub = document.getElementById('playersInsightsSub');
+            if (!sec || !body || !islInsights) return;
+            sec.classList.remove('hidden');
+            const logoBadge = _insightLogoBadge;
+
+            if (playersInsightsTab === 'sos') {
+                if (sub) sub.innerText = `Remaining Strength of Schedule (1 = Easiest Run-In, 13 = Toughest) · Includes Home/Away & Top-6 / Bottom-4 games left`;
+                const rows = islInsights.remainingSos || [];
+                const minV = Math.min(...rows.map(r => r.avgOppXptsPg));
+                const maxV = Math.max(...rows.map(r => r.avgOppXptsPg));
+                const span = Math.max(0.05, maxV - minV);
+                body.innerHTML = `
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="border-b border-white/10 text-[10px] font-mono-num uppercase text-slate-400">
+                                    <th class="py-2 pr-2">SoS</th>
+                                    <th class="py-2 px-2">Club</th>
+                                    <th class="py-2 px-2 text-right">Rem (H/A)</th>
+                                    <th class="py-2 px-2 text-right">Top 6 / Bot 4</th>
+                                    <th class="py-2 px-3 min-w-[140px]">Difficulty Bar</th>
+                                    <th class="py-2 px-2 text-right">Opp xPts/G</th>
+                                    <th class="py-2 pl-2 text-right">Opp Lvl xGD/90</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-white/[0.05] font-mono-num">
+                                ${rows.map(r => {
+                                    const pct = Math.max(8, Math.round(((r.avgOppXptsPg - minV) / span) * 100));
+                                    const barCol = r.sosRank <= 4 ? 'bg-emerald-400' : (r.sosRank >= 10 ? 'bg-rose-500' : 'bg-amber-400');
+                                    const lvlCol = r.avgOppLvlXgd90 <= -0.10 ? 'text-emerald-400' : (r.avgOppLvlXgd90 >= 0.05 ? 'text-rose-400' : 'text-slate-300');
+                                    return `
+                                    <tr class="hover:bg-white/[0.02]">
+                                        <td class="py-2.5 pr-2 text-slate-400 font-bold">#${r.sosRank}</td>
+                                        <td class="py-2.5 px-2">${logoBadge(r.team)}</td>
+                                        <td class="py-2.5 px-2 text-right text-slate-300">${r.rem} <span class="text-slate-500">(${r.remHome ?? '?'}H/${r.remAway ?? '?'}A)</span></td>
+                                        <td class="py-2.5 px-2 text-right"><span class="text-rose-300">${r.remTop6 ?? 0}</span> <span class="text-slate-600">/</span> <span class="text-emerald-300">${r.remBot4 ?? 0}</span></td>
+                                        <td class="py-2.5 px-3">
+                                            <div class="h-2 w-full rounded-full bg-slate-800/90 overflow-hidden">
+                                                <div style="width:${pct}%" class="h-full ${barCol} rounded-full"></div>
+                                            </div>
+                                        </td>
+                                        <td class="py-2.5 px-2 text-right text-white font-bold">${r.avgOppXptsPg.toFixed(3)}</td>
+                                        <td class="py-2.5 pl-2 text-right ${lvlCol}">${r.avgOppLvlXgd90 >= 0 ? '+' : ''}${r.avgOppLvlXgd90.toFixed(2)}</td>
+                                    </tr>`;
+                                }).join('')}
+                            </tbody>
+                        </table>
+                    </div>`;
+            } else if (playersInsightsTab === 'players') {
+                if (sub) sub.innerText = `Non-penalty finishing (npG − npxG), shot quality (xGOT − xG), & GK shot-stopping (min 8 on-target shots faced)`;
+                const allP = islInsights.playerFinishing || [];
+                const allGk = islInsights.goalkeepers || [];
+                const clubs = Array.from(new Set(allP.map(p => p.team))).sort();
+                const filtP = playersClubFilter === 'ALL' ? allP : allP.filter(p => p.team === playersClubFilter);
+                const filtGk = playersClubFilter === 'ALL' ? allGk : allGk.filter(g => g.team === playersClubFilter);
+
+                const topFin = [...filtP].sort((a, b) => b.npDelta - a.npDelta).slice(0, 8);
+                const topUnder = [...filtP].sort((a, b) => a.npDelta - b.npDelta).slice(0, 8);
+                const topGk = filtGk.slice(0, 8);
+
+                const pRow = (p, isPos) => {
+                    const nName = typeof normName === 'function' ? normName(p.team) : p.team;
+                    const meta = TEAM_META[nName] || TEAM_META[p.team] || { code: p.team.slice(0, 4) };
+                    const sqCol = p.shotQual >= 0 ? 'text-cyan-400' : 'text-slate-500';
+                    return `<div class="flex items-center justify-between py-1.5 border-b border-white/[0.04] text-xs font-mono-num">
+                        <div class="min-w-0 pr-2">
+                            <span class="text-white font-semibold truncate block">${p.player}</span>
+                            <span class="text-[10px] text-slate-500">${meta.code} · ${p.npShots} sh (${(p.npxgPerShot||0).toFixed(2)}/sh) · ${p.npGoals}G on ${p.npxG.toFixed(2)}</span>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <span class="font-bold block ${isPos ? 'text-emerald-400' : 'text-rose-400'}">${p.npDelta >= 0 ? '+' : ''}${p.npDelta.toFixed(2)}</span>
+                            <span class="text-[9px] ${sqCol}" title="Shot Quality Added (xGOT - xG)">xGOT ${p.shotQual >= 0 ? '+' : ''}${p.shotQual.toFixed(2)}</span>
+                        </div>
+                    </div>`;
+                };
+
+                body.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span class="text-[10px] font-mono-num text-slate-400">Showing ${playersClubFilter === 'ALL' ? 'League Leaders (Top 8)' : playersClubFilter}</span>
+                        <select onchange="setPlayersClubFilter(this.value)" class="px-3 py-1 rounded-lg bg-slate-900/90 border border-white/10 text-xs font-semibold text-slate-200 focus:outline-none focus:border-cyan-400">
+                            <option value="ALL" ${playersClubFilter === 'ALL' ? 'selected' : ''}>All Clubs</option>
+                            ${clubs.map(c => {
+                                const nName = typeof normName === 'function' ? normName(c) : c;
+                                const code = TEAM_META[nName]?.code || c;
+                                return `<option value="${c}" ${playersClubFilter === c ? 'selected' : ''}>${code} — ${c}</option>`;
+                            }).join('')}
+                        </select>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                        <div class="rounded-2xl bg-white/[0.02] border border-white/[0.05] p-4">
+                            <h3 class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 mb-2">Clinical Finishers (npG − npxG)</h3>
+                            ${topFin.map(p => pRow(p, true)).join('') || '<p class="text-xs text-slate-500">No qualifiers</p>'}
+                        </div>
+                        <div class="rounded-2xl bg-white/[0.02] border border-white/[0.05] p-4">
+                            <h3 class="text-[11px] font-bold uppercase tracking-wider text-rose-400 mb-2">Biggest Underperformers</h3>
+                            ${topUnder.map(p => pRow(p, false)).join('') || '<p class="text-xs text-slate-500">No qualifiers</p>'}
+                        </div>
+                        <div class="rounded-2xl bg-white/[0.02] border border-white/[0.05] p-4">
+                            <h3 class="text-[11px] font-bold uppercase tracking-wider text-cyan-400 mb-2">GK Shot-Stopping (Goals Prev)</h3>
+                            ${topGk.map(g => {
+                                const nName = typeof normName === 'function' ? normName(g.team) : g.team;
+                                const meta = TEAM_META[nName] || TEAM_META[g.team] || { code: g.team.slice(0, 4) };
+                                const col = g.goalsPrevented >= 0 ? 'text-cyan-400' : 'text-rose-400';
+                                return `<div class="flex items-center justify-between py-1.5 border-b border-white/[0.04] text-xs font-mono-num">
+                                    <div class="min-w-0 pr-2">
+                                        <span class="text-white font-semibold truncate block">${g.keeper}</span>
+                                        <span class="text-[10px] text-slate-500">${meta.code} · ${g.shotsFaced} SoT · ${g.goalsConceded} GA on ${g.xgotFaced.toFixed(2)} xGOT</span>
+                                    </div>
+                                    <div class="text-right shrink-0">
+                                        <span class="font-bold block ${col}">${g.goalsPrevented >= 0 ? '+' : ''}${g.goalsPrevented.toFixed(2)}</span>
+                                        <span class="text-[9px] text-slate-400">Sv ${(g.savePct || 0).toFixed(1)}%</span>
+                                    </div>
+                                </div>`;
+                            }).join('') || '<p class="text-xs text-slate-500">No qualifiers</p>'}
+                        </div>
+                    </div>`;
+            }
         }
 
         function renderXptsDumbbell() {
@@ -3095,6 +3685,7 @@
             renderKnockoutBracket();
             setQuadMode(quadMode);
             renderXptsDumbbell();
+            renderInsightsSection();
             renderMomentumChart();
             renderSameStageBoard();
             renderHomeAwayBoard();
@@ -3179,11 +3770,18 @@
         }
 
         document.addEventListener('DOMContentLoaded', async () => {
+            const initHash = (window.location.hash || '').replace('#', '').toLowerCase();
+            if (initHash) setMainTab(initHash, false);
+            window.addEventListener('hashchange', () => {
+                const h = (window.location.hash || '').replace('#', '').toLowerCase();
+                if (h) setMainTab(h, false);
+            });
             await syncAll(false);
             setInterval(() => {
                 if (getMatchWindowState().active) syncAll(false);
             }, SYNC_INTERVAL);
         });
     </script>
+    <script src="./archetypes-addon.js"></script>
 </body>
 </html>
