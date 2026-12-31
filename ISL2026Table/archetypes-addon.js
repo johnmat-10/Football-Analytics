@@ -88,7 +88,7 @@
         if (state.loaded || state.loading) return;
         state.loading = true;
         try {
-            const res = await fetch("./isl_archetypes.json?v=20261231e");
+            const res = await fetch("./isl_archetypes.json?v=20261231f");
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             state.data = await res.json();
             state.loaded = true;
@@ -443,24 +443,37 @@
         renderDoppelgangers();
     };
 
-    function doppelSimilarity(scoresA, scoresB, keys) {
-        if (!keys.length) return 0;
+    function doppelMetrics(scoresA, scoresB, keys) {
+        if (!keys.length) return { overall: 0, shape: 0, avgGap: 0, closestRole: "", closestDiff: 0 };
         const vecA = keys.map((k) => scoresA[k] ?? 0);
         const vecB = keys.map((k) => scoresB[k] ?? 0);
         const meanA = vecA.reduce((s, v) => s + v, 0) / vecA.length;
         const meanB = vecB.reduce((s, v) => s + v, 0) / vecB.length;
         let dot = 0, magA = 0, magB = 0, absDiff = 0;
+        let bestRole = keys[0], bestDiff = Infinity;
         for (let i = 0; i < keys.length; i++) {
             const da = vecA[i] - meanA;
             const db = vecB[i] - meanB;
             dot += da * db;
             magA += da * da;
             magB += db * db;
-            absDiff += Math.abs(vecA[i] - vecB[i]);
+            const diff = Math.abs(vecA[i] - vecB[i]);
+            absDiff += diff;
+            if (diff < bestDiff) {
+                bestDiff = diff;
+                bestRole = keys[i];
+            }
         }
         const pearson = (magA > 0 && magB > 0) ? Math.max(0, dot / (Math.sqrt(magA) * Math.sqrt(magB))) : 0;
-        const prox = Math.max(0, 1 - (absDiff / keys.length) / 99);
-        return Math.round((0.65 * pearson + 0.35 * prox) * 1000) / 10;
+        const avgGap = absDiff / keys.length;
+        const prox = Math.max(0, 1 - avgGap / 99);
+        return {
+            overall: Math.round((0.65 * pearson + 0.35 * prox) * 1000) / 10,
+            shape: Math.round(pearson * 100),
+            avgGap: Math.round(avgGap * 10) / 10,
+            closestRole: bestRole,
+            closestDiff: Math.round(bestDiff * 10) / 10,
+        };
     }
 
     function renderDoppelgangers() {
@@ -475,7 +488,7 @@
             return;
         }
         const keys = state.data.meta.pools[p1.pool] || [];
-        titleEl.textContent = `${p1.name} · Top 5 Style Doppelgängers (${p1.pool})`;
+        titleEl.textContent = `${p1.name} · Top 10 Style Doppelgängers (${p1.pool})`;
 
         const useAllSeasons = state.doppelMode === "allseasons" && p1.pool !== "GK";
         const poolCandidates = useAllSeasons
@@ -483,12 +496,12 @@
             : getActiveRows(true).filter((r) => r.pool === p1.pool && r.id !== p1.id && r.name !== p1.name);
 
         subEl.textContent = useAllSeasons
-            ? `Searching across all 7 ISL seasons (${poolCandidates.length} ${p1.pool} campaigns) · Pearson role-shape + score proximity`
-            : `Searching within ${state.scope === "alltime" ? "All-Time Legends" : state.season} (${poolCandidates.length} ${p1.pool} players) · Click to compare 1v1`;
+            ? `Searching across all 7 ISL seasons (${poolCandidates.length} ${p1.pool} campaigns) · Shape (Pearson r) + Avg Role Δ + Closest Role`
+            : `Searching within ${state.scope === "alltime" ? "All-Time Legends" : state.season} (${poolCandidates.length} ${p1.pool} players) · Shape (Pearson r) + Avg Role Δ + Closest Role`;
 
         const rankedAll = poolCandidates
-            .map((c) => ({ row: c, sim: doppelSimilarity(p1.scores, c.scores, keys) }))
-            .sort((a, b) => b.sim - a.sim);
+            .map((c) => ({ row: c, metrics: doppelMetrics(p1.scores, c.scores, keys) }))
+            .sort((a, b) => b.metrics.overall - a.metrics.overall);
 
         const seenDoppel = new Set();
         const ranked = [];
@@ -496,7 +509,7 @@
             if (seenDoppel.has(item.row.id)) continue;
             seenDoppel.add(item.row.id);
             ranked.push(item);
-            if (ranked.length >= 5) break;
+            if (ranked.length >= 10) break;
         }
 
         if (!ranked.length) {
@@ -504,7 +517,8 @@
             return;
         }
 
-        grid.innerHTML = ranked.map(({ row: c, sim }, i) => {
+        grid.innerHTML = ranked.map(({ row: c, metrics: m }, i) => {
+            const sim = m.overall;
             const simCls = sim >= 85
                 ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/35"
                 : sim >= 75
@@ -527,6 +541,20 @@
                         </div>
                         <div class="font-display text-sm font-bold text-white truncate">${c.name}</div>
                         <div class="text-[10px] text-slate-400 truncate mt-0.5">${metaLine}</div>
+                        <div class="mt-2 pt-2 border-t border-white/[0.05] space-y-1 font-mono-num text-[10px]">
+                            <div class="flex items-center justify-between text-slate-300">
+                                <span class="text-slate-500">Shape (r)</span>
+                                <span class="text-cyan-300 font-bold">${m.shape}%</span>
+                            </div>
+                            <div class="flex items-center justify-between text-slate-300">
+                                <span class="text-slate-500">Avg Role Δ</span>
+                                <span class="text-emerald-300 font-bold">±${m.avgGap.toFixed(1)}</span>
+                            </div>
+                            <div class="flex items-center justify-between text-slate-300 gap-1">
+                                <span class="text-slate-500 shrink-0">Closest</span>
+                                <span class="text-slate-200 truncate" title="${fmtArch(m.closestRole)} (${m.closestDiff.toFixed(1)} diff)">${fmtArch(m.closestRole)}</span>
+                            </div>
+                        </div>
                     </div>
                     <div class="pt-2 border-t border-white/[0.06] flex items-center justify-between gap-1.5">
                         <span class="text-[10px] text-cyan-300 truncate">${fmtArch(c.primary)} (${scoreVal.toFixed(1)})</span>
