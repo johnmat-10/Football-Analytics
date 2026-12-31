@@ -88,7 +88,7 @@
         if (state.loaded || state.loading) return;
         state.loading = true;
         try {
-            const res = await fetch("./isl_archetypes.json?v=20261231f");
+            const res = await fetch("./isl_archetypes.json?v=20261231g");
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             state.data = await res.json();
             state.loaded = true;
@@ -431,6 +431,8 @@
         state.doppelMode = mode === "allseasons" ? "allseasons" : "scope";
         const b1 = document.getElementById("btnDoppelScope");
         const b2 = document.getElementById("btnDoppelSeasons");
+        if (b1) b1.textContent = state.scope === "alltime" ? "Career vs Career" : `${state.season} Only`;
+        if (b2) b2.textContent = "Any Single Season";
         if (b1 && b2) {
             if (state.doppelMode === "scope") {
                 b1.className = "px-3 py-1 rounded-lg text-[11px] font-bold bg-cyan-500 text-slate-950 transition";
@@ -489,6 +491,9 @@
         }
         const keys = state.data.meta.pools[p1.pool] || [];
         titleEl.textContent = `${p1.name} · Top 10 Style Doppelgängers (${p1.pool})`;
+
+        const b1 = document.getElementById("btnDoppelScope");
+        if (b1) b1.textContent = state.scope === "alltime" ? "Career vs Career" : `${state.season} Only`;
 
         const useAllSeasons = state.doppelMode === "allseasons" && p1.pool !== "GK";
         const poolCandidates = useAllSeasons
