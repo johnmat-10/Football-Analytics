@@ -712,7 +712,11 @@
                         <div>
                             <span class="font-mono-num text-[10px] font-bold uppercase tracking-[0.25em] text-cyan-400 block mb-0.5">ISL 2020–27 · 1–99 Role Ratings</span>
                             <h2 class="font-display text-xl md:text-2xl font-bold text-white">Who Rules Each Role Across ISL Seasons?</h2>
-                            <p class="text-xs text-slate-400 mt-0.5">Pure archetype scoring (no raw stats) — browse role leaders, compare 1v1, and trace how a player's style evolved.</p>
+                            <p class="text-xs text-slate-400 mt-0.5">Pure archetype scoring (no raw stats) — browse role leaders, club rosters, 1v1 duels, and style evolution.</p>
+                            <div id="archCutoffBadge" class="inline-flex flex-wrap items-center gap-2 mt-2 px-3 py-1 rounded-xl bg-white/[0.03] border border-white/10 font-mono-num text-[10px] text-slate-300">
+                                <span class="text-emerald-400 font-bold">Cutoff:</span>
+                                <span id="archCutoffText">All-Time ≥ 1,500 career mins (297 players) · By Season ≥ 450m (≥ 270m in 26-27)</span>
+                            </div>
                         </div>
                     </div>
                     <div class="flex flex-wrap items-center gap-2.5">
@@ -733,11 +737,30 @@
                         <button onclick="setArchPool('CB')" data-pool="CB" class="arch-pool-pill px-3.5 py-1.5 rounded-xl text-[11px] font-bold bg-white/[0.04] text-slate-300 hover:text-white border border-white/10 transition">Center-Backs (CB)</button>
                         <button onclick="setArchPool('GK')" data-pool="GK" class="arch-pool-pill px-3.5 py-1.5 rounded-xl text-[11px] font-bold bg-white/[0.04] text-slate-300 hover:text-white border border-white/10 transition">Goalkeepers (GK)</button>
                     </div>
-                    <div class="relative w-full lg:w-72">
-                        <input id="archQuickFind" type="text" oninput="onArchQuickFind(this.value)" onfocus="onArchQuickFind(this.value)" placeholder="Jump to any ISL player..." class="w-full bg-white/[0.04] border border-white/10 rounded-xl pl-3.5 pr-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400">
-                        <div id="archQuickResults" class="hidden absolute left-0 right-0 top-full mt-1.5 bg-[#0d131f] border border-white/15 rounded-2xl shadow-2xl z-30 max-h-64 overflow-y-auto custom-scrollbar divide-y divide-white/[0.05]"></div>
+                    <div class="flex flex-wrap items-center gap-2.5 w-full lg:w-auto">
+                        <select id="archClubFilter" onchange="onArchClubChange()" class="bg-[#0d131f] border border-white/15 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-cyan-400">
+                            <option value="ALL">All Clubs</option>
+                        </select>
+                        <div class="relative flex-1 sm:w-64">
+                            <input id="archQuickFind" type="text" oninput="onArchQuickFind(this.value)" onfocus="onArchQuickFind(this.value)" placeholder="Search any player or club..." class="w-full bg-white/[0.04] border border-white/10 rounded-xl pl-3.5 pr-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400">
+                            <div id="archQuickResults" class="hidden absolute left-0 right-0 top-full mt-1.5 bg-[#0d131f] border border-white/15 rounded-2xl shadow-2xl z-30 max-h-64 overflow-y-auto custom-scrollbar divide-y divide-white/[0.05]"></div>
+                        </div>
                     </div>
                 </div>
+            </section>
+
+            <!-- Club Roster Strip (Shown when a specific Club is selected) -->
+            <section id="archClubRosterSection" class="panel rounded-[28px] p-5 md:p-7 space-y-4 hidden">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <h3 class="font-display text-base md:text-lg font-bold text-white flex items-center gap-2">
+                            <i data-lucide="shield" class="text-cyan-400" size="17"></i> <span id="archClubRosterTitle">Club Roster</span>
+                        </h3>
+                        <p id="archClubRosterSub" class="text-[11px] text-slate-400">All eligible players for this club across positions</p>
+                    </div>
+                    <button onclick="clearArchClubFilter()" class="self-start sm:self-auto px-3 py-1 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-[11px] font-bold text-slate-300 transition">Show All Clubs</button>
+                </div>
+                <div id="archClubRosterGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3"></div>
             </section>
 
             <section class="panel rounded-[28px] p-5 md:p-7 space-y-4">

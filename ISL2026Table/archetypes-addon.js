@@ -11,6 +11,7 @@
         scope: "alltime", // 'alltime' | 'season'
         season: "2026-27",
         pool: "MID",
+        club: "ALL",
         p1Id: null,
         p2Id: null,
         radarChart: null,
@@ -18,10 +19,20 @@
 
     const fmtArch = (s) => (s || "").replace(/_/g, " ");
 
-    function getActiveRows() {
+    function matchesClub(r, club) {
+        if (!club || club === "ALL") return true;
+        if (state.scope === "alltime") {
+            return (r.teams || "").split(" / ").map((t) => t.trim()).includes(club);
+        }
+        return (r.team || "").trim() === club;
+    }
+
+    function getActiveRows(ignoreClub = false) {
         if (!state.data) return [];
-        if (state.scope === "alltime") return state.data.alltime;
-        return state.data.bySeason.filter((r) => r.season === state.season);
+        const base = state.scope === "alltime"
+            ? state.data.alltime
+            : state.data.bySeason.filter((r) => r.season === state.season);
+        return ignoreClub ? base : base.filter((r) => matchesClub(r, state.club));
     }
 
     function getPoolRows(pool) {
@@ -87,6 +98,8 @@
             state.season = state.data.meta.seasons[0] || "2026-27";
             ssnSel.value = state.season;
 
+            populateClubFilter();
+
             // Default classic MID duel: A. Jahouh vs Edu Bedia
             const midRows = getPoolRows("MID");
             const p1 = midRows.find((r) => r.name.includes("Jahouh")) || midRows[0];
@@ -101,6 +114,53 @@
                 `<div class="col-span-full p-6 text-center text-rose-400 text-xs">Failed to load isl_archetypes.json (${err.message}).</div>`;
         } finally {
             state.loading = false;
+        }
+    }
+
+    function populateClubFilter() {
+        if (!state.data) return;
+        const sel = document.getElementById("archClubFilter");
+        if (!sel) return;
+        const rows = getActiveRows(true);
+        const clubs = new Set();
+        rows.forEach((r) => {
+            if (state.scope === "alltime") {
+                (r.teams || "").split(" / ").forEach((t) => { if (t.trim()) clubs.add(t.trim()); });
+            } else if (r.team && r.team.trim()) {
+                clubs.add(r.team.trim());
+            }
+        });
+        const sorted = [...clubs].sort((a, b) => a.localeCompare(b));
+        sel.innerHTML = `<option value="ALL">All Clubs (${sorted.length})</option>` +
+            sorted.map((c) => `<option value="${c}">${c}</option>`).join("");
+        if (!clubs.has(state.club)) state.club = "ALL";
+        sel.value = state.club;
+    }
+
+    window.onArchClubChange = function () {
+        const sel = document.getElementById("archClubFilter");
+        state.club = sel ? sel.value : "ALL";
+        ensureDefaultDuelForPool();
+        renderAllArchetypes();
+    };
+
+    window.clearArchClubFilter = function () {
+        state.club = "ALL";
+        const sel = document.getElementById("archClubFilter");
+        if (sel) sel.value = "ALL";
+        ensureDefaultDuelForPool();
+        renderAllArchetypes();
+    };
+
+    function updateCutoffBadge() {
+        const el = document.getElementById("archCutoffText");
+        if (!el) return;
+        if (state.scope === "alltime") {
+            el.textContent = "All-Time Legends: ≥ 1,500 career mins (297 players, 2020–27) · Single-season players < 1,500m appear in By Season";
+        } else {
+            const minM = state.season === "2026-27" ? 270 : 450;
+            const n = getActiveRows(true).length;
+            el.textContent = `${state.season} Cutoff: ≥ ${minM} mins (${n} eligible outfielders; GKs are in All-Time Legends)`;
         }
     }
 
@@ -120,6 +180,7 @@
             ssnSel.classList.remove("hidden");
             if (state.pool === "GK") state.pool = "MID";
         }
+        populateClubFilter();
         syncPoolPills();
         ensureDefaultDuelForPool();
         renderAllArchetypes();
@@ -127,6 +188,7 @@
 
     window.onArchSeasonChange = function () {
         state.season = document.getElementById("archSeasonSelect").value || state.season;
+        populateClubFilter();
         ensureDefaultDuelForPool();
         renderAllArchetypes();
     };
@@ -181,26 +243,61 @@
             box.classList.add("hidden");
             return;
         }
-        const matches = getActiveRows()
+        const activeMatches = getActiveRows(true)
             .filter((r) => `${r.name} ${r.teams || r.team || ""}`.toLowerCase().includes(query))
-            .slice(0, 10);
+            .slice(0, 8)
+            .map((r) => ({ row: r, ssnOnly: false }));
 
+        const seenIds = new Set(activeMatches.map((m) => m.row.id));
+        const seasonFallbacks = state.scope === "alltime"
+            ? state.data.bySeason
+                .filter((r) => !seenIds.has(r.id) && `${r.name} ${r.team || ""}`.toLowerCase().includes(query))
+                .slice(0, 6)
+                .map((r) => ({ row: r, ssnOnly: true }))
+            : [];
+
+        const matches = [...activeMatches, ...seasonFallbacks];
         if (!matches.length) {
-            box.innerHTML = `<div class="p-3 text-xs text-slate-500">No players found for "${q}"</div>`;
+            box.innerHTML = `<div class="p-3 text-xs text-slate-500">No eligible players found for "${q}" (All-Time ≥ 1,500m · Season ≥ 450m / 270m)</div>`;
             box.classList.remove("hidden");
             return;
         }
 
-        box.innerHTML = matches.map((r) => `
-            <button onclick="spotlightPlayer('${r.id}')" class="w-full text-left px-3.5 py-2.5 hover:bg-white/[0.05] flex items-center justify-between gap-2 transition">
-                <div>
-                    <div class="text-xs font-semibold text-white">${r.name}</div>
-                    <div class="text-[10px] text-slate-400">${state.scope === "alltime" ? r.teams : r.team} · ${r.pool}</div>
-                </div>
-                <span class="font-mono-num text-[11px] font-bold text-cyan-300">${getMainScore(r).toFixed(1)}</span>
-            </button>
-        `).join("");
+        box.innerHTML = matches.map(({ row: r, ssnOnly }) => {
+            const sub = ssnOnly
+                ? `${r.team} · ${r.pool} · <span class="text-amber-300">${r.season} (${r.mins}m · Season Only)</span>`
+                : `${state.scope === "alltime" ? r.teams : `${r.team} (${r.season})`} · ${r.pool} · ${r.mins.toLocaleString()}m`;
+            const score = ssnOnly ? (r.score ?? 0) : getMainScore(r);
+            const onClick = ssnOnly
+                ? `spotlightSeasonPlayer('${r.id}','${r.season}')`
+                : `spotlightPlayer('${r.id}')`;
+            return `
+                <button onclick="${onClick}" class="w-full text-left px-3.5 py-2.5 hover:bg-white/[0.05] flex items-center justify-between gap-2 transition">
+                    <div class="min-w-0">
+                        <div class="text-xs font-semibold text-white truncate">${r.name}</div>
+                        <div class="text-[10px] text-slate-400 truncate">${sub}</div>
+                    </div>
+                    <span class="font-mono-num text-[11px] font-bold text-cyan-300 shrink-0">${score.toFixed(1)}</span>
+                </button>
+            `;
+        }).join("");
         box.classList.remove("hidden");
+    };
+
+    window.spotlightSeasonPlayer = function (id, season) {
+        state.scope = "season";
+        state.season = season;
+        state.club = "ALL";
+        const btnAll = document.getElementById("btnArchAlltime");
+        const btnSsn = document.getElementById("btnArchSeason");
+        const ssnSel = document.getElementById("archSeasonSelect");
+        btnSsn.className = "px-3 py-1.5 rounded-lg text-[11px] font-bold bg-cyan-500 text-slate-950 transition";
+        btnAll.className = "px-3 py-1.5 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition";
+        ssnSel.classList.remove("hidden");
+        ssnSel.value = season;
+        populateClubFilter();
+        syncPoolPills();
+        spotlightPlayer(id);
     };
 
     document.addEventListener("click", (e) => {
@@ -279,7 +376,49 @@
         document.getElementById("archQuickFind").value = "";
     };
 
+    function renderClubRoster() {
+        const sec = document.getElementById("archClubRosterSection");
+        const grid = document.getElementById("archClubRosterGrid");
+        const title = document.getElementById("archClubRosterTitle");
+        const sub = document.getElementById("archClubRosterSub");
+        if (!sec || !grid) return;
+
+        if (state.club === "ALL") {
+            sec.classList.add("hidden");
+            return;
+        }
+        sec.classList.remove("hidden");
+        const rows = [...getActiveRows(false)].sort((a, b) => getMainScore(b) - getMainScore(a));
+        const scopeTxt = state.scope === "alltime" ? "All-Time (2020–27, ≥ 1,500m)" : state.season;
+        title.textContent = `${state.club} · Eligible Roster (${rows.length})`;
+        sub.textContent = `${scopeTxt} · Click any player to spotlight or A/B to compare 1v1`;
+
+        if (!rows.length) {
+            grid.innerHTML = `<div class="col-span-full p-4 text-xs text-slate-500">No eligible players for ${state.club} in ${scopeTxt}.</div>`;
+            return;
+        }
+
+        grid.innerHTML = rows.map((r) => `
+            <div class="bg-white/[0.025] hover:bg-white/[0.04] border border-white/10 rounded-2xl p-3 flex items-center justify-between gap-2 transition">
+                <button onclick="spotlightPlayer('${r.id}')" class="flex-1 text-left min-w-0">
+                    <div class="flex items-center gap-1.5">
+                        <span class="font-mono-num text-[9px] px-1.5 py-0.5 rounded bg-white/[0.06] text-slate-300">${r.pool}</span>
+                        <span class="font-semibold text-xs text-white truncate">${r.name}</span>
+                    </div>
+                    <div class="text-[10px] text-slate-400 mt-1 truncate">${fmtArch(r.primary)} · ${r.mins.toLocaleString()}m</div>
+                </button>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <span class="font-mono-num text-sm font-bold text-emerald-400 mr-1">${getMainScore(r).toFixed(1)}</span>
+                    <button onclick="assignToDuel('A','${r.id}')" class="px-1.5 py-0.5 rounded text-[9px] font-mono-num font-bold bg-cyan-500/15 text-cyan-300 hover:bg-cyan-500/30 border border-cyan-500/30">A</button>
+                    <button onclick="assignToDuel('B','${r.id}')" class="px-1.5 py-0.5 rounded text-[9px] font-mono-num font-bold bg-amber-500/15 text-amber-300 hover:bg-amber-500/30 border border-amber-500/30">B</button>
+                </div>
+            </div>
+        `).join("");
+    }
+
     function renderAllArchetypes() {
+        updateCutoffBadge();
+        renderClubRoster();
         renderRoleLeadersGrid();
         syncDuelInputs();
         renderArchDuel();
