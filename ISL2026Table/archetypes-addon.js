@@ -12,6 +12,7 @@
         season: "2026-27",
         pool: "MID",
         club: "ALL",
+        doppelMode: "scope", // 'scope' | 'allseasons'
         p1Id: null,
         p2Id: null,
         radarChart: null,
@@ -416,12 +417,142 @@
         `).join("");
     }
 
+    window.setDoppelMode = function (mode) {
+        state.doppelMode = mode === "allseasons" ? "allseasons" : "scope";
+        const b1 = document.getElementById("btnDoppelScope");
+        const b2 = document.getElementById("btnDoppelSeasons");
+        if (b1 && b2) {
+            if (state.doppelMode === "scope") {
+                b1.className = "px-3 py-1 rounded-lg text-[11px] font-bold bg-cyan-500 text-slate-950 transition";
+                b2.className = "px-3 py-1 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition";
+            } else {
+                b2.className = "px-3 py-1 rounded-lg text-[11px] font-bold bg-cyan-500 text-slate-950 transition";
+                b1.className = "px-3 py-1 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition";
+            }
+        }
+        renderDoppelgangers();
+    };
+
+    function doppelSimilarity(scoresA, scoresB, keys) {
+        if (!keys.length) return 0;
+        const vecA = keys.map((k) => scoresA[k] ?? 0);
+        const vecB = keys.map((k) => scoresB[k] ?? 0);
+        const meanA = vecA.reduce((s, v) => s + v, 0) / vecA.length;
+        const meanB = vecB.reduce((s, v) => s + v, 0) / vecB.length;
+        let dot = 0, magA = 0, magB = 0, absDiff = 0;
+        for (let i = 0; i < keys.length; i++) {
+            const da = vecA[i] - meanA;
+            const db = vecB[i] - meanB;
+            dot += da * db;
+            magA += da * da;
+            magB += db * db;
+            absDiff += Math.abs(vecA[i] - vecB[i]);
+        }
+        const pearson = (magA > 0 && magB > 0) ? Math.max(0, dot / (Math.sqrt(magA) * Math.sqrt(magB))) : 0;
+        const prox = Math.max(0, 1 - (absDiff / keys.length) / 99);
+        return Math.round((0.65 * pearson + 0.35 * prox) * 1000) / 10;
+    }
+
+    function renderDoppelgangers() {
+        const grid = document.getElementById("archDoppelGrid");
+        const titleEl = document.getElementById("archDoppelTitle");
+        const subEl = document.getElementById("archDoppelSub");
+        if (!grid || !state.data) return;
+
+        const p1 = getRowById(state.p1Id) || getPoolRows(state.pool)[0];
+        if (!p1) {
+            grid.innerHTML = "";
+            return;
+        }
+        const keys = state.data.meta.pools[p1.pool] || [];
+        titleEl.textContent = `${p1.name} · Top 5 Style Doppelgängers (${p1.pool})`;
+
+        const useAllSeasons = state.doppelMode === "allseasons" && p1.pool !== "GK";
+        const poolCandidates = useAllSeasons
+            ? state.data.bySeason.filter((r) => r.pool === p1.pool && r.id !== p1.id)
+            : getActiveRows(true).filter((r) => r.pool === p1.pool && r.id !== p1.id);
+
+        subEl.textContent = useAllSeasons
+            ? `Searching across all 7 ISL seasons (${poolCandidates.length} ${p1.pool} campaigns) · Pearson role-shape + score proximity`
+            : `Searching within ${state.scope === "alltime" ? "All-Time Legends" : state.season} (${poolCandidates.length} ${p1.pool} players) · Click to compare 1v1`;
+
+        const ranked = poolCandidates
+            .map((c) => ({ row: c, sim: doppelSimilarity(p1.scores, c.scores, keys) }))
+            .sort((a, b) => b.sim - a.sim)
+            .slice(0, 5);
+
+        if (!ranked.length) {
+            grid.innerHTML = `<div class="col-span-full p-4 text-xs text-slate-500">No doppelgänger candidates available in this pool.</div>`;
+            return;
+        }
+
+        grid.innerHTML = ranked.map(({ row: c, sim }, i) => {
+            const simCls = sim >= 85
+                ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/35"
+                : sim >= 75
+                    ? "bg-cyan-500/20 text-cyan-300 border-cyan-500/35"
+                    : "bg-amber-500/20 text-amber-300 border-amber-500/35";
+            const scoreVal = useAllSeasons ? (c.score ?? 0) : getMainScore(c);
+            const metaLine = useAllSeasons
+                ? `${c.team} · ${c.season} (${c.mins}m)`
+                : `${c.team} · ${c.mins.toLocaleString()}m`;
+            const clickAction = useAllSeasons
+                ? `compareCrossSeasonDoppel('${c.id}','${c.season}')`
+                : `assignToDuel('B','${c.id}')`;
+
+            return `
+                <div class="bg-white/[0.025] hover:bg-white/[0.045] border border-white/10 rounded-2xl p-3.5 flex flex-col justify-between gap-2.5 transition">
+                    <div>
+                        <div class="flex items-center justify-between gap-1.5 mb-1.5">
+                            <span class="font-mono-num text-[10px] font-bold text-slate-500">#${i + 1} TWIN</span>
+                            <span class="font-mono-num text-[11px] font-extrabold px-2 py-0.5 rounded-full border ${simCls}">${sim.toFixed(1)}%</span>
+                        </div>
+                        <div class="font-display text-sm font-bold text-white truncate">${c.name}</div>
+                        <div class="text-[10px] text-slate-400 truncate mt-0.5">${metaLine}</div>
+                    </div>
+                    <div class="pt-2 border-t border-white/[0.06] flex items-center justify-between gap-1.5">
+                        <span class="text-[10px] text-cyan-300 truncate">${fmtArch(c.primary)} (${scoreVal.toFixed(1)})</span>
+                        <button onclick="${clickAction}" class="px-2 py-0.5 rounded text-[9px] font-mono-num font-bold bg-amber-500/15 text-amber-300 hover:bg-amber-500/30 border border-amber-500/30 shrink-0">VS</button>
+                    </div>
+                </div>
+            `;
+        }).join("");
+    }
+
+    window.compareCrossSeasonDoppel = function (id, season) {
+        const p1 = getRowById(state.p1Id);
+        if (!p1) return;
+        // Switch to By Season and set Twin as B while keeping P1 if present in that season, or spotlight Twin
+        state.scope = "season";
+        state.season = season;
+        state.club = "ALL";
+        const btnAll = document.getElementById("btnArchAlltime");
+        const btnSsn = document.getElementById("btnArchSeason");
+        const ssnSel = document.getElementById("archSeasonSelect");
+        btnSsn.className = "px-3 py-1.5 rounded-lg text-[11px] font-bold bg-cyan-500 text-slate-950 transition";
+        btnAll.className = "px-3 py-1.5 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition";
+        ssnSel.classList.remove("hidden");
+        ssnSel.value = season;
+        populateClubFilter();
+        syncPoolPills();
+        if (getPoolRows(state.pool).some((r) => r.id === p1.id)) {
+            state.p1Id = p1.id;
+            state.p2Id = id;
+        } else {
+            state.p1Id = id;
+            state.p2Id = null;
+        }
+        ensureDefaultDuelForPool();
+        renderAllArchetypes();
+    };
+
     function renderAllArchetypes() {
         updateCutoffBadge();
         renderClubRoster();
         renderRoleLeadersGrid();
         syncDuelInputs();
         renderArchDuel();
+        renderDoppelgangers();
         renderPoolHeatmap();
         renderStyleTimeline();
         if (window.lucide) lucide.createIcons();
